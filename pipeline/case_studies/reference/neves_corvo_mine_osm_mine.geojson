@@ -11,7 +11,7 @@
    -8.03,
    37.525,
    -7.905,
-   37.620000000000005
+   37.62
   ],
   "aoi_bbox_wgs84": [
    -8.01,
@@ -19,18 +19,18 @@
    -7.925,
    37.6
   ],
-  "requested_at": "2026-11-29T16:09:58Z",
+  "requested_at": "2026-11-29T16:18:01Z",
   "http_status": 200,
   "attempts": [
    {
     "endpoint": "https://overpass-api.de/api/interpreter",
-    "requested_at": "2026-11-29T16:09:58Z",
+    "requested_at": "2026-11-29T16:18:01Z",
     "http_status": 200,
-    "seconds": 30.3
+    "seconds": 24.9
    }
   ],
-  "osm_base_timestamp": "2026-11-29T16:09:00Z",
-  "response_sha256": "7d67e2de87bcb91fe48b9c4a9715ee82dedb821824d414052340e8f790eb6537",
+  "osm_base_timestamp": "2026-11-29T16:17:05Z",
+  "response_sha256": "b5a1d973bddccf2a8b28b788a85bf3cac7b6e22eff2eb5c2948a6517887c4ba1",
   "response_bytes": 37996,
   "user_agent": "thesis-research-script/1.0 (academic, non-commercial)"
  },
@@ -56,8 +56,8 @@
  },
  "command": "python pipeline/run_reference_osm.py fetch pipeline/case_studies/neves_corvo_mine.json --out pipeline/case_studies/reference/neves_corvo_mine_osm_mine.geojson",
  "code": {
-  "commit": "970626e17ef9ee441e3bd6385a6a16b6a3168744",
-  "dirty": true
+  "commit": "b6e4bb4f6a87904c867d3a82be2e1e877819bc4d",
+  "dirty": false
  },
  "caveats": [
   "Volunteer-mapped outlines with no survey date or accuracy statement.",
