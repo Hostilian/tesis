@@ -54,7 +54,7 @@
   </table>
   <h2>Criteria for a validated research result</h2>
   <p>For each case study, obtain traceable source product IDs, acquisition windows, raster checksums and coordinate reference systems; process real optical/radar/VIIRS pixel values with documented atmospheric, cloud and temporal handling; record the ground-truth source and its independent spatial/temporal alignment; evaluate separate training and test regions; and publish reproducible score calculations with uncertainty and limitations.</p>
-  <p>Earlier draft figures such as F1 = 0.907 and Pearson r = 0.724 are <strong>not accepted as measured results</strong> until their original labeled sample, calculations and evaluation protocol are available and reviewed.</p>
+  <p>Earlier draft figures such as F1 = 0.907 and Pearson r = 0.724 cannot be traced to data, code or a labelled sample. They are <strong>not results</strong> and are no longer shown on the dashboards.</p>
   <h2>Observed Sentinel-2 pixels in all three study regions</h2>
   <p>On 19 November 2026 a <a href="https://github.com/Hostilian/tesis/actions/runs/44639562734">successful public-data three-region experiment</a> downloaded and resampled actual Sentinel-2 L2A COG assets through Microsoft Planetary Computer. Six source assets per scene (five bands plus SCL) yielded <strong>9,216 valid pixels in Chile, 2,821 in Peru and 9,216 in Czechia</strong> after masking. This is <strong>21,253 usable observed pixels</strong> across three bounded grids. See the <a href="data/observed_three_region_proof_20261119.json">source-scene and checksum record</a>. No model performance or mining event was independently validated.</p>
   <h2>Observed red-edge calculation in Alentejo (23 November 2026)</h2>

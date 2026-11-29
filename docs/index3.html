@@ -199,7 +199,7 @@
             <span>📡 CDSE RESOLUTION: 10m Optical, 20m SAR</span>
             <span class="text-safe font-bold">● TEMPORAL VALIDITY: 5-Day Revisit Interval</span>
             <span>⚡ ANOMALIES PARSED: 8 High-Confidence Detections Logged</span>
-            <span class="text-warning font-bold">● PEARSON CORRELATION (NTL vs GDP): DEMO r = 0.724 (unverified)</span>
+            <span class="text-warning font-bold">● ALL FIGURES ON THIS PAGE: DEMO DATA, NOT RESULTS</span>
         </div>
     </div>
 
@@ -530,56 +530,8 @@
             <!-- Key Statistical KPIs -->
             <div class="lg:col-span-4 flex flex-col justify-between space-y-6">
                 <div>
-                    <h3 id="stat-metrics-title" class="font-display text-sm font-bold text-white uppercase tracking-wider mb-4">Empirical Performance Metrics</h3>
-                    <div class="grid grid-cols-2 gap-3 font-code">
-                        <!-- F1-Score Card -->
-                        <div class="bg-void/60 border border-slate-850 p-3 rounded flex flex-col justify-between hover:border-neoncyan/25 transition-colors">
-                            <span class="text-[9px] text-slate-400 uppercase">F1-Score</span>
-                            <span id="stat-f1" class="text-xl font-bold text-neoncyan mt-1">0.000</span>
-                            <span class="text-[7px] text-slate-500 mt-0.5">Target > 0.80</span>
-                        </div>
-                        <!-- Pearson r Card -->
-                        <div class="bg-void/60 border border-slate-850 p-3 rounded flex flex-col justify-between hover:border-warning/25 transition-colors">
-                            <span class="text-[9px] text-slate-400 uppercase">Pearson r</span>
-                            <span id="stat-pearsonr" class="text-xl font-bold text-warning mt-1">r = 0.000</span>
-                            <span class="text-[7px] text-slate-500 mt-0.5">Macro Proxy Valid</span>
-                        </div>
-                        <!-- p-value Card -->
-                        <div class="bg-void/60 border border-slate-850 p-3 rounded flex flex-col justify-between hover:border-slate-700 transition-colors">
-                            <span class="text-[9px] text-slate-400 uppercase">p-Value</span>
-                            <span id="stat-pvalue" class="text-xs font-bold text-slate-200 mt-2">p = 0.0000</span>
-                            <span class="text-[7px] text-safe mt-0.5">Highly Significant</span>
-                        </div>
-                        <!-- Moran's I Card -->
-                        <div class="bg-void/60 border border-slate-850 p-3 rounded flex flex-col justify-between hover:border-neonblue/25 transition-colors">
-                            <span class="text-[9px] text-slate-400 uppercase">Moran's I</span>
-                            <span id="stat-moransi" class="text-xl font-bold text-neonblue mt-1">I = 0.000</span>
-                            <span class="text-[7px] text-slate-500 mt-0.5">Spatial Clustering</span>
-                        </div>
-                        <!-- Precision Card -->
-                        <div class="bg-void/60 border border-slate-850 p-3 rounded flex flex-col justify-between">
-                            <span class="text-[9px] text-slate-400 uppercase">Precision</span>
-                            <span id="stat-precision" class="text-xl font-bold text-slate-200 mt-1">0.000</span>
-                            <span class="text-[7px] text-slate-500 mt-0.5">Low False Positives</span>
-                        </div>
-                        <!-- Recall Card -->
-                        <div class="bg-void/60 border border-slate-850 p-3 rounded flex flex-col justify-between">
-                            <span class="text-[9px] text-slate-400 uppercase">Recall</span>
-                            <span id="stat-recall" class="text-xl font-bold text-slate-200 mt-1">0.000</span>
-                            <span class="text-[7px] text-slate-500 mt-0.5">Low Miss Rate</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border-t border-slate-850 pt-4 grid grid-cols-2 gap-4 text-[10px] font-code">
-                    <div class="flex flex-col">
-                        <span id="stat-label-n" class="text-slate-505 uppercase text-[8px]">Sample Size</span>
-                        <span id="stat-n" class="text-slate-200 font-bold">n = 0</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span id="stat-label-tiles" class="text-slate-505 uppercase text-[8px]">Sensing Quota</span>
-                        <span id="stat-tiles" class="text-slate-200 font-bold">0 tiles</span>
-                    </div>
+                    <h3 id="stat-metrics-title" class="font-display text-sm font-bold text-white uppercase tracking-wider mb-4">Old Draft Metrics (Withdrawn)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed font-code">Earlier versions of this panel showed F1, Pearson r, p-value, Moran's I, precision and recall figures. They cannot be traced to data, code or a labelled sample, so they are not results and have been removed. <a class="underline underline-offset-2 hover:text-white" href="evidence.html">Evidence status</a></p>
                 </div>
             </div>
         </section>

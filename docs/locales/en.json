@@ -28,7 +28,7 @@
     "statHeaderDesc": "Cross-analyzing space-based indicators against regional macroeconomics and ground-truth registries.",
     "statChartTitle": "VIIRS Night-time Lights vs GDP Correlation",
     "statChartDesc": "Red shaded region indicates the 2023 industrial energy crisis; blue shaded region indicates the 2025 automotive sector recovery.",
-    "statMetricsTitle": "Empirical Performance Metrics",
+    "statMetricsTitle": "Old Draft Metrics (Withdrawn)",
     "statLabelN": "Sample Size",
     "statLabelTiles": "Sensing Quota",
     "bandDescriptions": {
@@ -73,14 +73,14 @@
     "5": {
       "title": "Chapter 5: Results & Analysis",
       "sections": [
-        { "name": "5.1 Case Study Highlights", "text": "Salar de Atacama (Chile) showed lithium evaporation pond extensions (NDWI surge to 0.58). Madre de Dios (Peru) flagged illegal mining clearings (NDVI drop to -0.52). Czechia industrial nodes showed quarterly GDP correlation (r = 0.724)." },
-        { "name": "5.2 Hypothesis Validation", "text": "Hypothesis H1 (F1-score > 0.80) was validated with F1 = 0.907. Hypothesis H2 (NTL radiance correlation r >= 0.65) was validated with r = 0.724 (p = 0.0002)." }
+        { "name": "5.1 Case Study Highlights", "text": "Demo data, not a result. The case-study cards on this dashboard (Salar de Atacama, Madre de Dios, Czech industrial sites) use synthetic data. The thesis results come from the Portuguese Sentinel-2 case study." },
+        { "name": "5.2 Old Draft Figures (Withdrawn)", "text": "Earlier drafts showed F1, Pearson r and Moran's I values. They cannot be traced to data, code or a labelled sample, so they are not results and are no longer shown." }
       ]
     },
     "6": {
       "title": "Chapter 6: Discussion & Conclusion",
       "sections": [
-        { "name": "6.1 Research Contributions", "text": "This thesis demonstrates that open-access satellite APIs, in conjunction with unsupervised Isolation Forests, can detect hidden mining and industrial anomalies with high accuracy, establishing a framework for real-time supply chain auditing." },
+        { "name": "6.1 Research Contributions", "text": "Demo only. This dashboard is an early demonstrator built on synthetic data. It makes no claim about detection accuracy." },
         { "name": "6.2 Study Limitations", "text": "Primary constraints include cloud obstruction in optical channels and spatial resolutions (10m) missing micro-scale operations, which can be mitigated in future work via Sentinel-1 SAR and atmospheric sensor fusion." }
       ]
     },
