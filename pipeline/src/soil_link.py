@@ -376,6 +376,9 @@ def dedupe_overpasses(items: Sequence[Any]) -> list[Any]:
     2017-2021 overpasses (e.g. ..._0_L2A baseline 02.xx and ..._1_L2A baseline
     05.00). Counting both would double-count one day and mix processing
     versions. Keep the highest processing baseline.
+
+    Different tiles of one day are all kept here; which one counts is decided
+    after reading the pixels at the point (``one_per_date``).
     """
     best: dict[tuple[str, str], Any] = {}
 
@@ -392,6 +395,42 @@ def dedupe_overpasses(items: Sequence[Any]) -> list[Any]:
         if key not in best or baseline(it) > baseline(best[key]):
             best[key] = it
     return list(best.values())
+
+
+def _day_of(when: Any) -> str:
+    """'YYYY-MM-DD' from an ISO datetime, or '' when there is none."""
+    day = str(when or "")[:10]
+    return day if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) else ""
+
+
+def one_per_date(obs: Sequence[tuple[str, str, int]]) -> tuple[list[int], list[int]]:
+    """Keep one observation per acquisition date where tiles overlap.
+
+    ``obs`` holds (day, item_id, n_bare_pixels) for one sample, where
+    ``n_bare_pixels`` is the bare-soil mask count at the point with the run's
+    thresholds. Sentinel-2 L2A is cut into 110 km MGRS tiles that overlap by
+    about 10 km, so a point in an overlap is found in two (or more) items of
+    the same overpass. They are one acquisition; keeping all of them would
+    count that date twice and give it double weight in the median.
+
+    Rule, per date: keep the item with the most bare-soil pixels at the point
+    (one granule may, for example, have a cloud-mask edge the other lacks).
+    On a tie, keep the lowest item id; on one date that orders by tile, e.g.
+    29SNB before 29SNC. Observations without a date ('' day) are never merged.
+
+    Returns (kept, dropped) as indices into ``obs``, each in input order.
+    """
+    best: dict[str, int] = {}
+    for i, (day, item_id, n_bare) in enumerate(obs):
+        if not day:
+            continue
+        j = best.get(day)
+        if j is None or (-n_bare, str(item_id)) < (-obs[j][2], str(obs[j][1])):
+            best[day] = i
+    winners = set(best.values())
+    kept = [i for i, o in enumerate(obs) if not o[0] or i in winners]
+    dropped = [i for i, o in enumerate(obs) if o[0] and i not in winners]
+    return kept, dropped
 
 
 def search_scenes(
@@ -425,21 +464,30 @@ def spread_by_month(
     appears after tillage, usually in autumn. Taking only the scenes closest
     to a summer sampling date would therefore find no bare soil at all;
     spreading the scenes over the year gives every season a chance.
+
+    Both limits count acquisition dates, not catalogue items. When the point
+    lies where two MGRS tiles overlap, every tile of a chosen date is returned
+    (the reader then keeps one, see ``one_per_date``), so such a point gets
+    as many dates as any other.
     """
 
-    def key(it: Any) -> int:
-        return abs(
-            (date.fromisoformat(str(it.properties["datetime"])[:10]) - when).days
-        )
+    def distance(day: str) -> int:
+        return abs((date.fromisoformat(day) - when).days)
+
+    by_day: dict[str, list[Any]] = {}
+    for it in items:
+        by_day.setdefault(str(it.properties["datetime"])[:10], []).append(it)
 
     chosen: list[Any] = []
     per: dict[str, int] = {}
-    for it in sorted(items, key=key):
-        month = str(it.properties["datetime"])[:7]
+    n_days = 0
+    for day in sorted(by_day, key=distance):
+        month = day[:7]
         if per.get(month, 0) < per_month:
-            chosen.append(it)
+            chosen += by_day[day]
             per[month] = per.get(month, 0) + 1
-        if len(chosen) >= max_items:
+            n_days += 1
+        if n_days >= max_items:
             break
     return chosen
 
@@ -706,9 +754,10 @@ def bare_availability(
     """Offline bare-soil availability from cached windows for one threshold pair.
 
     Per sample: distinct acquisition dates with at least one bare pixel
-    ("bare dates"; two tiles on the same day count once) and whether the
-    composite reaches ``min_pixels`` bare pixels ("usable"). By month: how
-    many sample-dates were read and how many were bare.
+    ("bare dates") and whether the composite reaches ``min_pixels`` bare
+    pixels ("usable"). Overlapping tiles of one date count once, for dates
+    and pixels alike, by the ``one_per_date`` rule. By month: how many
+    sample-dates were read and how many were bare.
     """
     per: dict[str, dict[str, Any]] = {}
     month_read: dict[str, int] = {}
@@ -717,11 +766,17 @@ def bare_availability(
         bare_days: set[str] = set()
         read_days: set[str] = set()
         n_px = 0
-        for c in scenes:
-            day = str(c["datetime"])[:10]
+        obs = [
+            (
+                _day_of(c["datetime"]),
+                str(c["item_id"]),
+                int(bare_soil_mask(c["bands"], c["scl"], ndvi_max, nbr2_max).sum()),
+            )
+            for c in scenes
+        ]
+        for i in one_per_date(obs)[0]:
+            day, k = str(scenes[i]["datetime"])[:10], obs[i][2]
             read_days.add(day)
-            m = bare_soil_mask(c["bands"], c["scl"], ndvi_max, nbr2_max)
-            k = int(m.sum())
             n_px += k
             if k:
                 bare_days.add(day)
@@ -782,6 +837,11 @@ def extract_features(
     Output order always follows the input order. With ``cache_dir`` every
     window read is stored as .npz (and reused), so the bare-soil rule can be
     re-run offline (``bare_availability``).
+
+    A point where MGRS tiles overlap is read from each tile, then only one
+    observation per date is kept (``one_per_date``). ``scene_ids`` lists the
+    kept items, ``same_day_dropped`` the other tiles of those dates, and
+    ``n_scenes_read`` counts the kept items.
     """
     if search is None:
 
@@ -801,16 +861,24 @@ def extract_features(
         reader = cached_reader(reader, Path(cache_dir))
 
     def one(s: Sample) -> dict[str, Any]:
-        scenes, ids, errors = [], [], []
+        scenes, ids, days, errors = [], [], [], []
         try:
             for item in search(s):
                 try:
                     scenes.append(reader(item, s))
                     ids.append(getattr(item, "id", str(item)))
+                    props = getattr(item, "properties", None) or {}
+                    days.append(_day_of(props.get("datetime")))
                 except Exception as exc:  # noqa: BLE001 - record and continue
                     errors.append(f"{getattr(item, 'id', item)}: {type(exc).__name__}")
         except Exception as exc:  # noqa: BLE001
             errors.append(f"search: {type(exc).__name__}: {exc}"[:200])
+        n_bare = [
+            int(bare_soil_mask(b, scl, ndvi_max, nbr2_max).sum()) for b, scl in scenes
+        ]
+        kept, dropped = one_per_date(list(zip(days, ids, n_bare)))
+        dropped_ids = [ids[i] for i in dropped]
+        scenes, ids = [scenes[i] for i in kept], [ids[i] for i in kept]
         feats, n_px, used = composite_features(scenes, ndvi_max, nbr2_max)
         topo = dict(terrain(s.lat, s.lon)) if terrain else {}
         if "terrain_error" in topo:
@@ -823,6 +891,7 @@ def extract_features(
             "n_scenes_used": used,
             "n_scenes_read": len(ids),
             "scene_ids": ";".join(ids),
+            "same_day_dropped": ";".join(dropped_ids),
             "errors": " | ".join(errors),
         }
         log(

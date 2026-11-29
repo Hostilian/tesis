@@ -174,6 +174,99 @@ def test_dedupe_overpasses_keeps_the_reprocessed_copy():
     ]
 
 
+def test_spread_by_month_counts_dates_not_tiles():
+    # 18 Aug is seen by two overlapping tiles. It is one date: both copies go
+    # on to the reader (which keeps one), and the month still gets 2 dates.
+    items = [
+        _item("2025-08-18", tile=("29", "S", "NB")),
+        _item("2025-08-18", tile=("29", "S", "NC")),
+        _item("2025-08-13"),
+        _item("2025-08-03"),
+    ]
+    chosen = sl.spread_by_month(items, date(2025, 8, 17), max_items=12)
+    assert sorted(c.id for c in chosen) == [
+        "S2A_29SNB_20250813_0_L2A",
+        "S2A_29SNB_20250818_0_L2A",
+        "S2A_29SNC_20250818_0_L2A",
+    ]
+    assert len(sl.spread_by_month(items, date(2025, 8, 17), max_items=1)) == 2
+
+
+def _two_tiles_same_day():
+    """One sample point inside the overlap of tiles 29SNB and 29SNC on one day.
+
+    29SNB sees 4 bare pixels at the point, 29SNC sees 9 (e.g. a cloud edge
+    only on the 29SNB granule). A second, single-tile date is bare everywhere.
+    """
+    b_partial = bands(0.1, 0.05, (3, 3))
+    b_partial["nir"].flat[:5] = 0.8  # green: 5 of 9 pixels are not bare
+    scenes = {
+        "S2A_29SNB_20251003_0_L2A": (b_partial, np.full((3, 3), 5, np.uint8)),
+        "S2A_29SNC_20251003_0_L2A": (
+            bands(0.1, 0.05, (3, 3)),
+            np.full((3, 3), 5, np.uint8),
+        ),
+        "S2B_29SNB_20251008_0_L2A": (
+            bands(0.1, 0.05, (3, 3)),
+            np.full((3, 3), 5, np.uint8),
+        ),
+    }
+    items = [
+        SimpleNamespace(
+            id=i, properties={"datetime": f"{i[10:14]}-{i[14:16]}-{i[16:18]}T11:20:00Z"}
+        )
+        for i in scenes
+    ]
+    return scenes, items
+
+
+def test_extract_features_keeps_one_observation_per_date_across_tiles():
+    scenes, items = _two_tiles_same_day()
+    rows = sl.extract_features(
+        [sl.Sample("P1", 38.0, -8.0, date(2025, 10, 1))],
+        lambda s: items,
+        lambda item, s: scenes[item.id],
+        terrain=None,
+        log=lambda m: None,
+    )
+    r = rows[0]
+    assert r["n_scenes_read"] == 2 and r["n_scenes_used"] == 2
+    assert r["n_bare_pixels"] == 9 + 9  # not 4 + 9 + 9
+    assert r["scene_ids"] == "S2A_29SNC_20251003_0_L2A;S2B_29SNB_20251008_0_L2A"
+    assert r["same_day_dropped"] == "S2A_29SNB_20251003_0_L2A"
+
+
+def test_same_day_tiles_tie_goes_to_the_lower_item_id():
+    scenes, items = _two_tiles_same_day()
+    scenes["S2A_29SNB_20251003_0_L2A"] = scenes["S2A_29SNC_20251003_0_L2A"]
+    rows = sl.extract_features(
+        [sl.Sample("P1", 38.0, -8.0, date(2025, 10, 1))],
+        lambda s: list(reversed(items)),  # catalogue order must not matter
+        lambda item, s: scenes[item.id],
+        terrain=None,
+        log=lambda m: None,
+    )
+    assert "S2A_29SNB_20251003_0_L2A" in rows[0]["scene_ids"].split(";")
+    assert rows[0]["same_day_dropped"] == "S2A_29SNC_20251003_0_L2A"
+
+
+def test_bare_availability_counts_overlapping_tiles_once(tmp_path):
+    scenes, items = _two_tiles_same_day()
+    for it in items:
+        b, scl = scenes[it.id]
+        sl.save_scene_cache(
+            sl.scene_cache_path(tmp_path, "P1", it.id),
+            b,
+            scl,
+            it.id,
+            it.properties["datetime"],
+        )
+    r = sl.bare_availability(sl.load_cache_dir(tmp_path), min_pixels=1)
+    p = r["per_sample"]["P1"]
+    assert p["dates_read"] == 2 and p["bare_dates"] == 2
+    assert p["bare_pixels"] == 9 + 9
+
+
 def test_catalogue_search_uses_coarse_cell_not_the_point():
     cell = sl.coarse_cell(37.9512, -7.9871)
     assert cell == [-8.0, 37.9, -7.9, 38.0]
