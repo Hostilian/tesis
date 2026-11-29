@@ -223,7 +223,7 @@ def cmd_overlap(args: argparse.Namespace) -> int:
             "valid": valid,
             "file": _rel(run_dir / "change_classes.tif"),
             "sha256": _sha(run_dir / "change_classes.tif"),
-            "what": "patch pixels exactly as written by the published run; valid = finite delta",
+            "what": "patch pixels exactly as written by the published run; valid = finite delta; same flag layer as reference_cos.json agreement_matrix",
             "fidelity": {
                 "increase_pixels": int((classes == 1).sum()),
                 "increase_pixels_in_results_json": ch["increase_pixels_in_patches"],
@@ -236,7 +236,7 @@ def cmd_overlap(args: argparse.Namespace) -> int:
             "valid": valid,
             "file": _rel(run_dir / f"delta_{cfg['index']}.tif"),
             "sha256": _sha(run_dir / f"delta_{cfg['index']}.tif"),
-            "what": f"raw flags before the patch filter: delta > {t} / delta < -{t} (published threshold); same basis as reference_cos.json",
+            "what": f"raw flags before the patch filter: delta > {t} / delta < -{t} (published threshold); not filtered to patches >= min_patch_ha",
             "fidelity": {
                 "increase_pixels": int((raw == 1).sum()),
                 "increase_pixels_in_results_json": ch["increase_pixels_raw"],
