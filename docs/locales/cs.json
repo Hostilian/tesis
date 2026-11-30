@@ -28,7 +28,7 @@
     "statHeaderDesc": "Křížová analýza vesmírných indikátorů proti regionální makroekonomice a registrům ground-truth.",
     "statChartTitle": "Korelace nočního osvětlení VIIRS a HDP",
     "statChartDesc": "Červená oblast označuje průmyslovou energetickou krizi v roce 2023; modrá oblast značí oživení automobilového sektoru v roce 2025.",
-    "statMetricsTitle": "Empirické Výkonnostní Metriky",
+    "statMetricsTitle": "Staré metriky z konceptu (staženo)",
     "statLabelN": "Velikost Vzorku",
     "statLabelTiles": "Objem Snímání",
     "bandDescriptions": {
@@ -47,7 +47,7 @@
       "sections": [
         { "name": "1.1 Kontext a motivace", "text": "V moderní digitální ekonomice se informační inženýrství rozšířilo za terestriální hranice. Vznik satelitních konstelací pro pozorování Země (EO) ve spojení s cloudovými platformami dal vzniknout novému oboru: Vesmírné ekonomické inteligenci." },
         { "name": "1.2 Formulace problému", "text": "Navzdory dostatku otevřených satelitních dat přetrvává kritická mezera: jak převést surové multi-spektrální rastrové snímky do strukturovaných ekonomických anomálií." },
-        { "name": "1.3 Výzkumné otázky", "text": "RQ1: Jak spolehlivě dokážou otevřená satelitní API identifikovat lokalizované anomálie těžby surovin ve srovnání s úředními registry?<br>RQ2: Jaká je korelace mezi kolísáním nočního osvětlení VIIRS a makro/mikroekonomickými ukazateli?<br>RQ3: Jaká výkonnostní omezení limitují škálovatelnost bezplatných satelitních API?" }
+        { "name": "1.3 Výzkumné otázky z konceptu (staženo)", "text": "Dřívější koncepty kladly otázky, na které tento panel nemůže odpovědět, protože používá syntetická data. Proto jsou stažené. Výzkumné otázky práce se týkají portugalské případové studie Sentinel-2." }
       ]
     },
     "2": {
@@ -74,21 +74,21 @@
     "5": {
       "title": "Kapitola 5: Výsledky",
       "sections": [
-        { "name": "5.1 Případové studie", "text": "Salar de Atacama (Chile) vykázala expanzi odpařovacích nádrží na lithium (nárůst NDWI na 0.58). Madre de Dios (Peru) detekovala nelegální těžbu zlata (pokles NDVI na -0.52). Mladá Boleslav (ČR) prokázala korelaci nočního osvětlení s HDP (r = 0.724)." },
-        { "name": "5.2 Validace hypotéz", "text": "Hypotéza H1 (F1-score > 0.80) byla validována s F1 = 0.907. Hypotéza H2 (korelace noční radiance r >= 0.65) byla validována s r = 0.724 (p = 0.0002)." }
+        { "name": "5.1 Případové studie", "text": "Ukázková data, ne výsledek. Případové studie na tomto panelu (Salar de Atacama, Madre de Dios, české průmyslové lokality) používají syntetická data. Výsledky práce pocházejí z portugalské případové studie Sentinel-2." },
+        { "name": "5.2 Staré údaje z konceptu (staženo)", "text": "Dřívější koncepty uváděly hodnoty F1, Pearsonova r a Moranova I. Nelze je dohledat k datům, kódu ani označenému vzorku, proto nejsou výsledky a už se nezobrazují." }
       ]
     },
     "6": {
       "title": "Kapitola 6: Diskuze",
       "sections": [
-        { "name": "6.1 Přínosy a limity", "text": "Tato práce ukazuje, že otevřená satelitní API ve spojení s bezdozorovými algoritmy Isolation Forest mohou s vysokou přesností detekovat skryté anomálie v těžbě a průmyslu, a vytvořit tak rámec pro audit dodavatelských řetězců v reálném čase." },
+        { "name": "6.1 Přínosy a limity", "text": "Pouze ukázka. Tento panel je raná ukázka postavená na syntetických datech. Netvrdí nic o přesnosti detekce." },
         { "name": "6.2 Limity studie", "text": "Hlavními omezeními jsou oblačnost v optických kanálech a prostorové rozlišení (10m) postrádající detekci mikro-aktivit, což lze v budoucnu vyřešit integrací Sentinel-1 SAR a atmosférických senzorů." }
       ]
     },
     "7": {
       "title": "Kapitola 7: Závěr",
       "sections": [
-        { "name": "7.1 Souhrn přínosů", "text": "Byl vytvořen plně reprodukovatelný model pro detekci ekonomických anomálií ze satelitních dat s interaktivním dashboardem nasazeným na GitHub Pages spojující GEE, CDSE a indikátory Světové banky." }
+        { "name": "7.1 Souhrn přínosů", "text": "Pouze ukázka. Tento panel je raná ukázka postavená na syntetických datech. Jeho modely anomálií nejsou ověřené. Dohledatelnou částí práce je portugalská případová studie Sentinel-2." }
       ]
     }
   }

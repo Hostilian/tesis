@@ -71,11 +71,15 @@ def _clean(obj: Any) -> Any:
     return obj
 
 
-def write_json(path: Path, payload: Any) -> None:
+def write_json(path: Path, payload: Any, compact: bool = False) -> None:
+    """Write UTF-8 JSON with LF endings; ``compact`` drops indentation and spaces (GeoJSON)."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    layout: dict[str, Any] = (
+        {"indent": None, "separators": (",", ":")} if compact else {"indent": 2}
+    )
     # LF on every OS: the manifest hashes these bytes, and Git normalises line endings.
     text = (
-        json.dumps(_clean(payload), indent=2, ensure_ascii=False, default=_json_default)
+        json.dumps(_clean(payload), ensure_ascii=False, default=_json_default, **layout)
         + "\n"
     )
     path.write_bytes(text.encode("utf-8"))
@@ -465,8 +469,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     pix_area = grid.pixel_size**2
     min_px = max(1, int(np.ceil(cfg.min_patch_ha * 10_000 / pix_area)))
 
-    inc = np.nan_to_num(delta, nan=0) > threshold
-    dec = np.nan_to_num(delta, nan=0) < -threshold
+    inc, dec = cs.flag_changes(delta, threshold)
     water_either = (before.scl == 6) | (after.scl == 6)
     water_flagged = int(((inc | dec) & water_either).sum())
     if cfg.extra.get("exclude_water_from_change", False):
@@ -666,6 +669,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "run_id": run_id,
             "features": feats,
         },
+        compact=True,
     )
 
     outputs["sensitivity_csv"] = pub / "sensitivity.csv"
@@ -870,7 +874,7 @@ def _read_local(path: Path) -> np.ndarray:
 
 def cmd_evaluate_cos(args: argparse.Namespace) -> int:
     """Compare the latest run's change flags with DGT COS 2018v4 -> 2025v1."""
-    from shapely.geometry import box, mapping, shape
+    from shapely.geometry import mapping, shape
 
     from pipeline.src import reference_cos as rc
 
@@ -891,7 +895,10 @@ def cmd_evaluate_cos(args: argparse.Namespace) -> int:
 
     fetched_at = cs.utc_now()
     layers: dict[str, Any] = {}
-    aoi_box = box(*cfg.bbox)
+    # The fetch uses the lat/lon AOI box (the published numbers depend on it);
+    # the saved copies are clipped to the whole analysis grid, so the polygon
+    # evaluation can be re-run offline from them.
+    footprint = rc.grid_footprint_wgs84(grid)
     for year, (coll, prefix) in rc.COLLECTIONS.items():
         feats = rc.fetch_features(coll, cfg.bbox)
         raster, codes = rc.rasterize_classes(feats, prefix, grid)
@@ -904,7 +911,7 @@ def cmd_evaluate_cos(args: argparse.Namespace) -> int:
         }
         clipped = []
         for f in feats:
-            g = shape(f["geometry"]).intersection(aoi_box)
+            g = shape(f["geometry"]).intersection(footprint)
             if g.is_empty:
                 continue
             props = {
@@ -923,7 +930,8 @@ def cmd_evaluate_cos(args: argparse.Namespace) -> int:
             pub / f"reference_{coll}.geojson",
             {
                 "type": "FeatureCollection",
-                "name": f"{coll} clipped to {cfg.case_id} AOI",
+                "name": f"{coll} clipped to the {cfg.case_id} analysis grid",
+                "clip": f"polygons intersecting the AOI box {list(cfg.bbox)}, clipped to the outline of the analysis grid ({grid.crs}, {grid.width} x {grid.height} px)",
                 "data_status": "public_observation",
                 "attribution": rc.COS_ATTRIBUTION,
                 "license": rc.COS_LICENSE,
@@ -931,6 +939,7 @@ def cmd_evaluate_cos(args: argparse.Namespace) -> int:
                 "retrieved_at": fetched_at,
                 "features": clipped,
             },
+            compact=True,
         )
 
     r18, r25 = layers["2018"], layers["2025"]

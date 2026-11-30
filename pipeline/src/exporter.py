@@ -1,10 +1,43 @@
 import os
+import re
 import json
 import logging
+import shutil
 
 from typing import Any, List, Optional
 
 from pipeline.src.provenance import build_dataset_provenance
+
+# Folder names the exporter itself creates under docs/api/v1/anomalies/.
+ANOMALY_ID_PATTERN = re.compile(r"^anomaly_[a-z]+_[0-9]+$")
+
+
+def remove_stale_anomaly_dirs(anoms_dir: str, listed_ids: set[str]) -> list[str]:
+    """Delete per-anomaly folders whose id is no longer in the index.
+
+    Only folders whose name matches ANOMALY_ID_PATTERN and that hold nothing
+    but the exporter's own index.json are removed. Anything else is left alone.
+    Returns the removed folder names, sorted.
+    """
+    removed: list[str] = []
+    if not os.path.isdir(anoms_dir):
+        return removed
+    for entry in sorted(os.listdir(anoms_dir)):
+        path = os.path.join(anoms_dir, entry)
+        if entry in listed_ids or not ANOMALY_ID_PATTERN.match(entry):
+            continue
+        if os.path.islink(path) or not os.path.isdir(path):
+            continue
+        contents = os.listdir(path)
+        if contents not in ([], ["index.json"]):
+            logging.warning(
+                f"Not removing stale anomaly folder {path}: unexpected files {contents}"
+            )
+            continue
+        logging.info(f"Removing stale static API endpoint: {path}")
+        shutil.rmtree(path)
+        removed.append(entry)
+    return removed
 
 
 class GeospatialExporter:
@@ -104,8 +137,6 @@ class GeospatialExporter:
         """
         Generate static REST API endpoints mirroring a real API in docs/api/v1/
         """
-        import shutil
-
         api_dir = os.path.abspath(os.path.join(self.output_dir, "../api/v1"))
         os.makedirs(api_dir, exist_ok=True)
 
@@ -128,6 +159,10 @@ class GeospatialExporter:
             logging.info(f"Saving static API endpoint: {single_path}")
             with open(single_path, "w", encoding="utf-8") as f:
                 json.dump(anom, f, indent=2)
+
+        # Folders for records that are no longer listed would otherwise stay
+        # online as orphaned endpoints.
+        remove_stale_anomaly_dirs(anoms_dir, {str(a["id"]) for a in anomalies})
 
         # 2. datasets endpoint
         if datasets_meta is None:

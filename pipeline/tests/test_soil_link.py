@@ -174,6 +174,99 @@ def test_dedupe_overpasses_keeps_the_reprocessed_copy():
     ]
 
 
+def test_spread_by_month_counts_dates_not_tiles():
+    # 18 Aug is seen by two overlapping tiles. It is one date: both copies go
+    # on to the reader (which keeps one), and the month still gets 2 dates.
+    items = [
+        _item("2025-08-18", tile=("29", "S", "NB")),
+        _item("2025-08-18", tile=("29", "S", "NC")),
+        _item("2025-08-13"),
+        _item("2025-08-03"),
+    ]
+    chosen = sl.spread_by_month(items, date(2025, 8, 17), max_items=12)
+    assert sorted(c.id for c in chosen) == [
+        "S2A_29SNB_20250813_0_L2A",
+        "S2A_29SNB_20250818_0_L2A",
+        "S2A_29SNC_20250818_0_L2A",
+    ]
+    assert len(sl.spread_by_month(items, date(2025, 8, 17), max_items=1)) == 2
+
+
+def _two_tiles_same_day():
+    """One sample point inside the overlap of tiles 29SNB and 29SNC on one day.
+
+    29SNB sees 4 bare pixels at the point, 29SNC sees 9 (e.g. a cloud edge
+    only on the 29SNB granule). A second, single-tile date is bare everywhere.
+    """
+    b_partial = bands(0.1, 0.05, (3, 3))
+    b_partial["nir"].flat[:5] = 0.8  # green: 5 of 9 pixels are not bare
+    scenes = {
+        "S2A_29SNB_20251003_0_L2A": (b_partial, np.full((3, 3), 5, np.uint8)),
+        "S2A_29SNC_20251003_0_L2A": (
+            bands(0.1, 0.05, (3, 3)),
+            np.full((3, 3), 5, np.uint8),
+        ),
+        "S2B_29SNB_20251008_0_L2A": (
+            bands(0.1, 0.05, (3, 3)),
+            np.full((3, 3), 5, np.uint8),
+        ),
+    }
+    items = [
+        SimpleNamespace(
+            id=i, properties={"datetime": f"{i[10:14]}-{i[14:16]}-{i[16:18]}T11:20:00Z"}
+        )
+        for i in scenes
+    ]
+    return scenes, items
+
+
+def test_extract_features_keeps_one_observation_per_date_across_tiles():
+    scenes, items = _two_tiles_same_day()
+    rows = sl.extract_features(
+        [sl.Sample("P1", 38.0, -8.0, date(2025, 10, 1))],
+        lambda s: items,
+        lambda item, s: scenes[item.id],
+        terrain=None,
+        log=lambda m: None,
+    )
+    r = rows[0]
+    assert r["n_scenes_read"] == 2 and r["n_scenes_used"] == 2
+    assert r["n_bare_pixels"] == 9 + 9  # not 4 + 9 + 9
+    assert r["scene_ids"] == "S2A_29SNC_20251003_0_L2A;S2B_29SNB_20251008_0_L2A"
+    assert r["same_day_dropped"] == "S2A_29SNB_20251003_0_L2A"
+
+
+def test_same_day_tiles_tie_goes_to_the_lower_item_id():
+    scenes, items = _two_tiles_same_day()
+    scenes["S2A_29SNB_20251003_0_L2A"] = scenes["S2A_29SNC_20251003_0_L2A"]
+    rows = sl.extract_features(
+        [sl.Sample("P1", 38.0, -8.0, date(2025, 10, 1))],
+        lambda s: list(reversed(items)),  # catalogue order must not matter
+        lambda item, s: scenes[item.id],
+        terrain=None,
+        log=lambda m: None,
+    )
+    assert "S2A_29SNB_20251003_0_L2A" in rows[0]["scene_ids"].split(";")
+    assert rows[0]["same_day_dropped"] == "S2A_29SNC_20251003_0_L2A"
+
+
+def test_bare_availability_counts_overlapping_tiles_once(tmp_path):
+    scenes, items = _two_tiles_same_day()
+    for it in items:
+        b, scl = scenes[it.id]
+        sl.save_scene_cache(
+            sl.scene_cache_path(tmp_path, "P1", it.id),
+            b,
+            scl,
+            it.id,
+            it.properties["datetime"],
+        )
+    r = sl.bare_availability(sl.load_cache_dir(tmp_path), min_pixels=1)
+    p = r["per_sample"]["P1"]
+    assert p["dates_read"] == 2 and p["bare_dates"] == 2
+    assert p["bare_pixels"] == 9 + 9
+
+
 def test_catalogue_search_uses_coarse_cell_not_the_point():
     cell = sl.coarse_cell(37.9512, -7.9871)
     assert cell == [-8.0, 37.9, -7.9, 38.0]
@@ -199,6 +292,90 @@ def test_extract_features_never_raises_and_keeps_order():
     assert "catalogue down" in rows[1]["errors"] and math.isnan(rows[1]["red"])
     assert rows[0]["n_scenes_used"] == 2 and rows[0]["n_scenes_read"] == 2
     assert "OSError" in rows[0]["errors"]
+
+
+def test_scene_cache_allows_offline_threshold_sensitivity(tmp_path):
+    samples = [sl.Sample(s, 38.0, -8.0, date(2025, 10, 1)) for s in ("P1", "P2")]
+    scenes = {  # P1: one bare autumn date, one straw date; P2: green crop only
+        ("P1", "2025-10-03"): bands(0.15, 0.05, (4, 4)),
+        ("P1", "2025-07-20"): bands(0.20, 0.11, (4, 4)),
+        ("P2", "2025-10-03"): bands(0.60, 0.05, (4, 4)),
+    }
+
+    def search(s):
+        return [
+            SimpleNamespace(id=f"S2_{d}", properties={"datetime": d + "T11:00:00Z"})
+            for (sid, d) in scenes
+            if sid == s.sample_id
+        ]
+
+    calls = []
+
+    def reader(item, s):
+        calls.append(item.id)
+        return scenes[(s.sample_id, item.properties["datetime"][:10])], np.full(
+            (4, 4), 5, np.uint8
+        )
+
+    kw = dict(terrain=None, log=lambda m: None, cache_dir=tmp_path)
+    first = sl.extract_features(samples, search, reader, **kw)
+    assert len(calls) == 3 and len(list(tmp_path.rglob("*.npz"))) == 3
+
+    def offline(item, s):
+        raise AssertionError("must not download again")
+
+    again = sl.extract_features(samples, search, offline, **kw)
+    assert [r["n_scenes_used"] for r in again] == [r["n_scenes_used"] for r in first]
+
+    cache = sl.load_cache_dir(tmp_path)
+    assert sorted(cache) == ["P1", "P2"] and len(cache["P1"]) == 2
+    strict = sl.bare_availability(cache, 0.25, 0.10)
+    assert strict["per_sample"]["P1"]["bare_dates"] == 1
+    assert strict["share_any_bare_date"] == 0.5 and strict["share_usable"] == 0.5
+    assert strict["by_month"]["10"] == {"dates_read": 2, "bare": 1}
+    loose = sl.bare_availability(cache, 0.25, 0.125)  # the straw date now counts
+    assert loose["per_sample"]["P1"]["bare_dates"] == 2
+    assert loose["median_bare_dates"] == 1.0
+    # restrict to the scenes of one run
+    sub = sl.load_cache_dir(tmp_path, {"P1": ["S2_2025-10-03"]})
+    assert list(sub) == ["P1"] and len(sub["P1"]) == 1
+
+
+def test_soilgrids_point_converts_units_from_the_response():
+    """Offline: a fake transport returns the shape of the real API response."""
+    seen = {}
+
+    def fake(url, params, timeout):
+        seen["url"], seen["params"] = url, list(params)
+        layer = lambda name, mapped, target, v: {  # noqa: E731
+            "name": name,
+            "unit_measure": {
+                "d_factor": 10,
+                "mapped_units": mapped,
+                "target_units": target,
+            },
+            "depths": [{"label": "0-5cm", "values": {"mean": v}}],
+        }
+        return {
+            "type": "Feature",
+            "properties": {
+                "layers": [
+                    layer("clay", "g/kg", "%", 165),
+                    layer("soc", "dg/kg", "g/kg", None),  # no data in this cell
+                ]
+            },
+        }
+
+    out = sl.soilgrids_point(37.94, -7.90, transport=fake)
+    assert seen["url"] == sl.SOILGRIDS_URL
+    params = seen["params"]
+    assert ("property", "soc") in params and ("depth", "0-5cm") in params
+    assert out["values"]["clay"]["value"] == pytest.approx(16.5)
+    assert out["values"]["clay"]["unit"] == "%"
+    assert math.isnan(out["values"]["soc"]["value"])
+    assert "CC-BY 4.0" in out["licence"]
+    empty = sl.soilgrids_point(0, 0, transport=lambda *a: {"properties": {}})
+    assert math.isnan(empty["values"]["clay"]["value"])
 
 
 def test_terrain_errors_are_recorded_not_silent():
@@ -306,6 +483,57 @@ def test_planted_signal_screen_points_at_the_right_band():
     assert "swir16" in {r["feature"] for r in res["screen"] if r.get("q_fdr", 1) < 0.05}
 
 
+def test_nested_cv_chooses_inside_each_training_set():
+    from sklearn.dummy import DummyRegressor
+    from sklearn.linear_model import LinearRegression
+
+    rng = np.random.default_rng(0)
+    X = rng.normal(0, 1, (120, 3))
+    y = 2 * X[:, 0] + rng.normal(0, 0.3, 120)
+    groups = np.repeat(np.arange(12), 10)
+    models = {"mean": DummyRegressor(), "linear": LinearRegression()}
+    pred, chosen = sl.nested_cv_predictions(
+        models, ["mean", "linear"], X, y, groups, n_splits=5
+    )
+    assert chosen == ["linear"] * 5 and np.isfinite(pred).all()
+    # one training block only -> no inner comparison possible, first candidate
+    _, chosen = sl.nested_cv_predictions(
+        models, ["mean", "linear"], X[:20], y[:20], groups[:20], n_splits=2
+    )
+    assert chosen == ["mean", "mean"]
+
+
+def test_nested_cv_r2_is_not_flattered_by_picking_the_best_model():
+    """On noise, the max of per-model CV R2 is optimistic; nested CV is not."""
+    from sklearn.dummy import DummyRegressor
+    from sklearn.linear_model import Ridge
+
+    rng = np.random.default_rng(3)
+    X = rng.normal(0, 1, (100, 17))
+    y = rng.normal(0, 1, 100)
+    groups = np.repeat(np.arange(20), 5)
+    models = {"baseline_mean": DummyRegressor()}
+    models.update({f"ridge_{a:g}": Ridge(alpha=a) for a in np.logspace(-2, 3, 12)})
+    cands = [m for m in models if m != "baseline_mean"]
+
+    def cv_r2(c):
+        pred = sl.cross_validated_predictions(models[c], X, y, groups, 5)
+        return sl._metrics(y, pred)["r2"]
+
+    plain = max(cv_r2(c) for c in cands)
+    pred, _ = sl.nested_cv_predictions(models, cands, X, y, groups, 5)
+    assert sl._metrics(y, pred)["r2"] <= plain
+
+
+def test_evaluate_reports_nested_cv_for_the_best_model():
+    res = _evaluate("planted_signal", 1)
+    cv = res["best_model_cv"]
+    assert len(cv["chosen_per_fold"]) == res["cv_folds"]
+    assert set(cv["chosen_per_fold"]) <= {"ridge", "pls"}
+    assert cv["r2"] <= res["models"][res["best_model"]]["r2"] + 0.05
+    assert cv["r2"] > 0.2
+
+
 def test_detrend_removes_a_quadratic_surface():
     rng = np.random.default_rng(0)
     xy = rng.uniform(0, 50, (300, 2))
@@ -364,6 +592,62 @@ def test_area_of_applicability_handles_many_samples():
     assert aoa["di_train"].shape == (20000,)
 
 
+def _cli():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "run_soil_link.py"
+    spec = importlib.util.spec_from_file_location("run_soil_link", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _write_features(path, rows):
+    import csv
+
+    cols = ["sample_id", *sl.FEATURE_NAMES, "elevation_m"]
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(cols)
+        for i, (sid, vals) in enumerate(rows):
+            cells = ["" if math.isnan(v) else f"{v:.6f}" for v in vals]
+            w.writerow([sid, *cells, 100 + i])  # terrain always present
+
+
+def test_aoa_cli_flags_new_places_outside_the_training_data(tmp_path, capsys):
+    import csv
+
+    rng = np.random.default_rng(0)
+    p = len(sl.FEATURE_NAMES)
+    train = [(f"T{i}", rng.normal(0.25, 0.05, p)) for i in range(60)]
+    train.append(("T_nan", np.full(p, math.nan)))  # no bare soil: ignored
+    new = [
+        ("N_like", rng.normal(0.25, 0.05, p)),
+        ("N_far", np.full(p, 3.0)),
+        ("N_none", np.full(p, math.nan)),
+    ]
+    _write_features(tmp_path / "train.csv", train)
+    _write_features(tmp_path / "new.csv", new)
+    out = tmp_path / "aoa.csv"
+    code = _cli().main(
+        [
+            "aoa",
+            "--features",
+            str(tmp_path / "train.csv"),
+            "--new",
+            str(tmp_path / "new.csv"),
+            "--out",
+            str(out),
+        ]
+    )
+    assert code == 0
+    with open(out, newline="", encoding="utf-8") as fh:
+        got = {r["sample_id"]: r["aoa"] for r in csv.DictReader(fh)}
+    assert got == {"N_like": "inside", "N_far": "outside", "N_none": "no_features"}
+    assert "from 60 training rows" in capsys.readouterr().out
+
+
 def test_prediction_interval_covers_requested_share_on_new_data():
     rng = np.random.default_rng(0)
     y = rng.normal(0, 1, 4000)
@@ -381,3 +665,22 @@ def test_samples_needed_matches_standard_table_and_inflates():
     assert sl.samples_needed(0.3, n_tests=3) > 85
     with pytest.raises(ValueError):
         sl.samples_needed(1.0)
+
+
+def test_one_per_date_keeps_one_item_when_tiles_overlap():
+    # Same day, two tiles overlap at the point: keep the one with more bare pixels.
+    obs = [
+        ("2025-08-01", "S2A_29SNB_20250801_0_L2A", 12),
+        ("2025-08-01", "S2A_29SNC_20250801_0_L2A", 30),
+        ("2025-08-05", "S2A_29SNB_20250805_0_L2A", 9),
+        ("", "no-date-item", 4),
+    ]
+    kept, dropped = sl.one_per_date(obs)
+    assert kept == [1, 2, 3]
+    assert dropped == [0]
+
+
+def test_one_per_date_ties_go_to_lowest_item_id():
+    obs = [("2025-08-01", "S2A_29SNC_b", 20), ("2025-08-01", "S2A_29SNB_a", 20)]
+    kept, dropped = sl.one_per_date(obs)
+    assert kept == [1] and dropped == [0]

@@ -4,8 +4,29 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{amssymb}
+% ISO 690 references. No BibTeX iso690.bst exists on CTAN, so the old
+% \bibliographystyle{iso690} never produced a bibliography. biblatex-iso690 is
+% the maintained ISO 690 style; build with biber. Numeric, because the
+% chapters cite with numbered markers. Use style=iso-authoryear if the faculty
+% asks for author-year.
+% Code blocks: wrap long lines instead of running into the margin. The
+% converter writes plain verbatim; fvextra's Verbatim takes its place.
+% fvextra must come before csquotes.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=iso-numeric]{biblatex}
+\addbibresource{references.bib}
+% Chapter 7 uses the emoji U+2705; pdflatex has no glyph for it. Print a check mark.
+\DeclareUnicodeCharacter{2705}{\checkmark}
+\usepackage{xurl}       % \url and \path may break after any character
 \usepackage{hyperref}
 \usepackage{booktabs}
+\usepackage{array}      % p{} columns with \raggedright in the appendix tables
+\usepackage{longtable}  % appendix tables longer than one page
+\usepackage{tabularx}   % converted Markdown tables wrap long cells
+% Let TeX stretch spaces a little more before a line runs into the margin.
+\setlength{\emergencystretch}{3em}
 \usepackage{geometry}
 \geometry{left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 
@@ -71,10 +92,10 @@
 \input{chapters/07_conclusion}
 
 \appendix
-\chapter{Full Code Repository Structure}
+\chapter{Repository Structure}
 \input{chapters/appendix_a_repo}
 
-\chapter{API Documentation References}
+\chapter{External Endpoints}
 \input{chapters/appendix_b_apis}
 
 \chapter{Dataset Metadata}
@@ -90,7 +111,6 @@
 \input{chapters/appendix_f_acronyms}
 
 \backmatter
-\bibliographystyle{iso690}
-\bibliography{references}
+\printbibliography[heading=bibintoc]
 
 \end{document}

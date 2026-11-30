@@ -58,14 +58,14 @@ const academicChapters = {
     "5": {
         title: "Chapter 5: Results & Analysis",
         sections: [
-            { name: "5.1 Case Study Highlights", text: "Salar de Atacama (Chile) showed lithium evaporation pond extensions (NDWI surge to 0.58). Madre de Dios (Peru) flagged illegal mining clearings (NDVI drop to -0.52). Czechia industrial nodes showed quarterly GDP correlation (r = 0.724)." },
-            { name: "5.2 Hypothesis Validation", text: "Earlier illustrative thesis drafts reported F1 = 0.907 and r = 0.724. These figures have not been independently validated against real scene-level satellite pixels and labeled ground truth." }
+            { name: "5.1 Case Study Highlights", text: "Demo data, not a result. The case-study cards on this dashboard (Salar de Atacama, Madre de Dios, Czech industrial sites) use synthetic data. The thesis results come from the Portuguese Sentinel-2 case study." },
+            { name: "5.2 Old Draft Figures (Withdrawn)", text: "Earlier drafts showed F1, Pearson r and Moran's I values. They cannot be traced to data, code or a labelled sample, so they are not results and are no longer shown." }
         ]
     },
     "6": {
         title: "Chapter 6: Discussion & Conclusion",
         sections: [
-            { name: "6.1 Research Contributions", text: "This thesis demonstrates that open-access satellite APIs, in conjunction with unsupervised Isolation Forests, can detect hidden mining and industrial anomalies with high accuracy, establishing a framework for real-time supply chain auditing." },
+            { name: "6.1 Research Contributions", text: "Demo only. This dashboard is an early demonstrator built on synthetic data. It makes no claim about detection accuracy." },
             { name: "6.2 Study Limitations", text: "Primary constraints include cloud obstruction in optical channels and spatial resolutions (10m) missing micro-scale operations, which can be mitigated in future work via Sentinel-1 SAR and atmospheric sensor fusion." },
             { name: "6.9 Portfolio & VC Applications", text: "Demonstrates immediate translational value of satellite telemetry for hedge funds and venture capital, bridging Earth observation indices with portfolio allocation rules, CRO risk ceilings ($50M cap), and standardized compliance JSON output." }
         ]
@@ -73,7 +73,7 @@ const academicChapters = {
     "7": {
         title: "Chapter 7: Summary",
         sections: [
-            { name: "7.1 Summary of Contributions", text: "This research demonstrator combines provider-client scaffolding with synthetic satellite features and reproducible unit tests. Real scene-level raster ingestion and independent scientific validation remain future work." }
+            { name: "7.1 Summary of Contributions", text: "Demo only. This dashboard is an early demonstrator built on synthetic data. Its anomaly models are not validated. The traceable part of the thesis is the Portuguese Sentinel-2 case study." }
         ]
     }
 };
@@ -84,7 +84,7 @@ const academicChaptersCS = {
         sections: [
             { name: "1.1 Kontext a motivace", text: "V moderní digitální ekonomice se informační inženýrství rozšířilo za terestriální hranice. Vznik satelitních konstelací pro pozorování Země (EO) ve spojení s cloudovými platformami dal vzniknout novému oboru: Vesmírné ekonomické inteligenci." },
             { name: "1.2 Formulace problému", text: "Navzdory dostatku otevřených satelitních dat přetrvává kritická mezera: jak převést surové multi-spektrální rastrové snímky do strukturovaných ekonomických anomálií." },
-            { name: "1.3 Výzkumné otázky", text: "RQ1: Jak spolehlivě dokážou otevřená satelitní API identifikovat lokalizované anomálie těžby surovin ve srovnání s úředními registry?<br>RQ2: Jaká je korelace mezi kolísáním nočního osvětlení VIIRS a makro/mikroekonomickými ukazateli?<br>RQ3: Jaká výkonnostní omezení limitují škálovatelnost bezplatných satelitních API?" }
+            { name: "1.3 Výzkumné otázky z konceptu (staženo)", text: "Dřívější koncepty kladly otázky, na které tento panel nemůže odpovědět, protože používá syntetická data. Proto jsou stažené. Výzkumné otázky práce se týkají portugalské případové studie Sentinel-2." }
         ]
     },
     "2": {
@@ -109,20 +109,20 @@ const academicChaptersCS = {
     "5": {
         title: "Kapitola 5: Výsledky",
         sections: [
-            { name: "5.1 Případové studie", text: "Salar de Atacama (Chile) vykázala expanzi odpařovacích nádrží na lithium (nárůst NDWI). Madre de Dios (Peru) detekovala nelegální těžbu zlata (pokles NDVI). Mladá Boleslav (ČR) prokázala korelaci nočního osvětlení s HDP (r = 0.724)." }
+            { name: "5.1 Případové studie", text: "Ukázková data, ne výsledek. Případové studie na tomto panelu (Salar de Atacama, Madre de Dios, české průmyslové lokality) používají syntetická data. Výsledky práce pocházejí z portugalské případové studie Sentinel-2." }
         ]
     },
     "6": {
         title: "Kapitola 6: Diskuze",
         sections: [
-            { name: "6.1 Přínosy a limity", text: "Práce prokazuje využitelnost bezplatných API pro ekonomické předpovědi a audit dodavatelských řetězců. Hlavním limitem zůstává oblačnost a prostorové rozlišení (10m)." },
+            { name: "6.1 Přínosy a limity", text: "Pouze ukázka. Tento panel je raná ukázka postavená na syntetických datech. Netvrdí nic o přesnosti detekce." },
             { name: "6.9 Portfoliové aplikace a VC", text: "Dokazuje přímý přínos satelitní telemetrie pro rizikový kapitál a zajišťovací fondy, propojení detekce anomálií s alokačními pravidly Vanguard a CRO limitem $50 mil." }
         ]
     },
     "7": {
         title: "Kapitola 7: Závěr",
         sections: [
-            { name: "7.1 Souhrn přínosů", text: "Byl vytvořen plně reprodukovatelný model pro detekci ekonomických anomálií ze satelitních dat s interaktivním dashboardem nasazeným na GitHub Pages." }
+            { name: "7.1 Souhrn přínosů", text: "Pouze ukázka. Tento panel je raná ukázka postavená na syntetických datech. Jeho modely anomálií nejsou ověřené. Dohledatelnou částí práce je portugalská případová studie Sentinel-2." }
         ]
     }
 };
@@ -133,7 +133,7 @@ const academicChaptersES = {
         sections: [
             { name: "1.1 Contexto y Motivación", text: "En la economía digital moderna, la ingeniería de la información se ha expandido más allá de las fronteras terrestres. El surgimiento de las constelaciones de satélites de Observación de la Tierra (EO), junto con las plataformas de computación geoespacial en la nube, ha dado origen a un nuevo dominio: la Inteligencia Económica Basada en el Espacio. La teledetección ofrece alternativas continuas, independientes y espacialmente explícitas a los indicadores estadísticos tradicionales." },
             { name: "1.2 Planteamiento del Problema", text: "Traducir transmisiones de trama multiespectrales ruidosas y sin procesar en anomalías de inteligencia económica estructuradas y accionables sigue siendo una brecha de ingeniería crítica. El análisis geoespacial tradicional depende de la fotointerpretación humana localizada, que no escala para el monitoreo nacional o continental." },
-            { name: "1.3 Preguntas de Investigación", text: "PI1: ¿Con qué fiabilidad pueden las API espectrales abiertas de satélites identificar anomalías localizadas en recursos industriales y mineros en comparación con los registros reales en tierra?<br>PI2: ¿Cuál es la correlación entre las fluctuaciones de luz nocturna de VIIRS y los indicadores macro/microeconómicos en las regiones objetivo?<br>PI3: ¿Qué limitaciones de latencia del flujo de procesamiento restringen la escalabilidad de las API gratuitas de satélites para el monitoreo económico en tiempo real?" }
+            { name: "1.3 Preguntas de Investigación del Borrador (Retiradas)", text: "Borradores anteriores planteaban preguntas que este panel no puede responder, porque usa datos sintéticos. Por eso se han retirado. Las preguntas de investigación de la tesis se refieren al caso de estudio portugués con Sentinel-2." }
         ]
     },
     "2": {
@@ -161,14 +161,14 @@ const academicChaptersES = {
     "5": {
         title: "Capítulo 5: Resultados y Análisis",
         sections: [
-            { name: "5.1 Aspectos Destacados de los Casos de Estudio", text: "El Salar de Atacama (Chile) mostró extensiones de estanques de evaporación de litio (aumento de NDWI a 0.58). Madre de Dios (Perú) detectó claros de minería ilegal (caída de NDVI a -0.52). Los nodos industriales en Chequia mostraron una correlación trimestral del PIB (r = 0.724)." },
-            { name: "5.2 Validación de Hipótesis", text: "Los valores F1 = 0.907 y r = 0.724 provienen de un borrador ilustrativo y no están validados de manera independiente con escenas satelitales reales y datos de referencia." }
+            { name: "5.1 Aspectos Destacados de los Casos de Estudio", text: "Datos de demostración, no un resultado. Los casos de estudio de este panel (Salar de Atacama, Madre de Dios, sitios industriales checos) usan datos sintéticos. Los resultados de la tesis provienen del caso de estudio portugués con Sentinel-2." },
+            { name: "5.2 Cifras Antiguas del Borrador (Retiradas)", text: "Borradores anteriores mostraban valores de F1, r de Pearson e I de Moran. No se pueden rastrear hasta datos, código ni una muestra etiquetada, por lo que no son resultados y ya no se muestran." }
         ]
     },
     "6": {
         title: "Capítulo 6: Discusión y Conclusiones",
         sections: [
-            { name: "6.1 Contribuciones de la Investigación", text: "Esta tesis demuestra que las API abiertas de satélites, junto con Isolation Forests no supervisados, pueden detectar anomalías mineras e industriales ocultas con alta precisión, estableciendo un marco de trabajo para la auditoría de cadenas de suministro en tiempo real." },
+            { name: "6.1 Contribuciones de la Investigación", text: "Solo demostración. Este panel es un demostrador temprano basado en datos sintéticos. No afirma nada sobre la precisión de la detección." },
             { name: "6.2 Limitaciones del Estudio", text: "Las restricciones principales incluyen la obstrucción por nubes en canales ópticos y resoluciones espaciales (10m) que omiten operaciones a microescala, las cuales pueden mitigarse en trabajos futuros mediante Sentinel-1 SAR y fusión de sensores atmosféricos." },
             { name: "6.9 Aplicaciones de Cartera y Capital de Riesgo", text: "Demuestra el valor de traducción de la telemetría satelital para fondos de cobertura y capital de riesgo, vinculando índices de observación de la Tierra con reglas de asignación de cartera, límites de riesgo CRO ($50M) y exportaciones estructuradas de cumplimiento JSON." }
         ]
@@ -176,7 +176,7 @@ const academicChaptersES = {
     "7": {
         title: "Capítulo 7: Resumen",
         sections: [
-            { name: "7.1 Resumen de Contribuciones", text: "Hemos desarrollado una canalización económica reproducible de extremo a extremo que conecta GEE, CDSE e indicadores del Banco Mundial. Los modelos de anomalías están completamente integrados y verificados a través de pruebas unitarias y despliegues automáticos en páginas de github." }
+            { name: "7.1 Resumen de Contribuciones", text: "Solo demostración. Este panel es un demostrador temprano basado en datos sintéticos. Sus modelos de anomalías no están validados. La parte trazable de la tesis es el caso de estudio portugués con Sentinel-2." }
         ]
     }
 };
@@ -773,7 +773,8 @@ function initPipelineInteractivity() {
     
     // Trigger initial node select
     const initialNode = document.getElementById("node-raw");
-    if (initialNode) initialNode.click();
+    // #node-raw is an SVG <g>, which has no .click() method
+    if (initialNode) initialNode.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 }
 
 // 4. VANGUARD FUND SCREENER CONTROLLER

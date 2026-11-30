@@ -1,46 +1,46 @@
 
-This appendix documents the programmatic endpoints, parameters, and query structures utilized to interface with external geospatial and economic APIs.
+% AI-assisted factual update 2026-11-27: pending supervisor permission
 
-\section{B.1 Google Earth Engine REST API}
-Earth Engine operations are authenticated using OAuth 2.0 with credentials routed through Google Cloud Projects. The pipeline initializes a connection using the base URL \texttt{https://earthengine.googleapis.com/v1alpha}. The initialization method \texttt{ee.Initialize(project='tesis-500804')} specifies the billing quota and project boundaries. When querying reference image collections, the pipeline uses the endpoint \texttt{/projects/{project}/imageCollections/{imageCollectionId}/images}. For optical data retrieval, the harmonized Sentinel-2 collection is queried and filtered geographically and temporally:
-\texttt{}`python
-ee.ImageCollection("COPERNICUS/S2\_SR\_HARMONIZED")
-  .filterBounds(geometry)
-  .filterDate("2024-01-01", "2024-12-31")
-\texttt{}`
+This appendix lists the external services the code calls. It was checked by searching the \texttt{pipeline/\allowbreak{}} folder for URLs and client calls on 27 November 2026. Section B.1 covers the case study, which needs no account, key or token. Section B.2 lists the services that only the earlier demonstrator calls; none of them produced a number used in the results.
 
-\section{B.2 Copernicus CDSE Process API}
-The Copernicus Data Space Ecosystem (CDSE) requires generating a client token using keycloak OAuth endpoints, which is then passed as an Authorization header in subsequent Process API requests. The authentication endpoint is located at \texttt{https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token}. The request payload is dispatched as a POST request:
-\texttt{}`json
-{
-  "client\_id": "YOUR\_CLIENT\_ID",
-  "client\_secret": "YOUR\_CLIENT\_SECRET",
-  "grant\_type": "client\_credentials"
+\section{Case study (Chapters 3 and 5)}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.99cm}>{\raggedright\arraybackslash}p{3.22cm}>{\raggedright\arraybackslash}p{3.22cm}>{\raggedright\arraybackslash}p{1.34cm}>{\raggedright\arraybackslash}p{3.22cm}}
+\toprule
+Service & Endpoint & What the code requests & Access & Code \\
+\midrule
+\endhead
+Earth Search STAC API (Element 84) & \url{https://earth-search.aws.element84.com/v1} & Collection \texttt{sentinel-2-l2a}: items by id (\path{/collections/sentinel-2-l2a/items/{id}}) and searches by area and date & Anonymous & \path{pipeline/src/case_study.py} (\path{EARTH_SEARCH_URL}), \path{pipeline/verify_independent.py} \\
+Sentinel-2 COGs on AWS & \url{https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/...} & HTTP range reads of bands B02, B03, B04, B08, B11 and SCL for the study-area window & Anonymous & asset \texttt{href} values in \path{docs/case-study/data/<case>/manifest.json} \\
+DGT OGC API - Features & \url{https://ogcapi.dgterritorio.gov.pt/collections/{collection}/items} & COS polygons for the study-area bounding box (\texttt{f=json}, \texttt{limit}, \texttt{bbox}), collections \texttt{cos2018v4} and \texttt{cos2025v1} & Anonymous & \path{pipeline/src/reference_cos.py} (\texttt{OGC\_API}, \path{fetch_features}) \\
+Microsoft Planetary Computer STAC API & \url{https://planetarycomputer.microsoft.com/api/stac/v1} & Collection \texttt{sentinel-2-l2a}: search by MGRS tile and day & Anonymous & \path{pipeline/src/provider_pc.py} (\texttt{PC\_STAC\_URL}) \\
+Planetary Computer SAS token & \url{https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-2-l2a} & Short-lived read token, appended to each asset URL, not stored & Anonymous & \path{pipeline/src/provider_pc.py} (\path{fetch_sas_token}) \\
+Planetary Computer assets & \url{https://sentinel2l2a01.blob.core.windows.net/...} & Range reads of B04, B08, SCL and the product metadata file \path{MTD_MSIL2A.xml} & Signed with the SAS token & \path{pipeline/src/provider_pc.py}, \path{docs/case-study/data/alqueva_olive/interop_planetary_computer.json} \\
+\bottomrule
+\end{longtable}
 }
-\texttt{}`
-Once the bearer token is acquired, requests are directed to the Sentinel Hub Process API at \texttt{https://sh.dataspace.copernicus.eu/api/v1/process}. The request bands format specifies the required multi-spectral channels: \texttt{["B02", "B03", "B04", "B08", "B11", "QA60"]}.
 
-\section{B.3 World Bank Open Data API}
-Socioeconomic indicator datasets are downloaded using direct HTTP requests, querying the country three-letter codes:
-\begin{itemize}
-  \item \textbf{Query URL}: \texttt{http://api.worldbank.org/v2/country/{country}/indicator/{indicator}}
-  \item \textbf{GDP Indicator Code}: \texttt{NY.GDP.MKTP.KD.ZG} (GDP growth, annual \%)
-  \item \textbf{Default Output Format}: \texttt{json}
+Licences: Copernicus Sentinel data legal notice (\url{https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice}); COS Série 2, CC-BY, dataset page \url{https://dados.gov.pt/datasets/carta-de-uso-e-ocupacao-do-solo-cos-serie-2-2018v4-2025v1}.
 
-\end{itemize}
-\section{B.4 NASA Earthdata Search \& Common Metadata Repository (CMR) API}
-The pipeline queries NASA's Common Metadata Repository (CMR) API to identify and locate Suomi-NPP VIIRS Day/Night Band (DNB) monthly composites.
-\begin{itemize}
-  \item \textbf{Base Query URL}: \texttt{https://cmr.earthdata.nasa.gov/search/granules.json}
-  \item \textbf{Parameters}: \texttt{short\_name=VNP46A1}, \texttt{temporal=2021-01-01T00:00:00Z,2026-05-31T23:59:59Z}, and bounding box filters.
-  \item \textbf{Authentication}: Requires a Bearer token generated using NASA Earthdata login credentials.
+\section{Earlier demonstrator only (not used for results)}
 
-\end{itemize}
-\section{B.5 UN COMTRADE API}
-The pipeline queries the UN COMTRADE database to fetch bilateral trade volumes for mineral commodity codes.
-\begin{itemize}
-  \item \textbf{Base Query URL}: \texttt{https://comtradeapi.un.org/data/v1/get/C/A/HS}
-  \item \textbf{Commodity Codes}: \texttt{282520} (Lithium Oxide and Hydroxide), \texttt{7108} (Gold).
-  \item \textbf{Authentication}: Requires a subscription key passed in the \texttt{Ocp-Apim-Subscription-Key} HTTP header.
-
-\end{itemize}
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{5.17cm}>{\raggedright\arraybackslash}p{5.17cm}}
+\toprule
+Service & Endpoint in code & Code \\
+\midrule
+\endhead
+Google Earth Engine & Python \texttt{earthengine-api} (\texttt{ee.Initialize}), host \path{earthengine.googleapis.com} & \path{pipeline/src/ingestion.py}, \path{pipeline/src/health_check.py}, \path{pipeline/real_observation.py} \\
+Copernicus Data Space Ecosystem & \url{https://identity.dataspace.copernicus.eu/auth/realms/CDSE/...} (token), \url{https://catalogue.dataspace.copernicus.eu/odata/v1/}, \url{https://stac.dataspace.copernicus.eu/v1} & \path{pipeline/src/ingestion.py}, \path{pipeline/src/health_check.py} \\
+Sentinel Hub & \url{https://services.sentinel-hub.com/api/v1/process}, \url{https://services.sentinel-hub.com/auth/realms/main/protocol/openid-connect/token} & \path{pipeline/src/ingestion.py} \\
+NASA CMR & \url{https://cmr.earthdata.nasa.gov/search/granules.json} & \path{pipeline/src/ingestion.py}, \path{pipeline/src/health_check.py} \\
+World Bank Indicators API & \url{https://api.worldbank.org/v2/country/{country}/indicator/{indicator}} & \path{pipeline/src/ingestion.py}, \path{pipeline/src/economic_overlay.py}, \path{pipeline/src/health_check.py} \\
+IMF SDMX API & \url{https://api.imf.org/external/sdmx/2.1/data/} & \path{pipeline/src/ingestion.py}, \path{pipeline/src/health_check.py} \\
+UN Comtrade & \url{https://comtradeapi.un.org/data/v1/get/C/A/{commodity}} & \path{pipeline/src/ingestion.py}, \path{pipeline/src/health_check.py} \\
+FRED (St. Louis Fed) & \url{https://api.stlouisfed.org/fred/series/observations} (ingestion), \url{https://fred.stlouisfed.org/graph/fredgraph.json} (health check) & \path{pipeline/src/ingestion.py}, \path{pipeline/src/health_check.py} \\
+OpenStreetMap Overpass API & \url{https://overpass-api.de/api/interpreter} & \path{pipeline/src/ingestion.py} \\
+Planetary Computer STAC (coverage check) & \url{https://planetarycomputer.microsoft.com/api/stac/v1} & \path{pipeline/planetary_observation.py} \\
+\bottomrule
+\end{longtable}
+}

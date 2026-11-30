@@ -32,6 +32,7 @@ Sentinel-2 sees only the top millimetres of the soil, and only when the field is
    - NDVI ≤ 0.25 and NBR2 ≤ 0.125; both are parameters, so report their sensitivity.
    - At least 3 distinct 20 m SWIR pixels.
 2. **One image per overpass.** Duplicate catalogue copies (original vs reprocessed) are removed, and dates are spread over the year (at most 2 per month).
+   - A point where two Sentinel-2 tiles overlap appears in both tiles on the same date. Only one counts: the tile with more bare-soil pixels at the point, or on a tie the lower item id (`one_per_date`). The other is listed in `same_day_dropped`.
 3. **Spatial block cross-validation.** The block size comes from the data's own spatial range (empirical variogram), at least 5 km.
 4. **Five model families** (ridge, PLS, random forest, gradient boosting) against a mean baseline.
 5. **Trend removal.** A smooth north–south / east–west surface is removed from soil values and features first, so a shared regional trend cannot pass as a signal.

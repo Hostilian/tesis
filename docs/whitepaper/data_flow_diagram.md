@@ -22,7 +22,7 @@ graph TD
         NASA["NASA EarthData CMR"]
         WB["World Bank API"]
         IMF["IMF WEO API"]
-        WH_Feed["Real-Time Financial Feed Webhooks"]
+        WH_Feed["Financial Feed Webhooks"]
     end
 
     %% API Ingest Server (FastAPI)
