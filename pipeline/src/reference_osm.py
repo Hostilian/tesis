@@ -183,7 +183,8 @@ def rasterize_geoms(geoms: Sequence[Any], grid: Any) -> NDArray[np.bool_]:
         dtype="uint8",
         all_touched=False,
     )
-    return r.astype(bool)
+    mask: NDArray[np.bool_] = np.asarray(r, dtype=bool)
+    return mask
 
 
 def flag_overlap(
