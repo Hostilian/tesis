@@ -7,7 +7,7 @@ def markdown_to_latex(md_content):
     # the marker survives the conversion and the heading below is still found.
     lines = md_content.split('\n')
     head = []
-    comment = re.compile(r'\s*<!--(.*?)-->\s*')
+    comment = re.compile(r'\s*<!--([\s\S]*?)-->\s*')
     while lines and comment.fullmatch(lines[0]):
         head.append('% ' + comment.fullmatch(lines[0]).group(1).strip())
         lines = lines[1:]
