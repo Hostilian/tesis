@@ -118,7 +118,7 @@ Where:
 To validate the reliability of detected satellite anomalies, three statistical metrics are calculated:
 
 \subsection{Spatial Classification Performance}
-Using verified ground-truth shapes (e.g., official mining registry maps), the spatial anomalies are evaluated using a confusion matrix:
+The case study compares flagged pixels with the official DGT COS land-use map. The confusion-matrix definitions are:
 $$\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}$$
 $$\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}$$
 $$\text{F1-Score} = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = \frac{2 \cdot \text{TP}}{2 \cdot \text{TP} + \text{FP} + \text{FN}}$$
@@ -138,10 +138,6 @@ To assess the statistical significance of the correlation, the Student's t-stati
 $$t = r\sqrt{\frac{n-2}{1-r^2}}$$
 This statistic follows a Student's t-distribution with $n-2$ degrees of freedom. A two-tailed Student's t-test is used to calculate the $p$-value, ensuring the correlation is statistically significant ($p < 0.05$).
 
-\subsection{Spatial Autocorrelation (Moran's I)}
-To account for spatial dependency—the principle that neighboring pixels are more likely to exhibit similar anomaly scores—we compute Moran's $I$ coefficient to verify spatial clustering:
-$$I = \frac{N}{S_0} \frac{\sum_{i=1}^N \sum_{j=1}^N w_{ij}(x_i - \bar{x})(x_j - \bar{x})}{\sum_{i=1}^N (x_i - \bar{x})^2}$$
-Where:
 \begin{itemize}
   \item $N$ is the number of spatial units indexed by $i$ and $j$.
   \item $x_i$ is the anomaly score of pixel $i$.
@@ -151,7 +147,6 @@ Where:
 \end{itemize}
 $$S_0 = \sum_{i=1}^N \sum_{j=1}^N w_{ij}$$
 
-Moran's $I > 0$ indicates spatial clustering, while $I < 0$ indicates spatial dispersion, helping validate the structural consistency of detected mining footprints.
 
 \medskip
 
