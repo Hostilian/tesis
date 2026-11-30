@@ -37,14 +37,14 @@ const academicChapters = {
         title: "Chapter 2: Theoretical Framework & Literature Review",
         sections: [
             { name: "2.1 Remote Sensing Principles", text: "Remote sensing measures electromagnetic radiation reflected or emitted from sensors. Modalities include passive sensors (Sentinel-2, Landsat) capturing reflected solar bands, and active sensors (Sentinel-1 SAR) emitting radar beams that penetrate cloud cover." },
-            { name: "2.2 Economic Indicators", text: "Mining footprints, shipping volume indexes, and urban night lights radiance (VIIRS DNB) act as leading economic proxies. Unsupervised anomaly models like Isolation Forest isolate outliers without requiring extensive labelled ground-truth grids." }
+            { name: "2.2 Economic Indicators", text: "[Earlier synthetic demonstrator, not used for results] Mining footprints, shipping volume indexes, and urban night lights radiance (VIIRS DNB) act as leading economic proxies. Unsupervised anomaly models like Isolation Forest isolate outliers without requiring extensive labelled ground-truth grids." }
         ]
     },
     "3": {
         title: "Chapter 3: Methodology",
         sections: [
             { name: "3.1 Multi-Spectral Index Formulations", text: "To detect physical changes, raw spectral bands are combined mathematically:<br><strong>NDVI</strong> = (NIR - Red) / (NIR + Red) - measures forest density.<br><strong>NDWI</strong> = (Green - NIR) / (Green + NIR) - measures open water surface.<br><strong>BSI</strong> = ((SWIR1 + Red) - (NIR + Blue)) / ((SWIR1 + Red) + (NIR + Blue)) - isolates exposed mining soil." },
-            { name: "3.2 Unsupervised AI Engine", text: "A multi-spectral feature matrix is extracted and fed into an Isolation Forest model (contamination = 0.08) to calculate path length distributions, effectively isolating anomalous land cover deviations." }
+            { name: "3.2 Unsupervised AI Engine", text: "[Earlier synthetic demonstrator, not used for results] A multi-spectral feature matrix is extracted and fed into an Isolation Forest model (contamination = 0.08) to calculate path length distributions, effectively isolating anomalous land cover deviations." }
         ]
     },
     "4": {
@@ -140,14 +140,14 @@ const academicChaptersES = {
         title: "Capítulo 2: Marco Teórico y Revisión de Literatura",
         sections: [
             { name: "2.1 Principios de Teledetección", text: "La teledetección mide la radiación electromagnética reflejada o emitida por sensores. Las modalidades incluyen sensores pasivos (Sentinel-2, Landsat) que capturan bandas solares reflejadas, y sensores activos (Sentinel-1 SAR) que emiten haces de radar que penetran la cobertura de nubes." },
-            { name: "2.2 Indicadores Económicos", text: "La huella minera, los índices de volumen de transporte y la radiancia de luces nocturnas urbanas (VIIRS DNB) actúan como indicadores económicos clave. Los modelos de anomalías no supervisados, como Isolation Forest, aíslan los valores atípicos sin requerir redes extensas etiquetadas de control en tierra." }
+            { name: "2.2 Indicadores Económicos", text: "[Demostrador sintético anterior, no usado para resultados] La huella minera, los índices de volumen de transporte y la radiancia de luces nocturnas urbanas (VIIRS DNB) actúan como indicadores económicos clave. Los modelos de anomalías no supervisados, como Isolation Forest, aíslan los valores atípicos sin requerir redes extensas etiquetadas de control en tierra." }
         ]
     },
     "3": {
         title: "Capítulo 3: Metodología",
         sections: [
             { name: "3.1 Formulaciones de Índices Multiespectrales", text: "Para detectar cambios físicos, las bandas espectrales sin procesar se combinan matemáticamente:<br><strong>NDVI</strong> = (NIR - Rojo) / (NIR + Rojo) - mide la densidad forestal.<br><strong>NDWI</strong> = (Verde - NIR) / (Verde + NIR) - mide la superficie de agua abierta.<br><strong>BSI</strong> = ((SWIR1 + Rojo) - (NIR + Azul)) / ((SWIR1 + Rojo) + (NIR + Azul)) - aísla el suelo minero expuesto." },
-            { name: "3.2 Motor de Inteligencia Artificial No Supervisado", text: "Se extrae una matriz de características multiespectrales y se alimenta a un modelo de Isolation Forest (tasa de contaminación = 0.08) para calcular las distribuciones de longitud de ruta, aislando las desviaciones anómalas de la cobertura del suelo." }
+            { name: "3.2 Motor de Inteligencia Artificial No Supervisado", text: "[Demostrador sintético anterior, no usado para resultados] Se extrae una matriz de características multiespectrales y se alimenta a un modelo de Isolation Forest (tasa de contaminación = 0.08) para calcular las distribuciones de longitud de ruta, aislando las desviaciones anómalas de la cobertura del suelo." }
         ]
     },
     "4": {
@@ -309,11 +309,11 @@ let selectedFundTicker = "VOO";
 
 // Satellite Telemetry Messages
 const telemetryMessages = [
-    "📡 ACP-1 (SENTINEL-2): Multi-spectral scan at Salar de Atacama [Lithium] completed...",
-    "📡 ACP-2 (LANDSAT-9): Logistics density scan in Madre de Dios [Gold] completed...",
-    "📡 ACP-3 (VIIRS): Czechia industrial night lights radiance anomaly Z-score at +3.84...",
-    "📡 ACP-1 (SENTINEL-1): SAR radar imagery penetrating cloud cover in Atacama basin...",
-    "📡 ACP-2 (LANDSAT-8): Automated crop-masking anomaly pipeline resolved for Czechia node..."
+    "📡 DEMO (SENTINEL-2): Multi-spectral scan at Salar de Atacama [Lithium] completed...",
+    "📡 DEMO (LANDSAT-9): Logistics density scan in Madre de Dios [Gold] completed...",
+    "📡 DEMO (VIIRS): Czechia night-lights scenario, synthetic values...",
+    "📡 DEMO (SENTINEL-1): SAR radar imagery penetrating cloud cover in Atacama basin...",
+    "📡 DEMO (LANDSAT-8): Automated crop-masking anomaly pipeline resolved for Czechia node..."
 ];
 let telemetryIndex = 0;
 
@@ -1115,14 +1115,7 @@ function selectAnomaly(id) {
     document.getElementById("metric-uncertainty").innerText = `${(currentSelectedAnomaly.uncertainty * 100).toFixed(1)}%`;
 
     // Map matching corporate equity symbol to show investor integration
-    let holdingsMatchText = "No direct holding matches strategy overlay.";
-    if (currentSelectedAnomaly.id.includes("lithium")) {
-        holdingsMatchText = "<strong>Apex Holding Match: SQM / Albemarle (NYSE: ALB)</strong>.<br>Lithium pond expansion correlates directly with increased capacity contracts. Positive return attribution mapped to VGT/VOO weights.";
-    } else if (currentSelectedAnomaly.id.includes("mining")) {
-        holdingsMatchText = "<strong>Apex Holding Match: Freeport-McMoRan (NYSE: FCX)</strong>.<br>Sensing clearings flag copper mining output increase. Downstream logistics verify strong sector tailwinds.";
-    } else if (currentSelectedAnomaly.id.includes("night")) {
-        holdingsMatchText = "<strong>Apex Holding Match: European Automotive Index (Porsche/Škoda)</strong>.<br>Industrial night illuminations reveal production spikes correlating to automotive output rebounds in Q2 2025.";
-    }
+    let holdingsMatchText = "Synthetic demo record. A change flag shows where the surface changed, not why; no company, stock or fund is linked to it.";
 
     document.getElementById("anomaly-description").innerHTML = `
         <p class="text-slate-350 leading-relaxed">${currentSelectedAnomaly.details}</p>
@@ -1367,15 +1360,11 @@ function updateUILanguage() {
     const isEn = currentLang === 'EN';
     const isCs = currentLang === 'CS';
     
-    document.getElementById("hero-badge-label").innerText = isEn ? "Y Combinator Investor Preview" : (isCs ? "Y Combinator Náhled pro investory" : "Vista previa de inversores de Y Combinator");
+    document.getElementById("hero-badge-label").innerText = isEn ? "Withdrawn mock-up" : (isCs ? "Stažená ukázka" : "Maqueta retirada");
     document.getElementById("hero-title-prefix").innerText = isEn ? "Institutional" : (isCs ? "Institucionální" : "Telemetría");
     document.getElementById("typewriter-headline").innerText = isEn ? "Venture Telemetry" : (isCs ? "Investiční Telemetrie" : "de Inversión Institucional");
     
-    document.getElementById("hero-subtitle").innerText = isEn ? 
-        "Apex Capital Partners' proprietary pipeline translating Earth Observation (EO) satellite reflectance bands and night-lights datasets into institutional alpha. Directly evaluate Vanguard fund efficiencies, perform compliance checks, and trace asset correlations." :
-        (isCs ? 
-            "Vlastní datová pipeline společnosti Apex Capital Partners pro převod spektrálních pásem satelitů dálkového průzkumu Země (EO) a nočního osvětlení na investiční alfu. Přímé hodnocení efektivnosti fondů Vanguard, provádění kontrol shody a analýza korelací aktiv." :
-            "La pipeline patentada de Apex Capital Partners que traduce las bandas de reflectancia de satélites de observación de la Tierra (EO) y conjuntos de datos de luces nocturnas en alfa institucional. Evalúe directamente las eficiencias de los fondos Vanguard, realice comprobaciones de cumplimiento y analice las correlaciones de activos.");
+    document.getElementById("hero-subtitle").innerText = "Withdrawn mock-up. Synthetic demonstration only: no fund, no investors, no link between satellite change flags and any security. The thesis results are the Portuguese Sentinel-2 case study.";
 
     document.getElementById("lang-label").innerText = currentLang;
 }

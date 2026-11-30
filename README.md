@@ -60,10 +60,10 @@ A [real public Sentinel-2 paired-scene preview](docs/data/observed_alentejo_soil
 | Evidence item | Current status |
 |---|---|
 | Published anomaly records | **10 synthetic scenarios**; 0 field-verified satellite detections |
-| Separate observed-pixel previews | **21,253 actual Sentinel-2 pixels** in Chile, Peru and Czechia from three public scenes; no event validation or model score |
-| Original F1 = 0.907 and precision/recall figures | **Prior draft claims only**; not accepted as empirical results without labeled evaluation data |
-| Original Pearson r = 0.724, p = 0.0002 | **Prior draft claims only**; not independently reproducible from linked real observation pairs |
-| Original spatial clustering and runtime figures | **Unverified**; require documented inputs and repeatable measurement |
+| Separate observed-pixel previews (Chile, Peru, Czechia) | Pixel download test from three public scenes only; **not a result**, no event validation or model score |
+| Earlier F1, precision and recall figures | **Withdrawn**; untraceable, no labelled evaluation data exists |
+| Earlier Pearson correlation figure | **Withdrawn**; untraceable, no linked observation pairs exist |
+| Earlier spatial clustering and runtime figures | **Withdrawn**; untraceable |
 | Unit tests, lint, security and Pages | Software quality checks; **not** scientific validation |
 | Automated weekly pipeline | **Review-only rehearsal**; does not publish new anomaly claims |
 
@@ -85,7 +85,7 @@ See the **[Evidence and Validation Status](docs/evidence.html)** and [three-regi
   mock-fallback                   │
        └────────────┬─────────────┘
                [AI/ML Engine]
-                Isolation Forest (spatial)
+                Isolation Forest (demo only)
                 Z-score (temporal NTL)
                 Bootstrap CI estimation
                        │
