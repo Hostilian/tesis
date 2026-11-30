@@ -1,11 +1,11 @@
 {
   "schema": "tesis.case_study.manifest.v1",
-  "run_id": "alqueva_olive-20261130T015133Z",
+  "run_id": "alqueva_olive-20261130T175625Z",
   "case_id": "alqueva_olive",
   "status": "ok",
-  "started_at": "2026-11-30T01:51:33Z",
-  "completed_at": "2026-11-30T01:53:31Z",
-  "runtime_seconds": 118.0,
+  "started_at": "2026-11-30T17:56:25Z",
+  "completed_at": "2026-11-30T18:00:44Z",
+  "runtime_seconds": 258.4,
   "command": "python pipeline/run_case_study.py run pipeline/case_studies/alqueva_olive.json",
   "config_path": "pipeline/case_studies/alqueva_olive.json",
   "config_sha256": "f975ee083627ea088d748b822ab92eb647b5eceefa557eb016545e1c39dec1aa",
@@ -47,8 +47,8 @@
     "exclude_water_from_change": true
   },
   "code": {
-    "commit": "3eb498d4dc257088b3adb8340001272eed55c980",
-    "branch": "claude/cos-fullgrid-l6-rerun",
+    "commit": "6ed2ccba7eca98430de7b285392c4a677ff9c256",
+    "branch": "merge/pr50-30nov",
     "case_study_code_dirty": false
   },
   "environment": {
@@ -65,7 +65,7 @@
   "catalogue": {
     "url": "https://earth-search.aws.element84.com/v1",
     "collection": "sentinel-2-l2a",
-    "retrieved_at": "2026-11-30T01:51:37Z",
+    "retrieved_at": "2026-11-30T17:56:30Z",
     "access": "live, anonymous HTTPS range reads of public COGs (no credentials, no signed URLs)",
     "license": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
     "attribution": "Contains modified Copernicus Sentinel data 2018, 2025"
@@ -425,7 +425,7 @@
     },
     "patches_geojson": {
       "path": "docs/case-study/data/alqueva_olive/patches.geojson",
-      "sha256": "43c5535b18b342f3bdc0a9b8ff755f0922b07bdc6df5656b39f702a7f7993a87",
+      "sha256": "0a820b1d4dc3efec58c23983c7068cd111c7ef8f0a85aa517335bd0bc8e9c0a6",
       "data_status": "observation_derived_result"
     },
     "sensitivity_csv": {
@@ -435,13 +435,13 @@
     },
     "results_json": {
       "path": "docs/case-study/data/alqueva_olive/results.json",
-      "sha256": "7a7837b7ba73e78f4f7726279d091685fba518e6ef668a2411ad8eecddd31306",
+      "sha256": "ae19dcff1be88d7d48b19ab7e163304bfec0d5809ad89cdc56d61efeac94a9ca",
       "data_status": "observation_derived_result"
     }
   },
   "local_outputs_not_in_git": [
-    "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261130T015133Z/change_classes.tif",
-    "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261130T015133Z/delta_ndvi.tif",
-    "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261130T015133Z/increase_stability.tif"
+    "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261130T175625Z/change_classes.tif",
+    "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261130T175625Z/delta_ndvi.tif",
+    "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261130T175625Z/increase_stability.tif"
   ]
 }
