@@ -73,7 +73,7 @@ const academicChapters = {
     "7": {
         title: "Chapter 7: Summary",
         sections: [
-            { name: "7.1 Summary of Contributions", text: "This research demonstrator combines provider-client scaffolding with synthetic satellite features and reproducible unit tests. Real scene-level raster ingestion and independent scientific validation remain future work." }
+            { name: "7.1 Summary of Contributions", text: "Demo only. This dashboard is an early demonstrator built on synthetic data. Its anomaly models are not validated. The traceable part of the thesis is the Portuguese Sentinel-2 case study." }
         ]
     }
 };
@@ -84,7 +84,7 @@ const academicChaptersCS = {
         sections: [
             { name: "1.1 Kontext a motivace", text: "V moderní digitální ekonomice se informační inženýrství rozšířilo za terestriální hranice. Vznik satelitních konstelací pro pozorování Země (EO) ve spojení s cloudovými platformami dal vzniknout novému oboru: Vesmírné ekonomické inteligenci." },
             { name: "1.2 Formulace problému", text: "Navzdory dostatku otevřených satelitních dat přetrvává kritická mezera: jak převést surové multi-spektrální rastrové snímky do strukturovaných ekonomických anomálií." },
-            { name: "1.3 Výzkumné otázky", text: "RQ1: Jak spolehlivě dokážou otevřená satelitní API identifikovat lokalizované anomálie těžby surovin ve srovnání s úředními registry?<br>RQ2: Jaká je korelace mezi kolísáním nočního osvětlení VIIRS a makro/mikroekonomickými ukazateli?<br>RQ3: Jaká výkonnostní omezení limitují škálovatelnost bezplatných satelitních API?" }
+            { name: "1.3 Výzkumné otázky z konceptu (staženo)", text: "Dřívější koncepty kladly otázky, na které tento panel nemůže odpovědět, protože používá syntetická data. Proto jsou stažené. Výzkumné otázky práce se týkají portugalské případové studie Sentinel-2." }
         ]
     },
     "2": {
@@ -122,7 +122,7 @@ const academicChaptersCS = {
     "7": {
         title: "Kapitola 7: Závěr",
         sections: [
-            { name: "7.1 Souhrn přínosů", text: "Byl vytvořen plně reprodukovatelný model pro detekci ekonomických anomálií ze satelitních dat s interaktivním dashboardem nasazeným na GitHub Pages." }
+            { name: "7.1 Souhrn přínosů", text: "Pouze ukázka. Tento panel je raná ukázka postavená na syntetických datech. Jeho modely anomálií nejsou ověřené. Dohledatelnou částí práce je portugalská případová studie Sentinel-2." }
         ]
     }
 };
@@ -133,7 +133,7 @@ const academicChaptersES = {
         sections: [
             { name: "1.1 Contexto y Motivación", text: "En la economía digital moderna, la ingeniería de la información se ha expandido más allá de las fronteras terrestres. El surgimiento de las constelaciones de satélites de Observación de la Tierra (EO), junto con las plataformas de computación geoespacial en la nube, ha dado origen a un nuevo dominio: la Inteligencia Económica Basada en el Espacio. La teledetección ofrece alternativas continuas, independientes y espacialmente explícitas a los indicadores estadísticos tradicionales." },
             { name: "1.2 Planteamiento del Problema", text: "Traducir transmisiones de trama multiespectrales ruidosas y sin procesar en anomalías de inteligencia económica estructuradas y accionables sigue siendo una brecha de ingeniería crítica. El análisis geoespacial tradicional depende de la fotointerpretación humana localizada, que no escala para el monitoreo nacional o continental." },
-            { name: "1.3 Preguntas de Investigación", text: "PI1: ¿Con qué fiabilidad pueden las API espectrales abiertas de satélites identificar anomalías localizadas en recursos industriales y mineros en comparación con los registros reales en tierra?<br>PI2: ¿Cuál es la correlación entre las fluctuaciones de luz nocturna de VIIRS y los indicadores macro/microeconómicos en las regiones objetivo?<br>PI3: ¿Qué limitaciones de latencia del flujo de procesamiento restringen la escalabilidad de las API gratuitas de satélites para el monitoreo económico en tiempo real?" }
+            { name: "1.3 Preguntas de Investigación del Borrador (Retiradas)", text: "Borradores anteriores planteaban preguntas que este panel no puede responder, porque usa datos sintéticos. Por eso se han retirado. Las preguntas de investigación de la tesis se refieren al caso de estudio portugués con Sentinel-2." }
         ]
     },
     "2": {
@@ -176,7 +176,7 @@ const academicChaptersES = {
     "7": {
         title: "Capítulo 7: Resumen",
         sections: [
-            { name: "7.1 Resumen de Contribuciones", text: "Hemos desarrollado una canalización económica reproducible de extremo a extremo que conecta GEE, CDSE e indicadores del Banco Mundial. Los modelos de anomalías están completamente integrados y verificados a través de pruebas unitarias y despliegues automáticos en páginas de github." }
+            { name: "7.1 Resumen de Contribuciones", text: "Solo demostración. Este panel es un demostrador temprano basado en datos sintéticos. Sus modelos de anomalías no están validados. La parte trazable de la tesis es el caso de estudio portugués con Sentinel-2." }
         ]
     }
 };

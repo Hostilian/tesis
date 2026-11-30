@@ -82,7 +82,7 @@ const academicChapters = {
     "7": {
         title: "Chapter 7: Conclusion",
         sections: [
-            { name: "7.1 Summary of Contributions", text: "This research demonstrator combines provider-client scaffolding with synthetic satellite features and reproducible unit tests. Real scene-level raster ingestion and independent scientific validation remain future work." }
+            { name: "7.1 Summary of Contributions", text: "Demo only. This dashboard is an early demonstrator built on synthetic data. Its anomaly models are not validated. The traceable part of the thesis is the Portuguese Sentinel-2 case study." }
         ]
     }
 };
@@ -93,7 +93,7 @@ const academicChaptersCS = {
         sections: [
             { name: "1.1 Kontext a motivace", text: "V moderní digitální ekonomice se informační inženýrství rozšířilo za terestriální hranice. Vznik satelitních konstelací pro pozorování Země (EO) ve spojení s cloudovými platformami dal vzniknout novému oboru: Vesmírné ekonomické inteligenci." },
             { name: "1.2 Formulace problému", text: "Navzdory dostatku otevřených satelitních dat přetrvává kritická mezera: jak převést surové multi-spektrální rastrové snímky do strukturovaných ekonomických anomálií." },
-            { name: "1.3 Výzkumné otázky", text: "RQ1: Jak spolehlivě dokážou otevřená satelitní API identifikovat lokalizované anomálie těžby surovin ve srovnání s úředními registry?<br>RQ2: Jaká je korelace mezi kolísáním nočního osvětlení VIIRS a makro/mikroekonomickými ukazateli?<br>RQ3: Jaká výkonnostní omezení limitují škálovatelnost bezplatných satelitních API?" }
+            { name: "1.3 Výzkumné otázky z konceptu (staženo)", text: "Dřívější koncepty kladly otázky, na které tento panel nemůže odpovědět, protože používá syntetická data. Proto jsou stažené. Výzkumné otázky práce se týkají portugalské případové studie Sentinel-2." }
         ]
     },
     "2": {
@@ -129,7 +129,7 @@ const academicChaptersCS = {
     "7": {
         title: "Kapitola 7: Závěr",
         sections: [
-            { name: "7.1 Souhrn přínosů", text: "Byl vytvořen plně reprodukovatelný model pro detekci ekonomických anomálií ze satelitních dat s interaktivním dashboardem nasazeným na GitHub Pages." }
+            { name: "7.1 Souhrn přínosů", text: "Pouze ukázka. Tento panel je raná ukázka postavená na syntetických datech. Jeho modely anomálií nejsou ověřené. Dohledatelnou částí práce je portugalská případová studie Sentinel-2." }
         ]
     }
 };
