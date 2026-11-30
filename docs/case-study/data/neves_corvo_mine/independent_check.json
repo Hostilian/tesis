@@ -3,8 +3,8 @@
   "data_status": "observation_derived_result",
   "case_id": "neves_corvo_mine",
   "checked_run_id": "neves_corvo_mine-20261130T194647Z",
-  "checked_at": "2026-11-30T20:15:42Z",
-  "code_commit": "db94e0c41d23c9410fb6d94b365fa46e5d97a035",
+  "checked_at": "2026-11-30T20:19:19Z",
+  "code_commit": "60763ec8eda98603c2aa1ed00b7ac14f0f9d516d",
   "command": "python pipeline/verify_independent.py pipeline/case_studies/neves_corvo_mine.json",
   "method": "Second implementation sharing no code with the pipeline; reads STAC items over plain HTTP and the public COGs directly.",
   "shared_inputs": [
@@ -50,5 +50,5 @@
       "match": true
     }
   ],
-  "runtime_seconds": 263.4
+  "runtime_seconds": 275.3
 }
