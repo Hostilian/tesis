@@ -14,10 +14,12 @@
 \addbibresource{references.bib}
 % Chapter 7 uses the emoji U+2705; pdflatex has no glyph for it. Print a check mark.
 \DeclareUnicodeCharacter{2705}{\checkmark}
+\usepackage{xurl}       % \url and \path may break after any character
 \usepackage{hyperref}
 \usepackage{booktabs}
 \usepackage{array}      % p{} columns with \raggedright in the appendix tables
 \usepackage{longtable}  % appendix tables longer than one page
+\usepackage{tabularx}   % converted Markdown tables wrap long cells
 \usepackage{geometry}
 \geometry{left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 
