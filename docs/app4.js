@@ -773,7 +773,8 @@ function initPipelineInteractivity() {
     
     // Trigger initial node select
     const initialNode = document.getElementById("node-raw");
-    if (initialNode) initialNode.click();
+    // #node-raw is an SVG <g>, which has no .click() method
+    if (initialNode) initialNode.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 }
 
 // 4. VANGUARD FUND SCREENER CONTROLLER
