@@ -203,8 +203,9 @@ def markdown_to_latex(md_content):
     return md_content
 
 
-# Characters that are safe inside \url{} and \path{} in any argument.
-SAFE_CODE = re.compile(r'[A-Za-z0-9._/:<>?=+~\-]+')
+# Characters that are safe inside \url{} and \path{} in any argument
+# (braces only when balanced, checked below).
+SAFE_CODE = re.compile(r'[A-Za-z0-9._/:<>?=+~{}\[\]\-]+')
 HEADING_LINE = re.compile(r'\s*\\(chapter|section|subsection|subsubsection|caption)\b')
 
 
@@ -217,16 +218,21 @@ def breakable_code(tex):
     escaping, and anything in a heading or caption stay as \texttt{}.
     """
     def repl(match):
-        plain = match.group(1).replace('\\allowbreak{}', '').replace('\\_', '_')
+        plain = match.group(1).replace('\\allowbreak{}', '')
+        plain = plain.replace('\\_', '_').replace('\\{', '{').replace('\\}', '}')
         if len(plain) < 14 or not SAFE_CODE.fullmatch(plain) or not re.search(r'[/_.]', plain):
+            return match.group(0)
+        if plain.count('{') != plain.count('}'):
             return match.group(0)
         macro = '\\url' if re.match(r'https?://', plain) else '\\path'
         return macro + '{' + plain + '}'
 
+    # \texttt{...} whose content is plain text, \_, \{, \} or \allowbreak{}.
+    texttt = re.compile(r'\\texttt\{((?:\\allowbreak\{\}|\\[_{}]|[^{}\\])*)\}')
     lines = tex.split('\n')
     for i, line in enumerate(lines):
         if not HEADING_LINE.match(line):
-            lines[i] = re.sub(r'\\texttt\{([^{}]*)\}', repl, line)
+            lines[i] = texttt.sub(repl, line)
     return '\n'.join(lines)
 
 def main():

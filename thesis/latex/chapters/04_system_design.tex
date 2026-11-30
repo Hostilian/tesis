@@ -52,7 +52,7 @@ By decoupling the high-performance back-end execution from the front-end visuali
 The ingestion layer implements programmatic connections with three cloud registries to harvest spatial and economic datasets, backed by a hardened transport layer to guarantee resilience.
 
 \subsection{Google Earth Engine REST API Contract \& SDK Resilience}
-The pipeline initializes connection with Google Earth Engine using OAuth 2.0 credentials. To safeguard the pipeline against rate limits and transient connection drops (e.g., during intensive spatial operations), all Earth Engine calls (such as \texttt{.getInfo()} and \texttt{.reduceRegion()}) are wrapped in a resilient execution handler (\texttt{execute\_resilient\_call}) that enforces exponential backoff and jitter. The Python initialization and call wrapping are executed as follows:
+The pipeline initializes connection with Google Earth Engine using OAuth 2.0 credentials. To safeguard the pipeline against rate limits and transient connection drops (e.g., during intensive spatial operations), all Earth Engine calls (such as \texttt{.getInfo()} and \texttt{.reduceRegion()}) are wrapped in a resilient execution handler (\path{execute_resilient_call}) that enforces exponential backoff and jitter. The Python initialization and call wrapping are executed as follows:
 
 {\footnotesize
 \begin{verbatim}
@@ -70,15 +70,15 @@ def init_gee_resilient():
 success = execute_resilient_call(init_gee_resilient, service_name="GEE Init")
 \end{verbatim}
 }
-When querying satellite image collections (e.g., Landsat-8/9 OLI), spatial queries are constrained using bounding boxes represented as \texttt{ee.Geometry.Polygon}. The temporal filter is applied using \texttt{ee.Filter.date(start\_date, end\_date)}. If GEE is unreachable, the client falls back to deterministic mock datasets.
+When querying satellite image collections (e.g., Landsat-8/9 OLI), spatial queries are constrained using bounding boxes represented as \path{ee.Geometry.Polygon}. The temporal filter is applied using \texttt{ee.Filter.date(start\_date, end\_date)}. If GEE is unreachable, the client falls back to deterministic mock datasets.
 
 \subsection{Copernicus CDSE REST API Contract \& Token-Bucket Throttling}
-To query high-resolution Sentinel-2 MSI data, the pipeline communicates with the CDSE OData endpoint. Authentication is established by dispatching a POST request with the client credentials payload to the Keycloak server at \texttt{https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token}, which returns a short-lived bearer token. To prevent rate-limit failures, a Token-Bucket \texttt{RateLimiter} enforces a rate limits policy (burst capacity of 10 tokens refilling at 2 requests per second). Next, the pipeline executes an OData search query via a GET request containing spatial intersection and cloud cover filters at the catalogue endpoint. Finally, the target orthorectified surface reflectance bands are fetched as scaled NumPy arrays directly from the CDSE Process API, avoiding raw imagery download and limiting network overhead.
+To query high-resolution Sentinel-2 MSI data, the pipeline communicates with the CDSE OData endpoint. Authentication is established by dispatching a POST request with the client credentials payload to the Keycloak server at \url{https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token}, which returns a short-lived bearer token. To prevent rate-limit failures, a Token-Bucket \texttt{RateLimiter} enforces a rate limits policy (burst capacity of 10 tokens refilling at 2 requests per second). Next, the pipeline executes an OData search query via a GET request containing spatial intersection and cloud cover filters at the catalogue endpoint. Finally, the target orthorectified surface reflectance bands are fetched as scaled NumPy arrays directly from the CDSE Process API, avoiding raw imagery download and limiting network overhead.
 
 \subsection{World Bank Data REST API Contract \& Circuit Breaker}
 Economic indicator datasets are downloaded using direct HTTP requests:
 \begin{itemize}
-  \item \textbf{Target URL}: \texttt{http://api.worldbank.org/v2/country/CZE/indicator/NY.GDP.MKTP.KD.ZG?format=json}
+  \item \textbf{Target URL}: \url{http://api.worldbank.org/v2/country/CZE/indicator/NY.GDP.MKTP.KD.ZG?format=json}
   \item \textbf{Response Processing}: The JSON payload is parsed using the Pandas library to isolate the target annual GDP growth figures, aligning the dataset with regional night-time lights anomalies.
   \item \textbf{Resilience}: Request dispatching is guarded by a lightweight \texttt{CircuitBreaker}. If 3 consecutive failures occur, the circuit opens for a 30-second cooldown period, routing calls directly to locally cached World Bank values.
 
@@ -181,11 +181,11 @@ For every anomaly, the pipeline computes:
    $$\text{Provenance\_Hash} = \text{SHA256}(\text{Tile\_Hash} \parallel \text{Parameters\_Hash})$$
 
 \end{enumerate}
-This combined fingerprint is saved as \texttt{provenance\_hash} within each anomaly record, while a detailed record of the inputs is preserved in a sidecar file (\texttt{anomalies.provenance.json}) to allow downstream validation.
+This combined fingerprint is saved as \path{provenance_hash} within each anomaly record, while a detailed record of the inputs is preserved in a sidecar file (\path{anomalies.provenance.json}) to allow downstream validation.
 
 Additionally, the pipeline produces a signed execution log:
 \begin{itemize}
-  \item \textbf{PipelineRunRecord}: Contains the run ID, timestamp, record count, execution status, and a SHA-256 signature calculated over these properties using a secure system-wide secret key. This record is appended to the system status registry at \texttt{/api/v1/status/index.json}, providing a tamper-evident audit history of all pipeline runs.
+  \item \textbf{PipelineRunRecord}: Contains the run ID, timestamp, record count, execution status, and a SHA-256 signature calculated over these properties using a secure system-wide secret key. This record is appended to the system status registry at \path{/api/v1/status/index.json}, providing a tamper-evident audit history of all pipeline runs.
   \item \textbf{Data Lineage Tracking}: Every serialized anomaly record includes a \texttt{data\_lineage} object detailing its data source provenance (e.g. \texttt{Sentinel-2 MSI}, \texttt{Landsat-8/9 OLI}, \texttt{Suomi-NPP VIIRS}), API endpoints queried, and the cryptographic hash of the execution run that generated it, enabling full reproducibility from the raw satellite sensors to the final dashboard.
 
 \end{itemize}
@@ -228,7 +228,7 @@ The user interface is built as a responsive single-page dashboard using custom C
 \subsection{Interactive Leaflet Map}
 The geographic visualizer is built using \texttt{Leaflet.js} mapped to a dark tile layer:
 \begin{itemize}
-  \item \textbf{Basemap URL}: \texttt{https://{s}.basemaps.cartocdn.com/dark\_all/{z}/{x}/{y}{r}.png}
+  \item \textbf{Basemap URL}: \url{https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png}
   \item \textbf{Pulsing SVG Markers}: Created using custom HTML \texttt{divIcon} elements. The pulsing animation uses CSS keyframes to expand concentric rings around each marker:
     {\footnotesize
 \begin{verbatim}
@@ -291,7 +291,7 @@ To support different stakeholders—ranging from academic reviewers to venture c
 \begin{enumerate}
   \item \textit{Interactive SVG Pipeline Diagram}: A dynamic, hover-active SVG flow chart showing live telemetry data packets moving from raw sensors, through the Isolation Forest engine, to the portfolio allocator.
   \item \textit{Vanguard Screener \& CRO Warning Dashboard}: Evaluates Vanguard mutual funds and ETFs using the four core principles of Goals, Balance, Costs (flagging ratios > 0.20\%), and Discipline. It implements an interactive simulator that triggers a blinking Chief Risk Officer (CRO) escalation warning if any simulated holding size exceeds the institutional limit of \$50M.
-  \item \textit{Compliance Exporter Terminal}: Generates standard-compliant \texttt{<fund\_analysis>} structured JSON outputs with automated risk-flag compiling (e.g., \texttt{OVER\_LIMIT\_50M}, \texttt{INSUFFICIENT\_HISTORY}, \texttt{HIGH\_EXPENSE\_RATIO}).
+  \item \textit{Compliance Exporter Terminal}: Generates standard-compliant \path{<fund_analysis>} structured JSON outputs with automated risk-flag compiling (e.g., \path{OVER_LIMIT_50M}, \path{INSUFFICIENT_HISTORY}, \path{HIGH_EXPENSE_RATIO}).
   \item \textit{Equity Indicator Linkage}: Maps geospatial anomaly polygons directly to active corporate stock symbols (e.g. Salar de Atacama coordinates correlate directly to SQM/Albemarle holdings) to demonstrate down-market financial arbitrage.
 
 \end{enumerate}
@@ -305,7 +305,7 @@ SBEI implements a real-time REST API web server using FastAPI to handle incoming
 \medskip
 
 \section{Deployment Architecture \& CI/CD}
-The project uses GitHub Actions for deployment, scheduling, and validation. The build pipeline (\texttt{test.yml}) installs Python packages, spins up a transient \textbf{Redis container service} for Celery backend tests, executes tests, and verifies that the code builds correctly on every pull request to \texttt{main}. The deployment pipeline (\texttt{deploy.yml}) deploys the static assets in the \texttt{/docs} directory to GitHub Pages upon merging changes. The scheduled pipeline (\texttt{data-refresh.yml}) runs weekly via a cron schedule, executing the Python data ingestion pipeline headlessly, querying Earth Engine for new data, updating \texttt{anomalies.json}, and committing the updated cache files back to the repository.
+The project uses GitHub Actions for deployment, scheduling, and validation. The build pipeline (\texttt{test.yml}) installs Python packages, spins up a transient \textbf{Redis container service} for Celery backend tests, executes tests, and verifies that the code builds correctly on every pull request to \texttt{main}. The deployment pipeline (\texttt{deploy.yml}) deploys the static assets in the \texttt{/docs} directory to GitHub Pages upon merging changes. The scheduled pipeline (\path{data-refresh.yml}) runs weekly via a cron schedule, executing the Python data ingestion pipeline headlessly, querying Earth Engine for new data, updating \path{anomalies.json}, and committing the updated cache files back to the repository.
 
 \medskip
 

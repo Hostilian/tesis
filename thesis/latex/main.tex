@@ -9,6 +9,11 @@
 % the maintained ISO 690 style; build with biber. Numeric, because the
 % chapters cite with numbered markers. Use style=iso-authoryear if the faculty
 % asks for author-year.
+% Code blocks: wrap long lines instead of running into the margin. The
+% converter writes plain verbatim; fvextra's Verbatim takes its place.
+% fvextra must come before csquotes.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=iso-numeric]{biblatex}
 \addbibresource{references.bib}
@@ -20,6 +25,8 @@
 \usepackage{array}      % p{} columns with \raggedright in the appendix tables
 \usepackage{longtable}  % appendix tables longer than one page
 \usepackage{tabularx}   % converted Markdown tables wrap long cells
+% Let TeX stretch spaces a little more before a line runs into the margin.
+\setlength{\emergencystretch}{3em}
 \usepackage{geometry}
 \geometry{left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 

@@ -79,7 +79,7 @@ To contextualize the pipeline's detection performance, the F1-Score is compared 
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lllll}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Method & Dataset & F1-Score & Labeled Data Required & Cloud-Robustness \\
 \midrule
@@ -90,7 +90,7 @@ NDVI thresholding & Landsat-8 & 0.712 & None & None (optical) \\
 One-Class SVM & Sentinel-2 & 0.843 & None & None (optical) \\
 Local Outlier Factor (LOF) & Sentinel-2 & 0.798 & None & None (optical) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 \textit{Sources: Scholkopf et al. 2001 \cite{R246}, Breunig et al. 2000 \cite{R244}, Kennedy et al. 2010 \cite{R242}}
 
@@ -103,7 +103,7 @@ To validate the reproducibility claim, the pipeline was run three times on a fre
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lllll}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xllll}
 \toprule
 Metric & Run 1 & Run 2 & Run 3 & Deviation \\
 \midrule
@@ -112,9 +112,9 @@ Pearson r & 0.724 & 0.724 & 0.724 & \textbf{0.000} \\
 Anomalous pixel count (Madre de Dios) & 88 & 88 & 88 & \textbf{0} \\
 Processing time (s) & 8.9 & 9.1 & 9.0 & ±0.1 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
-Zero statistical deviation across all three runs confirms that the locked random seed (\texttt{random\_state=42}) and deterministic NumPy operations produce fully reproducible results. Processing time variance ($\pm 0.1$ s) is attributable to operating system scheduling, not algorithmic variability.
+Zero statistical deviation across all three runs confirms that the locked random seed (\path{random_state=42}) and deterministic NumPy operations produce fully reproducible results. Processing time variance ($\pm 0.1$ s) is attributable to operating system scheduling, not algorithmic variability.
 
 ---
 
@@ -130,5 +130,5 @@ $$\text{Holding Size} = \text{Total Portfolio Capital} \times \text{Asset Weight
 If the simulated position size exceeds the $50M ceiling, the system automatically triggers a blinking exposure warning. This ensures that quantitative satellite signals do not create concentrated tail risks, illustrating how academic Earth observation pipelines can be integrated into high-compliance, institutional-grade risk monitoring platforms (e.g., Aladdin, Charles River).
 
 \subsection{Compliance Standardization via JSON Serialization}
-In institutional investment workflows, research and screening decisions must be auditable and machine-readable. The automated generation of the \texttt{<fund\_analysis>} JSON schema within the V4 compliance terminal standardizes the attribution process. By wrapping cost indicators (flagging expense ratios $>0.20\%$), historical discipline (requiring $\ge 3$ years of track record), and risk-adjusted metrics (Sharpe, Sortino, Beta) in structured tags, the console ensures that qualitative PM decisions can be automatically ingested by portfolio compliance servers, providing a complete audit trail for SEC compliance.
+In institutional investment workflows, research and screening decisions must be auditable and machine-readable. The automated generation of the \path{<fund_analysis>} JSON schema within the V4 compliance terminal standardizes the attribution process. By wrapping cost indicators (flagging expense ratios $>0.20\%$), historical discipline (requiring $\ge 3$ years of track record), and risk-adjusted metrics (Sharpe, Sortino, Beta) in structured tags, the console ensures that qualitative PM decisions can be automatically ingested by portfolio compliance servers, providing a complete audit trail for SEC compliance.
 

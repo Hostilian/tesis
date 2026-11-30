@@ -13,7 +13,7 @@ The automated ingestion pipeline queries three primary geospatial data portals a
 The pipeline interfaces with GEE utilizing the Python \texttt{earthengine-api} library. GEE serves as the primary engine for processing large-scale spatial collections. Ingestion parameters are configured dynamically:
 \begin{itemize}
   \item \textbf{Coordinate Bounds}: Bounding boxes are defined in WGS 84 (EPSG:4326) coordinates.
-  \item \textbf{Cloud Filtering}: Collections are filtered to keep only scenes with cloud cover below 20\% using the \texttt{CLOUDY\_PIXEL\_PERCENTAGE} attribute for Sentinel-2, or \texttt{CLOUD\_COVER} for Landsat-8/9.
+  \item \textbf{Cloud Filtering}: Collections are filtered to keep only scenes with cloud cover below 20\% using the \path{CLOUDY_PIXEL_PERCENTAGE} attribute for Sentinel-2, or \texttt{CLOUD\_COVER} for Landsat-8/9.
   \item \textbf{Temporal Filtering}: Image collections are filtered using start and end date boundaries to establish distinct baseline and anomaly comparison epochs.
 
 \end{itemize}
@@ -27,7 +27,7 @@ CDSE OData and Sentinel Hub APIs are queried programmatically to ingest high-res
 \end{enumerate}
 \subsection{Socioeconomic API Integration}
 The World Bank API is queried to fetch regional annual GDP metrics. The REST query is structured as:
-\texttt{http://api.worldbank.org/v2/country/{country}/indicator/NY.GDP.MKTP.KD.ZG?format=json}
+\url{http://api.worldbank.org/v2/country/{country}/indicator/NY.GDP.MKTP.KD.ZG?format=json}
 The system extracts the tabular data and matches the temporal records with satellite night-time lights anomalies.
 
 \medskip
@@ -159,7 +159,7 @@ Moran's $I > 0$ indicates spatial clustering, while $I < 0$ indicates spatial di
 To guarantee that third-party researchers can replicate all findings, the methodology implements:
 \begin{enumerate}
   \item \textbf{Software Environment Locks}: All Python packages and system libraries are locked in a Docker configuration file (\href{file:///d:/CODING/tesis/pipeline/Dockerfile}{Dockerfile}) and \href{file:///d:/CODING/tesis/pipeline/requirements.txt}{requirements.txt}.
-  \item \textbf{Algorithmic Seeds}: Random number generation seeds in scikit-learn's Isolation Forest are locked (\texttt{random\_state=42}), ensuring deterministic decision-tree splits.
+  \item \textbf{Algorithmic Seeds}: Random number generation seeds in scikit-learn's Isolation Forest are locked (\path{random_state=42}), ensuring deterministic decision-tree splits.
   \item \textbf{Data Archives}: Raw coordinates, sensor metadata, and processing parameters are saved in a static \href{file:///d:/CODING/tesis/docs/data/regions.geojson}{regions.geojson} file, allowing identical geographic bounding boxes to be queried in future runs.
 
 \end{enumerate}
