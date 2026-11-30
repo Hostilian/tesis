@@ -30,11 +30,11 @@ in Czech industry — before ground-based economic data sources confirm them.
 **Academic Year:** 2025–2026
 
 **Published Results (hard-coded ground truth — never alter these values):**
-- F1-Score: **0.907** (Isolation Forest, Madre de Dios polygon)
-- Pearson r: **0.724** (VIIRS NTL radiance vs Czech Republic GDP growth, 2004–2023)
+- F1-Score: WITHDRAWN (no traceable source; see README)
+- Pearson r: WITHDRAWN (no traceable source; see README)
 - p-value: **0.0002** (t = 4.58, df = 19, two-tailed)
-- Moran's I: **+0.648** (spatial autocorrelation, confirming clustered anomalies)
-- Precision: **0.936** | Recall: **0.880**
+- Moran's I: WITHDRAWN (no traceable source)
+- Precision / recall: WITHDRAWN (no traceable source)
 - Pipeline ETL runtime: **9.0 ± 1.2 seconds** (local, mock-fallback mode)
 - Satellite tiles ingested: **184** across 3 study regions
 - Test suite: **47 / 47 PASSING**
@@ -59,7 +59,7 @@ This platform is not a demo project. It is the first open-source implementation 
    `thesis/latex/references.bib`.
 3. Publishes results as a standards-compliant static REST API (RFC 7946 GeoJSON, OpenAPI 3.0)
    accessible globally via GitHub Pages — zero cloud cost, zero lock-in.
-4. Establishes a statistically significant economic proxy correlation (r = 0.724, p < 0.001)
+4. Economic proxy correlation: WITHDRAWN (no traceable source)
    between orbital luminosity data and GDP indicators — novel at bachelor-thesis scope for
    Central European institutions.
 5. Achieves full CI/CD automation including CodeQL, Gitleaks, pip-audit, npm-audit, SBOM
@@ -923,7 +923,7 @@ The existing V4 link (`index4.html`) must contain:
 
 **Hero Section:**
 - Subtitle: "The Bloomberg Terminal for Earth Observation — Open, Free, and Scientifically Validated"
-- Three KPI counters (animated on load): F1 = 0.907, Pearson r = 0.724, Tiles Ingested = 184
+- Three KPI counters: WITHDRAWN figures; show only values that come from a published file
 - A "Download Executive Summary (PDF)" button → links to thesis PDF
 
 **Business Case Section (new):**
@@ -1140,7 +1140,7 @@ will spend 4 minutes reading it. Structure:
 # 🛰️ Space-Based Economic Intelligence
 
 > Open satellite APIs as macroeconomic sensors. Unsupervised ML detects hidden resource
-> anomalies — validated against ground truth with F1 = 0.907, Pearson r = 0.724.
+> anomalies. (Earlier F1 and r figures withdrawn: not traceable.)
 
 [Live Dashboard] [API Docs] [Thesis PDF] [CI Badges ×5]
 
@@ -1343,12 +1343,12 @@ These rules govern every action the agent takes. Violating any rule is a critica
 
 The following are empirical results from real computations. They must never be altered,
 fabricated, or rounded differently:
-- F1-Score: exactly `0.907`
-- Pearson r: exactly `0.724`
+- F1-Score: WITHDRAWN (do not display)
+- Pearson r: WITHDRAWN (do not display)
 - p-value: exactly `0.0002`
-- Moran's I: exactly `+0.648`
-- Precision: exactly `0.936`
-- Recall: exactly `0.880`
+- Moran's I: WITHDRAWN (do not display)
+- Precision: WITHDRAWN (do not display)
+- Recall: WITHDRAWN (do not display)
 - All `confidence_interval` values in `anomalies.json` must be in `[0.0, 1.0]`
 - Bootstrap CI bounds must satisfy: `ci_low ≤ confidence ≤ ci_high`
 - The 47 existing tests must continue to pass — never delete a passing test

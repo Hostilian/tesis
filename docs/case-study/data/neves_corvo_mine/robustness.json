@@ -2,7 +2,7 @@
   "schema": "tesis.case_study.robustness.v1",
   "data_status": "observation_derived_result",
   "case_id": "neves_corvo_mine",
-  "main_run_id": "neves_corvo_mine-20261130T015332Z",
+  "main_run_id": "neves_corvo_mine-20261130T194647Z",
   "reference": {
     "flag": "BSI increase (median-centred) in patches >= min_patch_ha",
     "reference_positive": "COS2025v1 mines and quarries (1.6.x); a land-use state, not a mapped change",
@@ -851,7 +851,7 @@
     "threshold_matches_results_json": true,
     "increase_area_ha_matches_results_json": true,
     "local_delta_geotiff": {
-      "path": "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261130T015332Z/delta_bsi.tif",
+      "path": "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261130T194647Z/delta_bsi.tif",
       "found": true,
       "same_valid_mask": true,
       "max_abs_difference": 0.0
@@ -860,13 +860,13 @@
   },
   "manifest": {
     "command": "python pipeline/run_robustness.py pipeline/case_studies/neves_corvo_mine.json --alt-before S2B_29SNB_20180823_1_L2A --alt-after S2B_29SNB_20250826_0_L2A --alt-control-before S2A_29SNB_20250803_1_L2A --fine-grid 0.01 0.20 0.01",
-    "started_at": "2026-11-30T18:17:32Z",
-    "completed_at": "2026-11-30T18:32:26Z",
-    "runtime_seconds": 894.7,
+    "started_at": "2026-11-30T19:56:21Z",
+    "completed_at": "2026-11-30T20:12:02Z",
+    "runtime_seconds": 940.9,
     "random_seed": 20261126,
     "iterations": 1000,
     "code": {
-      "commit": "07daf0a838469e4c9bb22779bd3f787bca117210",
+      "commit": "db94e0c41d23c9410fb6d94b365fa46e5d97a035",
       "branch": "case-study/portugal-sentinel2",
       "code_dirty": false,
       "code_paths_checked": [
@@ -895,7 +895,7 @@
       "stac": {
         "url": "https://earth-search.aws.element84.com/v1",
         "collection": "sentinel-2-l2a",
-        "retrieved_at": "2026-11-30T18:17:36Z",
+        "retrieved_at": "2026-11-30T19:56:29Z",
         "items": [
           {
             "id": "S2A_29SNB_20180818_1_L2A",
@@ -959,14 +959,14 @@
           "cos2018v4",
           "cos2025v1"
         ],
-        "retrieved_at": "2026-11-30T18:32:16Z",
+        "retrieved_at": "2026-11-30T20:11:24Z",
         "polygons_2018": 230,
         "polygons_2025": 231
       },
       "published_files_read": {
-        "docs/case-study/data/neves_corvo_mine/results.json": "9561d0d63a8ffb2943cffa2e08595d0a9aa03f1fefee736d4892787e394ff4d0",
-        "docs/case-study/data/neves_corvo_mine/manifest.json": "89e266cbc054da3471d190d18014f542457e067d9687e0577747bfa0562c2b28",
-        "docs/case-study/data/neves_corvo_mine/reference_cos.json": "dff1b6be8aba0ee65f9c0b3e1d48eafd0d0466ee8e8b755b9252ae36b5e4570b"
+        "docs/case-study/data/neves_corvo_mine/results.json": "38640298fa68932b64b036aadfdb954f1ba9befa5b995aea6ad7454f813be732",
+        "docs/case-study/data/neves_corvo_mine/manifest.json": "cc460c3a9f9db3ef85efc9496e5c45459de8eb8aae39ab55c8cfc18a6df3639e",
+        "docs/case-study/data/neves_corvo_mine/reference_cos.json": "f990b1045774142073611244bd377f56c618568f9407efbf54c8d19ca1bee244"
       }
     },
     "outputs": {
