@@ -57,6 +57,26 @@ def fetch_features(
     return feats
 
 
+def grid_footprint_wgs84(grid: Any, step_m: float = 100.0) -> Any:
+    """Outline of the analysis grid (pixel edges) as a WGS84 polygon.
+
+    The grid is a projected (UTM) rectangle, so in longitude/latitude it is not
+    the AOI box: about 2.5 % of the Alqueva grid lies outside the box. Edges are
+    densified every ``step_m`` metres before reprojection so the outline stays
+    within a few millimetres of the true grid edge.
+    """
+    from pyproj import Transformer
+    from shapely.geometry import box
+    from shapely.ops import transform as shp_transform
+
+    t = grid.transform
+    x0, y0 = t.c, t.f
+    x1, y1 = x0 + grid.width * t.a, y0 + grid.height * t.e
+    outline = box(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)).segmentize(step_m)
+    to_wgs84 = Transformer.from_crs(grid.crs, "EPSG:4326", always_xy=True).transform
+    return shp_transform(to_wgs84, outline)
+
+
 def class_codes(features: Iterable[Mapping[str, Any]], prefix: str) -> list[str]:
     return sorted({str(f["properties"][f"{prefix}_n4_c"]) for f in features})
 
