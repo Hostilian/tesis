@@ -68,14 +68,14 @@ const academicChapters = {
     "5": {
         title: "Chapter 5: Results & Analysis",
         sections: [
-            { name: "5.1 Case Study Highlights", text: "Salar de Atacama (Chile) showed lithium evaporation pond extensions (NDWI surge to 0.58). Madre de Dios (Peru) flagged illegal mining clearings (NDVI drop to -0.52). Czechia industrial nodes showed quarterly GDP correlation (r = 0.724)." },
-            { name: "5.2 Hypothesis Validation", text: "Earlier illustrative thesis drafts reported F1 = 0.907 and r = 0.724. These figures have not been independently validated against real scene-level satellite pixels and labeled ground truth." }
+            { name: "5.1 Case Study Highlights", text: "Demo data, not a result. The case-study cards on this dashboard (Salar de Atacama, Madre de Dios, Czech industrial sites) use synthetic data. The thesis results come from the Portuguese Sentinel-2 case study." },
+            { name: "5.2 Old Draft Figures (Withdrawn)", text: "Earlier drafts showed F1, Pearson r and Moran's I values. They cannot be traced to data, code or a labelled sample, so they are not results and are no longer shown." }
         ]
     },
     "6": {
         title: "Chapter 6: Discussion & Conclusion",
         sections: [
-            { name: "6.1 Research Contributions", text: "This thesis demonstrates that open-access satellite APIs, in conjunction with unsupervised Isolation Forests, can detect hidden mining and industrial anomalies with high accuracy, establishing a framework for real-time supply chain auditing." },
+            { name: "6.1 Research Contributions", text: "Demo only. This dashboard is an early demonstrator built on synthetic data. It makes no claim about detection accuracy." },
             { name: "6.2 Study Limitations", text: "Primary constraints include cloud obstruction in optical channels and spatial resolutions (10m) missing micro-scale operations, which can be mitigated in future work via Sentinel-1 SAR and atmospheric sensor fusion." }
         ]
     },
@@ -117,13 +117,13 @@ const academicChaptersCS = {
     "5": {
         title: "Kapitola 5: Výsledky",
         sections: [
-            { name: "5.1 Případové studie", text: "Salar de Atacama (Chile) vykázala expanzi odpařovacích nádrží na lithium (nárůst NDWI). Madre de Dios (Peru) detekovala nelegální těžbu zlata (pokles NDVI). Mladá Boleslav (ČR) prokázala korelaci nočního osvětlení s HDP (r = 0.724)." }
+            { name: "5.1 Případové studie", text: "Ukázková data, ne výsledek. Případové studie na tomto panelu (Salar de Atacama, Madre de Dios, české průmyslové lokality) používají syntetická data. Výsledky práce pocházejí z portugalské případové studie Sentinel-2." }
         ]
     },
     "6": {
         title: "Kapitola 6: Diskuze",
         sections: [
-            { name: "6.1 Přínosy a limity", text: "Práce prokazuje využitelnost bezplatných API pro ekonomické předpovědi a audit dodavatelských řetězců. Hlavním limitem zůstává oblačnost a prostorové rozlišení (10m)." }
+            { name: "6.1 Přínosy a limity", text: "Pouze ukázka. Tento panel je raná ukázka postavená na syntetických datech. Netvrdí nic o přesnosti detekce." }
         ]
     },
     "7": {
@@ -716,7 +716,7 @@ const uiTranslations = {
         statHeaderDesc: "Cross-analyzing space-based indicators against regional macroeconomics and ground-truth registries.",
         statChartTitle: "VIIRS Night-time Lights vs GDP Correlation",
         statChartDesc: "Red shaded region indicates the 2023 industrial energy crisis; blue shaded region indicates the 2025 automotive sector recovery.",
-        statMetricsTitle: "Empirical Performance Metrics",
+        statMetricsTitle: "Old Draft Metrics (Withdrawn)",
         statLabelN: "Sample Size",
         statLabelTiles: "Sensing Quota"
     },
@@ -745,7 +745,7 @@ const uiTranslations = {
         statHeaderDesc: "Křížová analýza vesmírných indikátorů proti regionální makroekonomice a registrům ground-truth.",
         statChartTitle: "Korelace nočního osvětlení VIIRS a HDP",
         statChartDesc: "Červená oblast označuje průmyslovou energetickou krizi v roce 2023; modrá oblast značí oživení automobilového sektoru v roce 2025.",
-        statMetricsTitle: "Empirické Výkonnostní Metriky",
+        statMetricsTitle: "Staré metriky z konceptu (staženo)",
         statLabelN: "Velikost Vzorku",
         statLabelTiles: "Objem Snímání"
     }
@@ -1839,16 +1839,9 @@ function initNTLCorrelationChart() {
 // 10. STATISTICAL SUMMARY CARD COUNTER ANIMATIONS
 // ============================================================
 
-const statisticalTargets = {
-    'stat-f1':      { value: 0.907, decimals: 3, prefix: '', suffix: '',  label: 'F1-Score (demo)' },
-    'stat-pearsonr': { value: 0.724, decimals: 3, prefix: 'r = ', suffix: '', label: 'Pearson r (demo)' },
-    'stat-pvalue':  { value: 0.0002, decimals: 4, prefix: 'p = ', suffix: '', label: 'p-value' },
-    'stat-moransi': { value: 0.648, decimals: 3, prefix: 'I = ', suffix: '', label: "Moran's I" },
-    'stat-n':       { value: 21, decimals: 0, prefix: 'n = ', suffix: ' quarters', label: 'Observations' },
-    'stat-precision': { value: 0.936, decimals: 3, prefix: '', suffix: '', label: 'Precision' },
-    'stat-recall':  { value: 0.880, decimals: 3, prefix: '', suffix: '', label: 'Recall' },
-    'stat-tiles':   { value: 184, decimals: 0, prefix: '', suffix: ' tiles', label: 'Ingested Tiles' },
-};
+// The old F1, Pearson r, p-value, Moran's I, precision, recall, sample-size and
+// tile figures were untraceable demo values. They are withdrawn, so no counters run.
+const statisticalTargets = {};
 
 function initStatisticalCounters() {
     const duration = 1800; // ms

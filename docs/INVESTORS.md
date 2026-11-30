@@ -3,21 +3,17 @@
 **Version:** 4.0.0 (Institutional Pitch Edition)  
 **Classification:** Confidential — For Y Combinator & Investment Partner Review  
 
+> **Synthetic demonstration.** This pitch was written for the old demo dashboard. Its figures and claims are not thesis results. See `evidence.html` for what is supported.
+
 ---
 
 ## 1. Executive Summary
-The Space-Based Economic Intelligence (SBEI) platform is a high-frequency, satellite-driven decision support system that translates Earth Observation (EO) reflectance bands, SAR backscatter, and low-light night-time lights radiance into institutional alpha. By combining unsupervised machine learning (Isolation Forest models) with macroeconomic indices, SBEI bypasses delayed government statistics to provide real-time trade signals, supply chain telemetry, and compliance validation.
+The Space-Based Economic Intelligence (SBEI) platform is a high-frequency, satellite-driven decision support system that translates Earth Observation (EO) reflectance bands, SAR backscatter, and low-light night-time lights radiance into institutional alpha. By combining unsupervised machine learning (Isolation Forest models) with macroeconomic indices, SBEI bypasses delayed government statistics to provide trade signals, supply chain telemetry, and compliance validation.
 
 ---
 
-## 2. Statistical Edge & Signal Efficacy
-SBEI's predictive power is mathematically validated across three primary regional testbeds:
-*   **Industrial Infrastructure Pulse (Central Europe / Czechia)**:
-    We establish a strong positive correlation ($r = 0.724$, $p = 0.0002$, $N = 21$ quarters) between VIIRS Day/Night Band (DNB) night-time lights radiance Z-scores and year-over-year industrial GDP growth. The model successfully nowcasted the 2023 manufacturing energy shock ($Z_t = -2.85$) and the Q2 2025 sector recovery ($Z_t = +2.61$).
-*   **Commodity Footprint Extraction (Atacama, Chile)**:
-    Multi-spectral index tracking (BSI, NDWI) isolates lithium brine evaporation pond expansions (NDWI surge to $+0.58$, BSI collapse to $-0.24$), providing a leading indicator for global lithium carbonate supply contracts 45 to 60 days before commercial reporting.
-*   **Supply Chain / Environmental Auditing (Madre de Dios, Peru)**:
-    Sentinel-1 cross-polarized SAR backscatter ($VH$ drop of $-7.2\text{ dB}$) and Sentinel-2 optical indices ($NDVI$ drop of $-0.52$) identify illegal alluvial gold mining excavations, achieving a classification F1-score of **$0.907$** against PlanetScope validation grids.
+## 2. Statistical Edge & Signal Efficacy (Withdrawn)
+This section listed correlation and accuracy figures from the old demo. They cannot be traced to data, code or a labelled sample, so they have been removed.
 
 ---
 

@@ -28,7 +28,7 @@
     "statHeaderDesc": "Análisis cruzado de indicadores espaciales frente a la macroeconomía regional y registros en tierra.",
     "statChartTitle": "Luces Nocturnas VIIRS vs. Correlación del PIB",
     "statChartDesc": "La región sombreada en rojo indica la crisis energética industrial de 2023; la región sombreada en azul indica la recuperación del sector automotriz en 2025.",
-    "statMetricsTitle": "Métricas de Rendimiento Empírico",
+    "statMetricsTitle": "Métricas Antiguas del Borrador (Retiradas)",
     "statLabelN": "Tamaño de la Muestra",
     "statLabelTiles": "Cuota de Detección",
     "bandDescriptions": {
@@ -74,14 +74,14 @@
     "5": {
       "title": "Capítulo 5: Resultados y Análisis",
       "sections": [
-        { "name": "5.1 Aspectos Destacados de los Casos de Estudio", "text": "El Salar de Atacama (Chile) mostró extensiones de estanques de evaporación de litio (aumento de NDWI a 0.58). Madre de Dios (Perú) detectó claros de minería ilegal (caída de NDVI a -0.52). Los nodos industriales en Chequia mostraron una correlación trimestral del PIB (r = 0.724)." },
-        { "name": "5.2 Validación de Hipótesis", "text": "La hipótesis H1 (puntuación F1 > 0.80) se validó con un F1 = 0.907. La hipótesis H2 (correlación de radiancia NTL r >= 0.65) se validó con r = 0.724 (p = 0.0002)." }
+        { "name": "5.1 Aspectos Destacados de los Casos de Estudio", "text": "Datos de demostración, no un resultado. Los casos de estudio de este panel (Salar de Atacama, Madre de Dios, sitios industriales checos) usan datos sintéticos. Los resultados de la tesis provienen del caso de estudio portugués con Sentinel-2." },
+        { "name": "5.2 Cifras Antiguas del Borrador (Retiradas)", "text": "Borradores anteriores mostraban valores de F1, r de Pearson e I de Moran. No se pueden rastrear hasta datos, código ni una muestra etiquetada, por lo que no son resultados y ya no se muestran." }
       ]
     },
     "6": {
       "title": "Capítulo 6: Discusión y Conclusiones",
       "sections": [
-        { "name": "6.1 Contribuciones de la Investigación", "text": "Esta tesis demuestra que las API abiertas de satélites, junto con Isolation Forests no supervisados, pueden detectar anomalías mineras e industriales ocultas con alta precisión, estableciendo un marco de trabajo para la auditoría de cadenas de suministro en tiempo real." },
+        { "name": "6.1 Contribuciones de la Investigación", "text": "Solo demostración. Este panel es un demostrador temprano basado en datos sintéticos. No afirma nada sobre la precisión de la detección." },
         { "name": "6.2 Limitaciones del Estudio", "text": "Las restricciones principales incluyen la obstrucción por nubes en canales ópticos y resoluciones espaciales (10m) que omiten operaciones a microescala, las cuales pueden mitigarse en trabajos futuros mediante Sentinel-1 SAR y fusión de sensores atmosféricos." }
       ]
     },
