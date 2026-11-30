@@ -1,9 +1,10 @@
+<!-- AI-assisted factual update 2026-11-27: pending supervisor permission -->
 # Appendix D: Supplementary Visualizations
 
 This appendix details the operational interface elements and chart rendering structures implemented on the interactive web dashboard.
 
 ## D.1 Anomaly Mapping Canvas
-The geographic visualizer utilizes CartoDB Dark Matter tiles (`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png`) as the basemap layer. This dark color scheme reduces visual clutter, maximizing the contrast of the highlighted fluorescent anomaly indicators. The spatial coordinates of anomalies are rendered using custom Leaflet `divIcon` marker objects. The markers include concentric pulsing rings styled using CSS keyframe animations:
+The geographic visualizer offers two basemaps. Esri World Imagery (satellite) is shown by default. CartoDB Dark Matter tiles (`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png`) are the alternative and are also used for the minimap. The dark option reduces visual clutter and raises the contrast of the highlighted anomaly indicators. The spatial coordinates of anomalies are rendered using custom Leaflet `divIcon` marker objects. The markers include concentric pulsing rings styled using CSS keyframe animations:
 ```css
 @keyframes markerPulse {
     0% { transform: scale(0.5); opacity: 1; }

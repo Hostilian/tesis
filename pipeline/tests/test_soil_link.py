@@ -665,3 +665,22 @@ def test_samples_needed_matches_standard_table_and_inflates():
     assert sl.samples_needed(0.3, n_tests=3) > 85
     with pytest.raises(ValueError):
         sl.samples_needed(1.0)
+
+
+def test_one_per_date_keeps_one_item_when_tiles_overlap():
+    # Same day, two tiles overlap at the point: keep the one with more bare pixels.
+    obs = [
+        ("2025-08-01", "S2A_29SNB_20250801_0_L2A", 12),
+        ("2025-08-01", "S2A_29SNC_20250801_0_L2A", 30),
+        ("2025-08-05", "S2A_29SNB_20250805_0_L2A", 9),
+        ("", "no-date-item", 4),
+    ]
+    kept, dropped = sl.one_per_date(obs)
+    assert kept == [1, 2, 3]
+    assert dropped == [0]
+
+
+def test_one_per_date_ties_go_to_lowest_item_id():
+    obs = [("2025-08-01", "S2A_29SNC_b", 20), ("2025-08-01", "S2A_29SNB_a", 20)]
+    kept, dropped = sl.one_per_date(obs)
+    assert kept == [1] and dropped == [0]

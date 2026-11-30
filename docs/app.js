@@ -447,7 +447,7 @@ const uiTranslations = {
     EN: {
         heroBadge: "Bachelor Thesis Artifact",
         heroTitlePrefix: "Space-Based",
-        heroSubtitle: "Detecting hidden resource extraction patterns, supply chain shifts, and regional economic anomalies by querying open ESA, NASA, and USGS satellite APIs coupled with unsupervised machine learning models.",
+        heroSubtitle: "Demonstrator with synthetic data. It shows how a dashboard could present open ESA, NASA and USGS satellite data with unsupervised models. It does not detect real anomalies; see the case-study page for the observation-derived results.",
         flightTrackerLabel: "ORBITAL FLIGHT TRACKER:",
         flightTrackerSuffix: "active payloads registered",
         heroBtnExplore: "Launch Sat-Map Explorer",
@@ -476,7 +476,7 @@ const uiTranslations = {
     CS: {
         heroBadge: "Bakalářská práce - Artefakt",
         heroTitlePrefix: "Vesmírná",
-        heroSubtitle: "Detekce skrytých vzorců těžby surovin, změn dodavatelských řetězců a regionálních ekonomických anomálií dotazováním otevřených satelitních API (ESA, NASA, USGS) ve spojení s unsupervised modely strojového učení.",
+        heroSubtitle: "Demonstrátor se syntetickými daty. Ukazuje, jak by řídicí panel mohl zobrazovat data z otevřených satelitních API (ESA, NASA, USGS) spolu s modely strojového učení bez dozoru. Neodhaluje skutečné anomálie; výsledky založené na pozorováních jsou na stránce případové studie.",
         flightTrackerLabel: "TRAKTOR LETU NA ORBITĚ:",
         flightTrackerSuffix: "aktivních družic registrováno",
         heroBtnExplore: "Spustit Satelitní Mapu",
