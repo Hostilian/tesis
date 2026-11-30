@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**/*.png)",
+      "Read(./**/*.jpg)",
+      "Read(./**/*.ico)",
+      "Read(./**/*.pdf)",
+      "Read(./**/*.tif)",
+      "Read(./**/*.geojson)",
+      "Read(./**/node_modules/**)",
+      "Read(./thesis/latex/*.log)",
+      "Read(./thesis/latex/*.aux)",
+      "Read(./thesis/latex/*.fls)",
+      "Read(./thesis/latex/*.fdb_latexmk)",
+      "Read(./pipeline/data/**)",
+      "Read(./.coverage)"
+    ]
+  }
+}
