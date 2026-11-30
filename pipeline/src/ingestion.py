@@ -26,7 +26,6 @@ import json
 import logging
 import math
 import netrc
-import os
 from pathlib import Path
 import sys
 import time
@@ -1367,7 +1366,7 @@ class SatelliteDataIngester:
 
         results: dict[str, list[dict[str, Any]]] = {}
         for series_id in series_ids:
-            url = f"https://api.stlouisfed.org/fred/series/observations"
+            url = "https://api.stlouisfed.org/fred/series/observations"
             params = {
                 "series_id": series_id,
                 "api_key": api_key,

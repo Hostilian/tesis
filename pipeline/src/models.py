@@ -6,7 +6,6 @@ from dataclasses import dataclass
 import numpy as np
 from sklearn.ensemble import IsolationForest
 
-from pipeline.src.utils import calculate_temporal_zscores
 from pipeline.src.engine.spatial_temporal_engine import SpatialTemporalEconomicEngine
 
 logger = logging.getLogger(__name__)

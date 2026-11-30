@@ -2,7 +2,7 @@ import os
 import json
 import logging
 
-from typing import Any, List, Optional
+from typing import Any
 
 from pipeline.src.provenance import build_dataset_provenance
 
@@ -104,7 +104,6 @@ class GeospatialExporter:
         """
         Generate static REST API endpoints mirroring a real API in docs/api/v1/
         """
-        import shutil
 
         api_dir = os.path.abspath(os.path.join(self.output_dir, "../api/v1"))
         os.makedirs(api_dir, exist_ok=True)

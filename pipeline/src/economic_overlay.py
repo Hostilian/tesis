@@ -17,11 +17,9 @@ References:
 Author: Eren Ozturk — CZU Prague PEF KII Bachelor Thesis 2026
 """
 
-import json
 import logging
 import math
 from typing import Any, Optional
-from datetime import datetime, timezone
 
 import numpy as np
 
@@ -288,36 +286,17 @@ class EconomicOverlay:
 
     @staticmethod
     def _t_to_pvalue(t: float, df: int) -> float:
-        """
-        Approximate two-tailed p-value from t-statistic using the incomplete
-        beta function approximation (Abramowitz & Stegun, 26.7.8).
-        Accurate to ~4 decimal places for df >= 2.
-        """
-        # Use regularized incomplete beta function via math.lgamma
-        x = df / (df + t**2)
-        try:
-            log_beta = (
-                math.lgamma((df + 1) / 2)
-                - math.lgamma(0.5)
-                - math.lgamma(df / 2)
-                + 0.5 * math.log(1.0 / df)
-            )
-            # Simplified Pearson approximation via erfc for large df
-            # For moderate df, use t-distribution CDF approximation
-            import math as _m
+        """Exact two-tailed p-value of a t statistic (Student's t, SciPy).
 
-            # Wilson-Hilferty approximation for t → normal
-            if df >= 30:
-                p_one_tail = 0.5 * math.erfc(abs(t) / math.sqrt(2))
-            else:
-                # Approximation from "Handbook of Mathematical Functions" §26.7
-                a = df / (df + t**2)
-                p_one_tail = 0.5 * a ** (df / 2) if abs(t) > 0 else 0.5
-                # Clamp to valid range
-                p_one_tail = max(0.0, min(0.5, p_one_tail))
-            return min(1.0, 2 * p_one_tail)
-        except Exception:
-            return 0.5  # Safe fallback
+        The earlier hand-written approximation used 0.5 * a**(df/2) for
+        df < 30, which is not the t tail probability. SciPy's survival
+        function is exact. Returns 1.0 for undefined input (df < 1 or NaN t).
+        """
+        from scipy import stats
+
+        if df < 1 or math.isnan(t):
+            return 1.0
+        return float(min(1.0, 2.0 * stats.t.sf(abs(t), df)))
 
     @staticmethod
     def _mock_gdp_growth(

@@ -3,6 +3,9 @@ import re
 import textwrap
 
 def markdown_to_latex(md_content):
+    # Windows checkouts have CRLF endings; the patterns below expect \n.
+    md_content = md_content.replace('\r\n', '\n')
+
     # Strip the top level heading (e.g. # Chapter 1: Introduction)
     lines = md_content.split('\n')
     if lines and lines[0].startswith('# '):
@@ -34,6 +37,14 @@ def markdown_to_latex(md_content):
 
     md_content = re.sub(r'(?<!\\)\$\$.+?(?<!\\)\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$', stash_math,
                         md_content, flags=re.DOTALL)
+
+    # URLs written as inline code become \url{} (xurl lets them break across
+    # lines; \texttt cannot). Stashed like math so the escaping below skips them.
+    def stash_url(match):
+        math_spans.append("\\url{" + match.group(1) + "}")
+        return f"@@MATHSPAN{len(math_spans) - 1}@@"
+
+    md_content = re.sub(r'`(https?://[^`\s]+)`', stash_url, md_content)
 
     # A markdown horizontal rule on its own line would print as an em dash.
     md_content = re.sub(r'^---[ \t]*$', r'\\medskip', md_content, flags=re.MULTILINE)
@@ -131,36 +142,30 @@ def markdown_to_latex(md_content):
         if len(table_lines) < 2:
             return match.group(1)
             
-        # Parse headers and alignments
+        # Parse headers (row 2 is the markdown alignment row; with wrapping
+        # columns its l/c/r alignment no longer applies)
         headers = [c.strip() for c in table_lines[0].split('|')[1:-1]]
-        alignments = [c.strip() for c in table_lines[1].split('|')[1:-1]]
-        
         col_count = len(headers)
-        col_spec = ""
-        for a in alignments:
-            if a.startswith(':') and a.endswith(':'):
-                col_spec += 'c'
-            elif a.endswith(':'):
-                col_spec += 'r'
-            else:
-                col_spec += 'l'
-                
+
         latex_table = []
-        latex_table.append(f"\\begin{{table}}[h]")
-        latex_table.append(f"\\centering")
-        latex_table.append(f"\\begin{{tabular}}{{{col_spec}}}")
-        latex_table.append(f"\\toprule")
+        latex_table.append("\\begin{table}[h]")
+        latex_table.append("\\centering")
+        latex_table.append("\\small")
+        # Wrapping columns: text in l/c/r columns runs off the page.
+        wrap_col = ">{\\raggedright\\arraybackslash}X"
+        latex_table.append("\\begin{tabularx}{\\textwidth}{" + wrap_col * col_count + "}")
+        latex_table.append("\\toprule")
         latex_table.append(" & ".join(headers) + " \\\\")
-        latex_table.append(f"\\midrule")
+        latex_table.append("\\midrule")
         
         for row_line in table_lines[2:]:
             cols = [c.strip() for c in row_line.split('|')[1:-1]]
             if len(cols) == col_count:
                 latex_table.append(" & ".join(cols) + " \\\\")
                 
-        latex_table.append(f"\\bottomrule")
-        latex_table.append(f"\\end{{tabular}}")
-        latex_table.append(f"\\end{{table}}")
+        latex_table.append("\\bottomrule")
+        latex_table.append("\\end{tabularx}")
+        latex_table.append("\\end{table}")
         return "\n".join(latex_table)
         
     md_content = table_pattern.sub(convert_table, md_content)
@@ -172,7 +177,12 @@ def markdown_to_latex(md_content):
         md_content = md_content.replace(f"@@MATHSPAN{i}@@", span)
 
     for i, code in enumerate(code_blocks):
-        block = "{\\footnotesize\n\\begin{verbatim}\n" + code + "\n\\end{verbatim}\n}"
+        # fvextra's Verbatim wraps long lines instead of running off the page.
+        block = (
+            "\\begin{Verbatim}[fontsize=\\footnotesize,breaklines,breakanywhere]\n"
+            + code
+            + "\n\\end{Verbatim}"
+        )
         md_content = md_content.replace(f"@@CODEBLOCK{i}@@", block)
 
     return md_content
