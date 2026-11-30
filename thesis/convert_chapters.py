@@ -1,5 +1,6 @@
 import os
 import re
+import textwrap
 
 def markdown_to_latex(md_content):
     # Strip the top level heading (e.g. # Chapter 1: Introduction)
@@ -7,7 +8,36 @@ def markdown_to_latex(md_content):
     if lines and lines[0].startswith('# '):
         lines = lines[1:]
     md_content = '\n'.join(lines)
-    
+
+    # Fenced code blocks (```lang ... ```) must reach LaTeX untouched, so take
+    # them out before any other rule runs and put them back as verbatim at the
+    # end. Without this, the inline-code rule turns ``` into \texttt{}` and the
+    # escaping rules mangle the code (LaTeX then stops at the first '#').
+    code_blocks = []
+
+    def stash_code(match):
+        code_blocks.append(textwrap.dedent(match.group(2)))
+        return f"{match.group(1)}@@CODEBLOCK{len(code_blocks) - 1}@@"
+
+    # Fences may be indented (code inside a list item).
+    md_content = re.sub(r'^([ \t]*)```[^\n]*\n(.*?)\n[ \t]*```[ \t]*$', stash_code,
+                        md_content, flags=re.MULTILINE | re.DOTALL)
+
+    # Math ($...$ and $$...$$) is already LaTeX: shield it from the escaping
+    # rules below, which would otherwise turn subscripts Z_t into Z\_t.
+    # An escaped \$ (currency) is not math.
+    math_spans = []
+
+    def stash_math(match):
+        math_spans.append(match.group(0))
+        return f"@@MATHSPAN{len(math_spans) - 1}@@"
+
+    md_content = re.sub(r'(?<!\\)\$\$.+?(?<!\\)\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$', stash_math,
+                        md_content, flags=re.DOTALL)
+
+    # A markdown horizontal rule on its own line would print as an em dash.
+    md_content = re.sub(r'^---[ \t]*$', r'\\medskip', md_content, flags=re.MULTILINE)
+
     # Strip Section 2.10 if present (Bibliography list, since LaTeX handles this automatically)
     if "## 2.10" in md_content:
         md_content = md_content.split("## 2.10")[0]
@@ -137,7 +167,14 @@ def markdown_to_latex(md_content):
     
     # Replace markdown link syntax [text](url) with \href{url}{text}
     md_content = re.sub(r'\[(.*?)\]\((.*?)\)', r'\\href{\2}{\1}', md_content)
-    
+
+    for i, span in enumerate(math_spans):
+        md_content = md_content.replace(f"@@MATHSPAN{i}@@", span)
+
+    for i, code in enumerate(code_blocks):
+        block = "{\\footnotesize\n\\begin{verbatim}\n" + code + "\n\\end{verbatim}\n}"
+        md_content = md_content.replace(f"@@CODEBLOCK{i}@@", block)
+
     return md_content
 
 def main():

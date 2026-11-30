@@ -58,3 +58,16 @@ thesis/thesis-review-draft.pdf
 
 # Local run outputs (soil runs, Linux kit summaries)
 out/
+
+# LaTeX build by-products (thesis/latex, pdflatex + biber)
+thesis/latex/main.aux
+thesis/latex/main.bbl
+thesis/latex/main.bcf
+thesis/latex/main.blg
+thesis/latex/main.lof
+thesis/latex/main.log
+thesis/latex/main.lot
+thesis/latex/main.out
+thesis/latex/main.pdf
+thesis/latex/main.run.xml
+thesis/latex/main.toc
