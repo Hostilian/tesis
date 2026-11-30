@@ -3,6 +3,9 @@ import re
 import textwrap
 
 def markdown_to_latex(md_content):
+    # Windows checkouts have CRLF endings; the patterns below expect \n.
+    md_content = md_content.replace('\r\n', '\n')
+
     # Leading HTML comments (e.g. the AI-use marker) become LaTeX comments, so
     # the marker survives the conversion and the heading below is still found.
     lines = md_content.split('\n')

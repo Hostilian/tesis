@@ -15,7 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Iterable, Mapping, Sequence, cast
 
 import numpy as np
 from numpy.typing import NDArray
@@ -183,8 +183,7 @@ def rasterize_geoms(geoms: Sequence[Any], grid: Any) -> NDArray[np.bool_]:
         dtype="uint8",
         all_touched=False,
     )
-    mask: NDArray[np.bool_] = np.asarray(r, dtype=bool)
-    return mask
+    return cast(NDArray[np.bool_], np.asarray(r, dtype=bool))
 
 
 def flag_overlap(

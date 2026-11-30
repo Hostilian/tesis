@@ -4,7 +4,7 @@ import json
 import logging
 import shutil
 
-from typing import Any, List, Optional
+from typing import Any
 
 from pipeline.src.provenance import build_dataset_provenance
 

@@ -15,7 +15,6 @@ from celery import Celery
 from pipeline.src.ingestion import SatelliteDataIngester
 from pipeline.src.preprocessing import GeospatialPreprocessor
 from pipeline.src.anomaly_detector import SatelliteAnomalyOrchestrator
-from pipeline.src.exporter import GeospatialExporter
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -63,7 +62,6 @@ def process_satellite_tile_task(
         ingester = SatelliteDataIngester()
         preprocessor = GeospatialPreprocessor()
         orchestrator = SatelliteAnomalyOrchestrator()
-        exporter = GeospatialExporter()
 
         # Authenticate GEE or fall back to mock
         ingester.authenticate_gee()
