@@ -1,11 +1,11 @@
 {
   "schema": "tesis.case_study.manifest.v1",
-  "run_id": "neves_corvo_mine-20261130T180738Z",
+  "run_id": "neves_corvo_mine-20261130T194647Z",
   "case_id": "neves_corvo_mine",
   "status": "ok",
-  "started_at": "2026-11-30T18:07:38Z",
-  "completed_at": "2026-11-30T18:18:37Z",
-  "runtime_seconds": 658.8,
+  "started_at": "2026-11-30T19:46:47Z",
+  "completed_at": "2026-11-30T19:54:31Z",
+  "runtime_seconds": 464.2,
   "command": "python pipeline/run_case_study.py run pipeline/case_studies/neves_corvo_mine.json",
   "config_path": "pipeline/case_studies/neves_corvo_mine.json",
   "config_sha256": "e93cadd52e44e9bbcecafedf74c31a45ff2641db393b4a5f01931b51e3154bc0",
@@ -44,8 +44,8 @@
     "center_delta": "median"
   },
   "code": {
-    "commit": "3015a77952de2823ef57c0517f198e2bf39bdd74",
-    "branch": "merge/pr50-30nov",
+    "commit": "5513640b679e6089f6e4a83bb71b47f76f838469",
+    "branch": "case-study/portugal-sentinel2",
     "case_study_code_dirty": false
   },
   "environment": {
@@ -62,7 +62,7 @@
   "catalogue": {
     "url": "https://earth-search.aws.element84.com/v1",
     "collection": "sentinel-2-l2a",
-    "retrieved_at": "2026-11-30T18:07:42Z",
+    "retrieved_at": "2026-11-30T19:46:57Z",
     "access": "live, anonymous HTTPS range reads of public COGs (no credentials, no signed URLs)",
     "license": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
     "attribution": "Contains modified Copernicus Sentinel data 2018, 2025"
@@ -354,7 +354,7 @@
     },
     "patches_geojson": {
       "path": "docs/case-study/data/neves_corvo_mine/patches.geojson",
-      "sha256": "1f57b9ec68aebb311342ffe3c7a57e56e6d10848c875d34a7d8138fad226349e",
+      "sha256": "db40a7d51f8da9204337642230ca2a413178c0ef4d816771a4537f3438c027ec",
       "data_status": "observation_derived_result"
     },
     "sensitivity_csv": {
@@ -364,12 +364,12 @@
     },
     "results_json": {
       "path": "docs/case-study/data/neves_corvo_mine/results.json",
-      "sha256": "d4a0d020866a0507d657d4ebc677620a652a7f5e4aee0845ee695ffeab9873c8",
+      "sha256": "38640298fa68932b64b036aadfdb954f1ba9befa5b995aea6ad7454f813be732",
       "data_status": "observation_derived_result"
     }
   },
   "local_outputs_not_in_git": [
-    "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261130T180738Z/change_classes.tif",
-    "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261130T180738Z/delta_bsi.tif"
+    "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261130T194647Z/change_classes.tif",
+    "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261130T194647Z/delta_bsi.tif"
   ]
 }
