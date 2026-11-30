@@ -243,6 +243,49 @@ def test_write_json_lf_utf8_and_trailing_newline(tmp_path: Path):
     assert json.loads(raw) == {"name": "Direção-Geral do Território", "v": None}
 
 
+def test_write_json_compact_has_no_indentation(tmp_path: Path):
+    payload = {"type": "FeatureCollection", "name": "Direção", "features": [{"a": 1}]}
+    p = tmp_path / "x.geojson"
+    rcs.write_json(p, payload, compact=True)
+    raw = p.read_bytes()
+    assert (
+        raw
+        == '{"type":"FeatureCollection","name":"Direção","features":[{"a":1}]}\n'.encode(
+            "utf-8"
+        )
+    )
+    q = tmp_path / "y.json"
+    rcs.write_json(q, payload)
+    assert json.loads(raw) == json.loads(q.read_bytes()) and len(raw) < q.stat().st_size
+
+
+def test_grid_footprint_wgs84_covers_grid_beyond_lat_lon_box():
+    from affine import Affine
+    from pyproj import Transformer
+    from rasterio.crs import CRS
+    from shapely.geometry import Point, box
+
+    # 1 km x 1 km UTM 29N grid at 10 m, west of the zone's central meridian
+    grid = SimpleNamespace(
+        crs=CRS.from_epsg(32629),
+        transform=Affine(10.0, 0.0, 590000.0, 0.0, -10.0, 4200000.0),
+        width=100,
+        height=100,
+    )
+    fp = rc.grid_footprint_wgs84(grid)
+    to_ll = Transformer.from_crs("EPSG:32629", "EPSG:4326", always_xy=True).transform
+    # every pixel corner of the grid is inside the outline (within float noise)
+    for x in (590000.0, 591000.0):
+        for y in (4199000.0, 4200000.0):
+            assert fp.buffer(1e-9).contains(Point(*to_ll(x, y)))
+    # a lat/lon box spanning the inner pixel centres misses grid area the outline keeps
+    lon0, lat0 = to_ll(590005.0, 4199005.0)
+    lon1, lat1 = to_ll(590995.0, 4199995.0)
+    inner = box(min(lon0, lon1), min(lat0, lat1), max(lon0, lon1), max(lat0, lat1))
+    assert fp.area > inner.area
+    assert fp.is_valid and len(fp.exterior.coords) > 5  # densified edges
+
+
 def test_round_geom_rounds_every_coordinate():
     geom = {
         "type": "Polygon",

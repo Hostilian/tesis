@@ -2,7 +2,8 @@
 \section{Architecture Overview}
 The system is designed as a modular, decoupled data engineering pipeline that separates high-performance geospatial extraction from lightweight, interactive user rendering. This architecture is divided into three distinct layers: the Ingestion and Processing Layer, the Storage and Serialization Layer, and the Visualization Dashboard Layer. The Ingestion and Processing Layer, written in Python, interfaces directly with cloud-based geospatial databases (GEE and CDSE) to download, mask, and compute spectral and radar matrices, fitting unsupervised machine learning models to detect outliers. The Storage and Serialization Layer stores these processed results in static, compressed JSON and RFC 7946 GeoJSON formats. Finally, the Visualization Dashboard Layer, built as a responsive single-page web application (SPA) using HTML5, CSS3, and Vanilla JavaScript, functions as a user-friendly Decision Support System (DSS) that loads these pre-computed files from a static hosting provider (such as GitHub Pages), minimizing server overhead.
 
-\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+{\footnotesize
+\begin{verbatim}
 +-----------------------------------------------------------------------------------+
 |                        INGESTION & GEOSPATIAL PROCESSING LAYER                    |
 |                                                                                   |
@@ -40,7 +41,8 @@ The system is designed as a modular, decoupled data engineering pipeline that se
 |  - Comparison Slider (Before/After Image Clipping Canvas)                         |
 |  - Chart.js Panel (Spectral Signature Radar Charts)                               |
 +-----------------------------------------------------------------------------------+
-\end{Verbatim}
+\end{verbatim}
+}
 
 By decoupling the high-performance back-end execution from the front-end visualization, the system bypasses the need to run resource-heavy geospatial libraries (such as GDAL, Rasterio, or Fiona) within the user's browser. Instead, the heavy computations are performed asynchronously, and the client browser only loads lightweight, pre-processed vector datasets.
 
@@ -50,9 +52,10 @@ By decoupling the high-performance back-end execution from the front-end visuali
 The ingestion layer implements programmatic connections with three cloud registries to harvest spatial and economic datasets, backed by a hardened transport layer to guarantee resilience.
 
 \subsection{Google Earth Engine REST API Contract \& SDK Resilience}
-The pipeline initializes connection with Google Earth Engine using OAuth 2.0 credentials. To safeguard the pipeline against rate limits and transient connection drops (e.g., during intensive spatial operations), all Earth Engine calls (such as \texttt{.getInfo()} and \texttt{.reduceRegion()}) are wrapped in a resilient execution handler (\texttt{execute\_resilient\_call}) that enforces exponential backoff and jitter. The Python initialization and call wrapping are executed as follows:
+The pipeline initializes connection with Google Earth Engine using OAuth 2.0 credentials. To safeguard the pipeline against rate limits and transient connection drops (e.g., during intensive spatial operations), all Earth Engine calls (such as \texttt{.getInfo()} and \texttt{.reduceRegion()}) are wrapped in a resilient execution handler (\path{execute_resilient_call}) that enforces exponential backoff and jitter. The Python initialization and call wrapping are executed as follows:
 
-\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+{\footnotesize
+\begin{verbatim}
 import ee
 from pipeline.src.http_resilience import execute_resilient_call
 
@@ -65,8 +68,9 @@ def init_gee_resilient():
         return False
 
 success = execute_resilient_call(init_gee_resilient, service_name="GEE Init")
-\end{Verbatim}
-When querying satellite image collections (e.g., Landsat-8/9 OLI), spatial queries are constrained using bounding boxes represented as \texttt{ee.Geometry.Polygon}. The temporal filter is applied using \texttt{ee.Filter.date(start\_date, end\_date)}. If GEE is unreachable, the client falls back to deterministic mock datasets.
+\end{verbatim}
+}
+When querying satellite image collections (e.g., Landsat-8/9 OLI), spatial queries are constrained using bounding boxes represented as \path{ee.Geometry.Polygon}. The temporal filter is applied using \texttt{ee.Filter.date(start\_date, end\_date)}. If GEE is unreachable, the client falls back to deterministic mock datasets.
 
 \subsection{Copernicus CDSE REST API Contract \& Token-Bucket Throttling}
 To query high-resolution Sentinel-2 MSI data, the pipeline communicates with the CDSE OData endpoint. Authentication is established by dispatching a POST request with the client credentials payload to the Keycloak server at \url{https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token}, which returns a short-lived bearer token. To prevent rate-limit failures, a Token-Bucket \texttt{RateLimiter} enforces a rate limits policy (burst capacity of 10 tokens refilling at 2 requests per second). Next, the pipeline executes an OData search query via a GET request containing spatial intersection and cloud cover filters at the catalogue endpoint. Finally, the target orthorectified surface reflectance bands are fetched as scaled NumPy arrays directly from the CDSE Process API, avoiding raw imagery download and limiting network overhead.
@@ -88,7 +92,8 @@ Once raw rasters are ingested into memory as NumPy arrays, they pass through a t
 To eliminate cloud obstruction from spectral calculations, the pipeline performs bitwise masking operations:
 \begin{itemize}
   \item \textbf{Sentinel-2 MSI}: The \texttt{QA60} band contains cloud and cirrus indicators in bits 10 and 11. The mask is calculated by shifting bits and evaluating whether both cloud flags are zero:
-    \begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+    {\footnotesize
+\begin{verbatim}
 def mask_clouds_s2(qa_band):
     # Bit 10: Opaque clouds, Bit 11: Cirrus clouds
     cloud_bit_mask = 1 << 10
@@ -97,7 +102,8 @@ def mask_clouds_s2(qa_band):
     # Binary flag must be 0 for both bits to indicate clear conditions
     mask = (qa_band & cloud_bit_mask == 0) & (qa_band & cirrus_bit_mask == 0)
     return mask
-\end{Verbatim}
+\end{verbatim}
+}
   \item \textbf{Landsat-8/9 OLI}: The \texttt{QA\_PIXEL} band contains cloud (bit 3) and cloud shadow (bit 4) flags. The pipeline shifts these bits to isolate clear surface pixels.
 
 \end{itemize}
@@ -116,7 +122,8 @@ To support enterprise deployment, SBEI's mathematical models are isolated inside
    where $\mu_w$ and $\sigma_w$ represent the rolling mean and standard deviation over window $w=12$ months, and the denominator is bounded by a variance floor $\sigma_w = \max(\sigma_w, 10^{-5})$ to guarantee numeric stability.
 
 \end{enumerate}
-\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+{\footnotesize
+\begin{verbatim}
 from pipeline.src.engine.spatial_temporal_engine import SpatialTemporalEconomicEngine
 
 # Initialize the proprietary mathematical engine
@@ -124,7 +131,8 @@ engine = SpatialTemporalEconomicEngine(contamination=0.08, random_state=42)
 
 # Fit spatial features and compute mean anomaly scores and confidence bounds
 scores, ci_low, ci_high = engine.compute_spatial_anomalies_bootstrap(X, n_bootstrap=50)
-\end{Verbatim}
+\end{verbatim}
+}
 
 \medskip
 
@@ -133,7 +141,8 @@ To provide near-instantaneous page load speeds, the pipeline avoids dynamic data
 
 \subsection{anomalies.json Schema}
 The serialized output contains structured metadata for each flagged anomaly event, including the audit-ready provenance ledger hash:
-\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+{\footnotesize
+\begin{verbatim}
 [
   {
     "id": "anomaly_madre_de_dios_01",
@@ -157,7 +166,8 @@ The serialized output contains structured metadata for each flagged anomaly even
     "provenance_hash": "c71fa7a88bcde119f0deae99b8219abf55b9e0f6c2419efde09c8d19bc2e1180"
   }
 ]
-\end{Verbatim}
+\end{verbatim}
+}
 
 \subsection{Cryptographic Provenance, Audit Ledger \& PipelineRunRecord}
 To ensure that all economic insights are legally defensible and auditable by investment banks and audit entities, SBEI implements a provenance hashing mechanism and signed execution audit trails. 
@@ -171,17 +181,18 @@ For every anomaly, the pipeline computes:
    $$\text{Provenance\_Hash} = \text{SHA256}(\text{Tile\_Hash} \parallel \text{Parameters\_Hash})$$
 
 \end{enumerate}
-This combined fingerprint is saved as \texttt{provenance\_hash} within each anomaly record, while a detailed record of the inputs is preserved in a sidecar file (\texttt{anomalies.provenance.json}) to allow downstream validation.
+This combined fingerprint is saved as \path{provenance_hash} within each anomaly record, while a detailed record of the inputs is preserved in a sidecar file (\path{anomalies.provenance.json}) to allow downstream validation.
 
 Additionally, the pipeline produces a signed execution log:
 \begin{itemize}
-  \item \textbf{PipelineRunRecord}: Contains the run ID, timestamp, record count, execution status, and a SHA-256 signature calculated over these properties using a secure system-wide secret key. This record is appended to the system status registry at \texttt{/api/v1/status/index.json}, providing a tamper-evident audit history of all pipeline runs.
+  \item \textbf{PipelineRunRecord}: Contains the run ID, timestamp, record count, execution status, and a SHA-256 signature calculated over these properties using a secure system-wide secret key. This record is appended to the system status registry at \path{/api/v1/status/index.json}, providing a tamper-evident audit history of all pipeline runs.
   \item \textbf{Data Lineage Tracking}: Every serialized anomaly record includes a \texttt{data\_lineage} object detailing its data source provenance (e.g. \texttt{Sentinel-2 MSI}, \texttt{Landsat-8/9 OLI}, \texttt{Suomi-NPP VIIRS}), API endpoints queried, and the cryptographic hash of the execution run that generated it, enabling full reproducibility from the raw satellite sensors to the final dashboard.
 
 \end{itemize}
 \subsection{regions.geojson Schema}
 Study area boundary polygons are serialized according to the RFC 7946 GeoJSON standard:
-\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+{\footnotesize
+\begin{verbatim}
 {
   "type": "FeatureCollection",
   "features": [
@@ -206,7 +217,8 @@ Study area boundary polygons are serialized according to the RFC 7946 GeoJSON st
     }
   ]
 }
-\end{Verbatim}
+\end{verbatim}
+}
 
 \medskip
 
@@ -218,7 +230,8 @@ The geographic visualizer is built using \texttt{Leaflet.js} mapped to a dark ti
 \begin{itemize}
   \item \textbf{Basemap URL}: \url{https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png}
   \item \textbf{Pulsing SVG Markers}: Created using custom HTML \texttt{divIcon} elements. The pulsing animation uses CSS keyframes to expand concentric rings around each marker:
-    \begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+    {\footnotesize
+\begin{verbatim}
 .pulsing-marker {
     width: 12px;
     height: 12px;
@@ -239,13 +252,15 @@ The geographic visualizer is built using \texttt{Leaflet.js} mapped to a dark ti
     0% { transform: scale(0.5); opacity: 1; }
     100% { transform: scale(2.0); opacity: 0; }
 }
-\end{Verbatim}
+\end{verbatim}
+}
 
 \end{itemize}
 \subsection{Dual-Canvas Image Split Slider}
 To allow users to visually inspect spatial changes without downloading large GIS files, the dashboard uses a dual-canvas layout. Two HTML5 \texttt{<canvas>} elements are stacked inside a relative container. The baseline image is rendered on the bottom canvas, while the anomaly image is drawn on the top canvas. A vertical slider bar captures mouse and touch interactions, computing the horizontal division percentage. This split boundary is then applied as a CSS \texttt{clip-path} inset boundary on the top canvas, dynamically revealing the baseline underneath. This hardware-accelerated clipping bypasses heavy raster recalculations, ensuring a smooth 60 frames per second (FPS) rendering speed even on lower-end mobile devices.
 
-\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere]
+{\footnotesize
+\begin{verbatim}
 function applyClipEffect() {
     const containerWidth = container.clientWidth;
     const splitX = containerWidth * sliderSplitPercent;
@@ -256,7 +271,8 @@ function applyClipEffect() {
     // Clip top canvas (anomaly image) on the left side to reveal the baseline image
     anomalyCanvas.style.clipPath = `inset(0 0 0 ${splitX}px)`;
 }
-\end{Verbatim}
+\end{verbatim}
+}
 
 \subsection{Chart.js Spectral Radar Chart}
 A radar chart displays the multi-spectral signature of the selected anomaly:
@@ -275,7 +291,7 @@ To support different stakeholders—ranging from academic reviewers to venture c
 \begin{enumerate}
   \item \textit{Interactive SVG Pipeline Diagram}: A dynamic, hover-active SVG flow chart showing live telemetry data packets moving from raw sensors, through the Isolation Forest engine, to the portfolio allocator.
   \item \textit{Vanguard Screener \& CRO Warning Dashboard}: Evaluates Vanguard mutual funds and ETFs using the four core principles of Goals, Balance, Costs (flagging ratios > 0.20\%), and Discipline. It implements an interactive simulator that triggers a blinking Chief Risk Officer (CRO) escalation warning if any simulated holding size exceeds the institutional limit of \$50M.
-  \item \textit{Compliance Exporter Terminal}: Generates standard-compliant \texttt{<fund\_analysis>} structured JSON outputs with automated risk-flag compiling (e.g., \texttt{OVER\_LIMIT\_50M}, \texttt{INSUFFICIENT\_HISTORY}, \texttt{HIGH\_EXPENSE\_RATIO}).
+  \item \textit{Compliance Exporter Terminal}: Generates standard-compliant \path{<fund_analysis>} structured JSON outputs with automated risk-flag compiling (e.g., \path{OVER_LIMIT_50M}, \path{INSUFFICIENT_HISTORY}, \path{HIGH_EXPENSE_RATIO}).
   \item \textit{Equity Indicator Linkage}: Maps geospatial anomaly polygons directly to active corporate stock symbols (e.g. Salar de Atacama coordinates correlate directly to SQM/Albemarle holdings) to demonstrate down-market financial arbitrage.
 
 \end{enumerate}
@@ -289,7 +305,7 @@ SBEI implements a real-time REST API web server using FastAPI to handle incoming
 \medskip
 
 \section{Deployment Architecture \& CI/CD}
-The project uses GitHub Actions for deployment, scheduling, and validation. The build pipeline (\texttt{test.yml}) installs Python packages, spins up a transient \textbf{Redis container service} for Celery backend tests, executes tests, and verifies that the code builds correctly on every pull request to \texttt{main}. The deployment pipeline (\texttt{deploy.yml}) deploys the static assets in the \texttt{/docs} directory to GitHub Pages upon merging changes. The scheduled pipeline (\texttt{data-refresh.yml}) runs weekly via a cron schedule, executing the Python data ingestion pipeline headlessly, querying Earth Engine for new data, updating \texttt{anomalies.json}, and committing the updated cache files back to the repository.
+The project uses GitHub Actions for deployment, scheduling, and validation. The build pipeline (\texttt{test.yml}) installs Python packages, spins up a transient \textbf{Redis container service} for Celery backend tests, executes tests, and verifies that the code builds correctly on every pull request to \texttt{main}. The deployment pipeline (\texttt{deploy.yml}) deploys the static assets in the \texttt{/docs} directory to GitHub Pages upon merging changes. The scheduled pipeline (\path{data-refresh.yml}) runs weekly via a cron schedule, executing the Python data ingestion pipeline headlessly, querying Earth Engine for new data, updating \path{anomalies.json}, and committing the updated cache files back to the repository.
 
 \medskip
 

@@ -1,7 +1,7 @@
 
 % AI-assisted factual update 2026-11-27: pending supervisor permission
 
-This appendix lists the satellite scenes, bands and reference maps used in the case study. Every row is copied by script from the published files named in the ``Source'' column, under \texttt{docs/\allowbreak{}case-study/\allowbreak{}data/\allowbreak{}}. One row (C.2, item 8) was completed with a single metadata request to the Earth Search STAC API on 27 November 2026.
+This appendix lists the satellite scenes, bands and reference maps used in the case study. Every row is copied by script from the published files named in the ``Source'' column, under \path{docs/case-study/data/}. One row (C.2, item 8) was completed with a single metadata request to the Earth Search STAC API on 27 November 2026.
 
 \section{Sentinel-2 L2A bands read by the pipeline}
 
@@ -21,11 +21,11 @@ Asset key (Earth Search) & Band & Pixel size (m) & Use in the case study \\
 \end{longtable}
 }
 
-Source: \texttt{inputs[].assets} (\texttt{gsd\_m}) and \texttt{processing.mask} in \texttt{<case>/\allowbreak{}manifest.json}. Reflectance = DN $\times$ scale + offset; scale 0.0001, offset 0 for all items used (\texttt{assets.<band>.scale}, \texttt{assets.<band>.offset}). The STAC metadata lists an offset of $-$0.1 (\texttt{offset\_in\_stac\_metadata}), but the pixels already have it removed (\texttt{earthsearch\_boa\_offset\_applied: true}).
+Source: \path{inputs[].assets} (\texttt{gsd\_m}) and \path{processing.mask} in \path{<case>/manifest.json}. Reflectance = DN $\times$ scale + offset; scale 0.0001, offset 0 for all items used (\path{assets.<band>.scale}, \path{assets.<band>.offset}). The STAC metadata lists an offset of $-$0.1 (\path{offset_in_stac_metadata}), but the pixels already have it removed (\texttt{earthsearch\_boa\_offset\_applied: true}).
 
 \section{Sentinel-2 items in the main runs and the study-area screen}
 
-All items are in the Earth Search collection \texttt{sentinel-2-l2a}, relative orbit 037, coordinate reference system EPSG:32629 (WGS 84 / UTM zone 29N). \texttt{eo:cloud\_cover} is the scene cloud share in per cent, as published in STAC.
+All items are in the Earth Search collection \texttt{sentinel-2-l2a}, relative orbit 037, coordinate reference system EPSG:32629 (WGS 84 / UTM zone 29N). \path{eo:cloud_cover} is the scene cloud share in per cent, as published in STAC.
 
 {\small
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.51cm}>{\raggedright\arraybackslash}p{1.47cm}>{\raggedright\arraybackslash}p{0.62cm}>{\raggedright\arraybackslash}p{1.70cm}>{\raggedright\arraybackslash}p{1.08cm}>{\raggedright\arraybackslash}p{0.51cm}>{\raggedright\arraybackslash}p{1.08cm}>{\raggedright\arraybackslash}p{1.02cm}>{\raggedright\arraybackslash}p{3.40cm}}
@@ -33,14 +33,14 @@ All items are in the Earth Search collection \texttt{sentinel-2-l2a}, relative o
 \# & STAC item id & Study area & Role & Date and time (UTC) & MGRS tile & Processing baseline & eo:cloud\_cover (\%) & Source \\
 \midrule
 \endhead
-1 & \texttt{S2A\_29SNC\_20180818\_1\_L2A} & Alqueva & before; also study-area screen & 2018-08-18 11:30:42 & 29SNC & 05.00 & 0.007409 & \texttt{alqueva\_olive/\allowbreak{}manifest.json} \texttt{inputs[]} \\
-2 & \texttt{S2C\_29SNC\_20250821\_0\_L2A} & Alqueva & after; control after & 2025-08-21 11:31:03 & 29SNC & 05.11 & 0.006082 & \texttt{alqueva\_olive/\allowbreak{}manifest.json} \texttt{inputs[]} \\
-3 & \texttt{S2C\_29SNC\_20250801\_0\_L2A} & Alqueva & control before & 2025-08-01 11:31:04 & 29SNC & 05.11 & 0.006858 & \texttt{alqueva\_olive/\allowbreak{}manifest.json} \texttt{inputs[]} \\
-4 & \texttt{S2C\_29SNC\_20250523\_0\_L2A} & Alqueva & seasonal (May) date & 2025-05-23 11:31:02 & 29SNC & 05.11 & 0.011772 & \texttt{alqueva\_olive/\allowbreak{}manifest.json} \texttt{inputs[]} \\
-5 & \texttt{S2A\_29SNB\_20180818\_1\_L2A} & Neves-Corvo & before & 2018-08-18 11:30:57 & 29SNB & 05.00 & 0.013464 & \texttt{neves\_corvo\_mine/\allowbreak{}manifest.json} \texttt{inputs[]} \\
-6 & \texttt{S2C\_29SNB\_20250821\_0\_L2A} & Neves-Corvo & after; control after & 2025-08-21 11:31:17 & 29SNB & 05.11 & 0.006301 & \texttt{neves\_corvo\_mine/\allowbreak{}manifest.json} \texttt{inputs[]} \\
-7 & \texttt{S2C\_29SNB\_20250801\_0\_L2A} & Neves-Corvo & control before & 2025-08-01 11:31:19 & 29SNB & 05.11 & 0.015033 & \texttt{neves\_corvo\_mine/\allowbreak{}manifest.json} \texttt{inputs[]} \\
-8 & \texttt{S2B\_29SNC\_20240821\_0\_L2A} & Tile 29SNC & study-area screen only & 2024-08-21 11:30:43 & 29SNC & 05.11 & 0.008451 & \texttt{screening\_29SNC.json} \texttt{items[]}; metadata from the STAC item \\
+1 & \path{S2A_29SNC_20180818_1_L2A} & Alqueva & before; also study-area screen & 2018-08-18 11:30:42 & 29SNC & 05.00 & 0.007409 & \path{alqueva_olive/manifest.json} \texttt{inputs[]} \\
+2 & \path{S2C_29SNC_20250821_0_L2A} & Alqueva & after; control after & 2025-08-21 11:31:03 & 29SNC & 05.11 & 0.006082 & \path{alqueva_olive/manifest.json} \texttt{inputs[]} \\
+3 & \path{S2C_29SNC_20250801_0_L2A} & Alqueva & control before & 2025-08-01 11:31:04 & 29SNC & 05.11 & 0.006858 & \path{alqueva_olive/manifest.json} \texttt{inputs[]} \\
+4 & \path{S2C_29SNC_20250523_0_L2A} & Alqueva & seasonal (May) date & 2025-05-23 11:31:02 & 29SNC & 05.11 & 0.011772 & \path{alqueva_olive/manifest.json} \texttt{inputs[]} \\
+5 & \path{S2A_29SNB_20180818_1_L2A} & Neves-Corvo & before & 2018-08-18 11:30:57 & 29SNB & 05.00 & 0.013464 & \path{neves_corvo_mine/manifest.json} \texttt{inputs[]} \\
+6 & \path{S2C_29SNB_20250821_0_L2A} & Neves-Corvo & after; control after & 2025-08-21 11:31:17 & 29SNB & 05.11 & 0.006301 & \path{neves_corvo_mine/manifest.json} \texttt{inputs[]} \\
+7 & \path{S2C_29SNB_20250801_0_L2A} & Neves-Corvo & control before & 2025-08-01 11:31:19 & 29SNB & 05.11 & 0.015033 & \path{neves_corvo_mine/manifest.json} \texttt{inputs[]} \\
+8 & \path{S2B_29SNC_20240821_0_L2A} & Tile 29SNC & study-area screen only & 2024-08-21 11:30:43 & 29SNC & 05.11 & 0.008451 & \path{screening_29SNC.json} \texttt{items[]}; metadata from the STAC item \\
 \bottomrule
 \end{longtable}
 }
@@ -53,17 +53,17 @@ All items are in the Earth Search collection \texttt{sentinel-2-l2a}, relative o
 STAC item id & Study area & Role & Date and time (UTC) & Processing baseline & eo:cloud\_cover (\%) \\
 \midrule
 \endhead
-\texttt{S2B\_29SNC\_20180823\_1\_L2A} & Alqueva & before & 2018-08-23 11:30:36 & 05.00 & 0.285367 \\
-\texttt{S2A\_29SNC\_20250823\_0\_L2A} & Alqueva & after; control after & 2025-08-23 11:30:58 & 05.11 & 0.009678 \\
-\texttt{S2A\_29SNC\_20250803\_0\_L2A} & Alqueva & control before & 2025-08-03 11:31:00 & 05.11 & 0.006238 \\
-\texttt{S2B\_29SNB\_20180823\_1\_L2A} & Neves-Corvo & before & 2018-08-23 11:30:50 & 05.00 & 0.001241 \\
-\texttt{S2B\_29SNB\_20250826\_0\_L2A} & Neves-Corvo & after; control after & 2025-08-26 11:30:57 & 05.11 & 0.050947 \\
-\texttt{S2A\_29SNB\_20250803\_1\_L2A} & Neves-Corvo & control before & 2025-08-03 11:31:15 & 05.11 & 0.188745 \\
+\path{S2B_29SNC_20180823_1_L2A} & Alqueva & before & 2018-08-23 11:30:36 & 05.00 & 0.285367 \\
+\path{S2A_29SNC_20250823_0_L2A} & Alqueva & after; control after & 2025-08-23 11:30:58 & 05.11 & 0.009678 \\
+\path{S2A_29SNC_20250803_0_L2A} & Alqueva & control before & 2025-08-03 11:31:00 & 05.11 & 0.006238 \\
+\path{S2B_29SNB_20180823_1_L2A} & Neves-Corvo & before & 2018-08-23 11:30:50 & 05.00 & 0.001241 \\
+\path{S2B_29SNB_20250826_0_L2A} & Neves-Corvo & after; control after & 2025-08-26 11:30:57 & 05.11 & 0.050947 \\
+\path{S2A_29SNB_20250803_1_L2A} & Neves-Corvo & control before & 2025-08-03 11:31:15 & 05.11 & 0.188745 \\
 \bottomrule
 \end{longtable}
 }
 
-Source: \texttt{<case>/\allowbreak{}robustness.json}, keys \texttt{date\_pairs.second\_pair.items} and \texttt{manifest.inputs.stac.items[]}. All relative orbit 037.
+Source: \path{<case>/robustness.json}, keys \path{date_pairs.second_pair.items} and \path{manifest.inputs.stac.items[]}. All relative orbit 037.
 
 \section{Same scenes on Microsoft Planetary Computer (provider check, Alqueva)}
 
@@ -73,13 +73,13 @@ Source: \texttt{<case>/\allowbreak{}robustness.json}, keys \texttt{date\_pairs.s
 Scene & Earth Search id & Planetary Computer id & Item time (UTC) & Processing baseline & eo:cloud\_cover (\%) \\
 \midrule
 \endhead
-before & \texttt{S2A\_29SNC\_20180818\_1\_L2A} & \texttt{S2A\_MSIL2A\_20180818T112111\_R037\_T29SNC\_20201011T032718} & 2018-08-18 11:21:11 & 02.12 & 0.073039 \\
-after & \texttt{S2C\_29SNC\_20250821\_0\_L2A} & \texttt{S2C\_MSIL2A\_20250821T112131\_R037\_T29SNC\_20250821T150517} & 2025-08-21 11:21:31 & 05.11 & 0.006082 \\
+before & \path{S2A_29SNC_20180818_1_L2A} & \path{S2A_MSIL2A_20180818T112111_R037_T29SNC_20201011T032718} & 2018-08-18 11:21:11 & 02.12 & 0.073039 \\
+after & \path{S2C_29SNC_20250821_0_L2A} & \path{S2C_MSIL2A_20250821T112131_R037_T29SNC_20250821T150517} & 2025-08-21 11:21:31 & 05.11 & 0.006082 \\
 \bottomrule
 \end{longtable}
 }
 
-Source: \texttt{alqueva\_olive/\allowbreak{}interop\_planetary\_computer.json}, key \texttt{scenes[].planetary\_computer}. The two providers give different item times for the same acquisition.
+Source: \path{alqueva_olive/interop_planetary_computer.json}, key \path{scenes[].planetary_computer}. The two providers give different item times for the same acquisition.
 
 \section{Reference map}
 
@@ -89,13 +89,13 @@ Source: \texttt{alqueva\_olive/\allowbreak{}interop\_planetary\_computer.json}, 
 Item & Value & Source \\
 \midrule
 \endhead
-Name & Carta de Uso e Ocupação do Solo (COS) Série 2, editions 2018v4 and 2025v1, Direção-Geral do Território (DGT) & \texttt{reference\_cos.json} \texttt{reference.name} \\
-Service & DGT OGC API - Features, collections \texttt{cos2018v4} and \texttt{cos2025v1} & \texttt{reference\_cos.json} \texttt{reference.service}, \texttt{reference.collections} \\
-Licence & CC-BY (dados.gov.pt) & \texttt{reference\_cos.json} \texttt{reference.license} \\
-Polygons in the Alqueva study area & 183 (2018v4), 193 (2025v1) & \texttt{alqueva\_olive/\allowbreak{}reference\_cos.json} \texttt{reference.polygons\_2018}, \texttt{reference.polygons\_2025} \\
-Polygons in the Neves-Corvo study area & 230 (2018v4), 231 (2025v1) & \texttt{neves\_corvo\_mine/\allowbreak{}reference\_cos.json} \texttt{reference.polygons\_2018}, \texttt{reference.polygons\_2025} \\
-Minimum mapping unit & 0.5 ha for both editions & \texttt{reference\_cos.json} \texttt{caveats[1]}; DGT COS Série 2 specification \cite{R268} \\
-Production & Photo-interpretation of orthophotos by DGT; not derived from this pipeline & \texttt{reference\_cos.json} \texttt{reference.independence} \\
+Name & Carta de Uso e Ocupação do Solo (COS) Série 2, editions 2018v4 and 2025v1, Direção-Geral do Território (DGT) & \path{reference_cos.json} \path{reference.name} \\
+Service & DGT OGC API - Features, collections \texttt{cos2018v4} and \texttt{cos2025v1} & \path{reference_cos.json} \path{reference.service}, \path{reference.collections} \\
+Licence & CC-BY (dados.gov.pt) & \path{reference_cos.json} \path{reference.license} \\
+Polygons in the Alqueva study area & 183 (2018v4), 193 (2025v1) & \path{alqueva_olive/reference_cos.json} \path{reference.polygons_2018}, \path{reference.polygons_2025} \\
+Polygons in the Neves-Corvo study area & 230 (2018v4), 231 (2025v1) & \path{neves_corvo_mine/reference_cos.json} \path{reference.polygons_2018}, \path{reference.polygons_2025} \\
+Minimum mapping unit & 0.5 ha for both editions & \path{reference_cos.json} \texttt{caveats[1]}; DGT COS Série 2 specification \cite{R268} \\
+Production & Photo-interpretation of orthophotos by DGT; not derived from this pipeline & \path{reference_cos.json} \path{reference.independence} \\
 \bottomrule
 \end{longtable}
 }

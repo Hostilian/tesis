@@ -153,19 +153,6 @@ ECONOMIC_INTEL_MAPPING = {
             "alternative_explanation": "Flooding from Madre de Dios river could produce similar NDWI signal; however, SAR shows stationary soil disturbance inconsistent with fluvial transport.",
         },
     },
-    "anomaly_ntl_13": {
-        "z_score": -3.08,
-        "economic_intelligence": {
-            "what": "VIIRS DNB radiance dropped 28% below 24-month rolling mean. Temporal Z-score -3.08 confirms statistically significant industrial light reduction.",
-            "where": "Mladá Boleslav industrial zone — home to Škoda Auto headquarters (Volkswagen Group subsidiary), Czech Republic's largest employer.",
-            "when": "February 2023. Sustained below-baseline NTL for 6 consecutive months (Feb–Jul 2023).",
-            "how_unusual": "Z-score -3.08 — below 99.9th percentile. Comparable in magnitude to NTL drops during COVID-19 lockdowns (March–April 2020).",
-            "economic_signal": "Czech automotive sector output fell 11.3% YoY (Q1 2023) due to semiconductor supply chain disruptions. Škoda reduced production shifts.",
-            "cross_reference": "Czech Statistical Office (ČSÚ) Industrial Production Index Q1 2023; Škoda Auto press releases Q1 2023 production adjustment.",
-            "false_positive_probability": 0.23,
-            "alternative_explanation": "Extreme winter weather (temperatures < -15°C) can reduce NTL via reduced outdoor lighting in February; however, adjacent residential zones show stable NTL, isolating the anomaly to the industrial cluster.",
-        },
-    },
     "anomaly_ntl_18": {
         "z_score": -4.52,
         "economic_intelligence": {

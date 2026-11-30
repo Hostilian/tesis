@@ -6,8 +6,16 @@ def markdown_to_latex(md_content):
     # Windows checkouts have CRLF endings; the patterns below expect \n.
     md_content = md_content.replace('\r\n', '\n')
 
-    # Strip the top level heading (e.g. # Chapter 1: Introduction)
+    # Leading HTML comments (e.g. the AI-use marker) become LaTeX comments, so
+    # the marker survives the conversion and the heading below is still found.
     lines = md_content.split('\n')
+    head = []
+    comment = re.compile(r'\s*<!--(.*?)-->\s*')
+    while lines and comment.fullmatch(lines[0]):
+        head.append('% ' + comment.fullmatch(lines[0]).group(1).strip())
+        lines = lines[1:]
+
+    # Strip the top level heading (e.g. # Chapter 1: Introduction)
     if lines and lines[0].startswith('# '):
         lines = lines[1:]
     md_content = '\n'.join(lines)
@@ -38,14 +46,6 @@ def markdown_to_latex(md_content):
     md_content = re.sub(r'(?<!\\)\$\$.+?(?<!\\)\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$', stash_math,
                         md_content, flags=re.DOTALL)
 
-    # URLs written as inline code become \url{} (xurl lets them break across
-    # lines; \texttt cannot). Stashed like math so the escaping below skips them.
-    def stash_url(match):
-        math_spans.append("\\url{" + match.group(1) + "}")
-        return f"@@MATHSPAN{len(math_spans) - 1}@@"
-
-    md_content = re.sub(r'`(https?://[^`\s]+)`', stash_url, md_content)
-
     # A markdown horizontal rule on its own line would print as an em dash.
     md_content = re.sub(r'^---[ \t]*$', r'\\medskip', md_content, flags=re.MULTILINE)
 
@@ -73,8 +73,9 @@ def markdown_to_latex(md_content):
     def replace_headers(match):
         level = len(match.group(1))
         title = match.group(2).strip()
-        # Remove numbers from title like "1.1 Background" to let LaTeX handle numbering
-        title = re.sub(r'^[0-9\.]+\s+', '', title)
+        # Remove numbers from title like "1.1 Background" or appendix "D.1 Maps"
+        # to let LaTeX handle numbering
+        title = re.sub(r'^(?:[A-Z]\.)?[0-9\.]+\s+', '', title)
         if level == 2:
             return f"\\section{{{title}}}"
         elif level == 3:
@@ -142,30 +143,47 @@ def markdown_to_latex(md_content):
         if len(table_lines) < 2:
             return match.group(1)
             
-        # Parse headers (row 2 is the markdown alignment row; with wrapping
-        # columns its l/c/r alignment no longer applies)
+        # Parse headers and alignments
         headers = [c.strip() for c in table_lines[0].split('|')[1:-1]]
+        alignments = [c.strip() for c in table_lines[1].split('|')[1:-1]]
+        
         col_count = len(headers)
+        rows = [[c.strip() for c in r.split('|')[1:-1]] for r in table_lines[2:]]
+        rows = [r for r in rows if len(r) == col_count]
+        # In a wide table, columns with long cells wrap (tabularx X column)
+        # instead of running into the right margin.
+        widths = [max([len(headers[i])] + [len(r[i]) for r in rows])
+                  for i in range(col_count)]
+        wrap = sum(widths) > 60
+        col_spec = ""
+        for i, a in enumerate(alignments):
+            if a.startswith(':') and a.endswith(':'):
+                col_spec += 'c'
+            elif a.endswith(':'):
+                col_spec += 'r'
+            elif wrap and widths[i] > 20:
+                col_spec += r'>{\raggedright\arraybackslash}X'
+            else:
+                col_spec += 'l'
+        env = 'tabularx' if 'X' in col_spec else 'tabular'
+        width_arg = r'{\linewidth}' if env == 'tabularx' else ''
 
         latex_table = []
-        latex_table.append("\\begin{table}[h]")
-        latex_table.append("\\centering")
-        latex_table.append("\\small")
-        # Wrapping columns: text in l/c/r columns runs off the page.
-        wrap_col = ">{\\raggedright\\arraybackslash}X"
-        latex_table.append("\\begin{tabularx}{\\textwidth}{" + wrap_col * col_count + "}")
-        latex_table.append("\\toprule")
+        latex_table.append(f"\\begin{{table}}[h]")
+        latex_table.append(f"\\centering")
+        latex_table.append(f"\\begin{{{env}}}{width_arg}{{{col_spec}}}")
+        latex_table.append(f"\\toprule")
         latex_table.append(" & ".join(headers) + " \\\\")
-        latex_table.append("\\midrule")
+        latex_table.append(f"\\midrule")
         
         for row_line in table_lines[2:]:
             cols = [c.strip() for c in row_line.split('|')[1:-1]]
             if len(cols) == col_count:
                 latex_table.append(" & ".join(cols) + " \\\\")
                 
-        latex_table.append("\\bottomrule")
-        latex_table.append("\\end{tabularx}")
-        latex_table.append("\\end{table}")
+        latex_table.append(f"\\bottomrule")
+        latex_table.append(f"\\end{{{env}}}")
+        latex_table.append(f"\\end{{table}}")
         return "\n".join(latex_table)
         
     md_content = table_pattern.sub(convert_table, md_content)
@@ -173,19 +191,52 @@ def markdown_to_latex(md_content):
     # Replace markdown link syntax [text](url) with \href{url}{text}
     md_content = re.sub(r'\[(.*?)\]\((.*?)\)', r'\\href{\2}{\1}', md_content)
 
+    # Before code blocks and math go back in, so verbatim text is untouched.
+    md_content = breakable_code(md_content)
+
     for i, span in enumerate(math_spans):
         md_content = md_content.replace(f"@@MATHSPAN{i}@@", span)
 
     for i, code in enumerate(code_blocks):
-        # fvextra's Verbatim wraps long lines instead of running off the page.
-        block = (
-            "\\begin{Verbatim}[fontsize=\\footnotesize,breaklines,breakanywhere]\n"
-            + code
-            + "\n\\end{Verbatim}"
-        )
+        block = "{\\footnotesize\n\\begin{verbatim}\n" + code + "\n\\end{verbatim}\n}"
         md_content = md_content.replace(f"@@CODEBLOCK{i}@@", block)
 
+    if head:
+        md_content = '\n'.join(head) + '\n' + md_content
     return md_content
+
+
+# Characters that are safe inside \url{} and \path{} in any argument
+# (braces only when balanced, checked below).
+SAFE_CODE = re.compile(r'[A-Za-z0-9._/:<>?=+~{}\[\]\-]+')
+HEADING_LINE = re.compile(r'\s*\\(chapter|section|subsection|subsubsection|caption)\b')
+
+
+def breakable_code(tex):
+    r"""Let long paths, URLs and ids in \texttt{} break across lines.
+
+    \texttt{} never breaks inside a word, so a long file path or product id
+    runs into the margin. \url{} and \path{} (with the xurl package) may break
+    after any character. Short code, code with characters that would need
+    escaping, and anything in a heading or caption stay as \texttt{}.
+    """
+    def repl(match):
+        plain = match.group(1).replace('\\allowbreak{}', '')
+        plain = plain.replace('\\_', '_').replace('\\{', '{').replace('\\}', '}')
+        if len(plain) < 14 or not SAFE_CODE.fullmatch(plain) or not re.search(r'[/_.]', plain):
+            return match.group(0)
+        if plain.count('{') != plain.count('}'):
+            return match.group(0)
+        macro = '\\url' if re.match(r'https?://', plain) else '\\path'
+        return macro + '{' + plain + '}'
+
+    # \texttt{...} whose content is plain text, \_, \{, \} or \allowbreak{}.
+    texttt = re.compile(r'\\texttt\{((?:\\allowbreak\{\}|\\[_{}]|[^{}\\])*)\}')
+    lines = tex.split('\n')
+    for i, line in enumerate(lines):
+        if not HEADING_LINE.match(line):
+            lines[i] = texttt.sub(repl, line)
+    return '\n'.join(lines)
 
 def main():
     src_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "chapters"))

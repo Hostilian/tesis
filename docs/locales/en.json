@@ -87,7 +87,7 @@
     "7": {
       "title": "Chapter 7: Conclusion",
       "sections": [
-        { "name": "7.1 Summary of Contributions", "text": "We have built an end-to-end reproducible economic pipeline joining GEE, CDSE, and World Bank indicators. Anomaly models are fully integrated and verified via unit tests and automated github page deployments." }
+        { "name": "7.1 Summary of Contributions", "text": "Demo only. This dashboard is an early demonstrator built on synthetic data. Its anomaly models are not validated. The traceable part of the thesis is the Portuguese Sentinel-2 case study." }
       ]
     }
   }

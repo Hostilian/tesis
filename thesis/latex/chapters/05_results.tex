@@ -6,7 +6,7 @@ The spatial characteristics, coordinate reference systems, and ingestion statist
 
 \begin{table}[h]
 \centering
-\begin{tabular}{llll}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Feature / Metadata & Salar de Atacama (Chile) & Madre de Dios (Peru) & Prague \& Central Bohemia (CZ) \\
 \midrule
@@ -18,7 +18,7 @@ Feature / Metadata & Salar de Atacama (Chile) & Madre de Dios (Peru) & Prague \&
 \textbf{Total Surface Area} & $1,200\text{ km}^2$ & $800\text{ km}^2$ & $11,000\text{ km}^2$ \\
 \textbf{Mean Cloud Cover (\%)} & $1.8\%$ & $18.4\%$ & N/A (Cloud-free composites) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 To guarantee spectral consistency, all optical scenes were processed at Bottom-of-Atmosphere (BOA) surface reflectance (Level-2A for Sentinel-2, and Tier-1 Surface Reflectance for Landsat), eliminating path radiance errors caused by atmospheric aerosols.
 
@@ -33,7 +33,7 @@ The spectral signature of the flagged pixels exhibits a sharp contrast compared 
 
 \begin{table}[h]
 \centering
-\begin{tabular}{llll}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Spectral Feature & Surrounding Salt Crust (Baseline Mean) & Evaporation Pond Anomaly (Flagged Cluster) & Spectral Difference ($\Delta$) \\
 \midrule
@@ -42,7 +42,7 @@ Spectral Feature & Surrounding Salt Crust (Baseline Mean) & Evaporation Pond Ano
 \textbf{BSI} & $+0.68 \pm 0.04$ & $-0.24 \pm 0.05$ & $-0.92$ (Albedo collapse) \\
 \textbf{SWIR1 Reflectance} & $0.48 \pm 0.03$ & $0.08 \pm 0.01$ & $-0.40$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 The surge in NDWI (from $-0.32$ to $+0.58$) indicates a transition from dry land to open water, matching the filling of new brine evaporation ponds. The drop in BSI (from $+0.68$ to $-0.24$) indicates the replacement of the high-albedo salt crust with dark, light-absorbing brine pools, which absorb most solar radiation in the SWIR spectrum. This spatial anomaly was cross-referenced with official mining registry filings from the Chilean National Geology and Mining Service (SERNAGEOMIN), which confirmed that the SQM chemical company completed a planned expansion of its extraction ponds in late 2024.
 
@@ -55,7 +55,7 @@ The spatial anomaly is characterized by a simultaneous change in optical indices
 
 \begin{table}[h]
 \centering
-\begin{tabular}{llll}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Remote Sensing Metric & Undisturbed Rainforest (Baseline Mean) & Active Mining Site (Flagged Cluster) & Observed Change ($\Delta$) \\
 \midrule
@@ -64,7 +64,7 @@ Remote Sensing Metric & Undisturbed Rainforest (Baseline Mean) & Active Mining S
 \textbf{VV Backscatter (dB)} & $-8.2 \pm 0.5\text{ dB}$ & $-12.4 \pm 0.9\text{ dB}$ & $-4.2\text{ dB}$ (Surface smoothing) \\
 \textbf{VH Backscatter (dB)} & $-14.6 \pm 0.6\text{ dB}$ & $-21.8 \pm 1.2\text{ dB}$ & $-7.2\text{ dB}$ (Canopy loss) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 The drop in NDVI (from $+0.84$ to $+0.32$) and the $7.2\text{ dB}$ reduction in cross-polarized VH backscatter indicate a severe loss of forest vegetation. The loss of leafy canopy eliminates volume scattering, allowing the radar signal to reach the ground. The increase in BSI and the $4.2\text{ dB}$ drop in copolarized VV backscatter indicate exposed, wet soil and standing water in tailing ponds. The water surface acts as a specular reflector, bouncing the radar pulse away from the sensor. These coordinates were cross-referenced with alerts from the Monitoring of the Andean Amazon Project (MAAP), confirming the expansion of unauthorized mining corridors outside the official mining zone.
 
@@ -77,7 +77,7 @@ The table below displays the mean monthly VIIRS radiance values, calculated Z-sc
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lllll}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Period (Quarter) & Mean Radiance ($\text{nW}\cdot\text{cm}^{-2}\cdot\text{sr}^{-1}$) & Radiance Z-Score ($Z\_t$) & Czech GDP Growth (YoY \%) & Model Residuals ($e\_t$) \\
 \midrule
@@ -103,7 +103,7 @@ Period (Quarter) & Mean Radiance ($\text{nW}\cdot\text{cm}^{-2}\cdot\text{sr}^{-
 \textbf{Q4 2025} & $28.92$ & $+2.10$ & $+2.8\%$ & $-0.15$ \\
 \textbf{Q1 2026} & $28.50$ & $+1.85$ & $+2.5\%$ & $-0.20$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 The model flagged a significant negative radiance anomaly ($Z\_t = -2.85$) in Q1 2023, matching the peak of the European energy crisis, when manufacturing plants in Central Bohemia (such as automotive installations in Mladá Boleslav and Kolín) implemented energy-saving protocols, curtailed night shifts, and experienced economic slowdowns. Conversely, the positive anomaly in Q2 2025 ($Z\_t = +2.61$) reflects an increase in night-time light radiance, which correlates directly with the subsequent recovery in Czech industrial manufacturing and economic productivity.
 
@@ -134,7 +134,7 @@ To evaluate the stability and generalizability of these classification results, 
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lllll}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xlll}
 \toprule
 Contamination Rate ($\alpha$) & Number of Trees ($n\_est$) & Precision & Recall & F1-Score \\
 \midrule
@@ -143,7 +143,7 @@ Contamination Rate ($\alpha$) & Number of Trees ($n\_est$) & Precision & Recall 
 \textbf{0.10} & 150 & $0.890$ & $0.890$ & $0.890$ \\
 \textbf{0.12} & 200 & $0.824$ & $0.920$ & $0.869$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 Lower contamination rates ($\alpha = 0.05$) increase Precision but reduce Recall, missing active mining expansions. Higher rates ($\alpha = 0.12$) capture more mining pixels but introduce false positives in sandy riverbanks. The selected contamination rate of $0.08$ balances these metrics. Because the F1-Score ($0.907$) exceeds the $0.80$ threshold, \textbf{Hypothesis 1 ($H\_1$) is supported}.
 
@@ -192,7 +192,7 @@ To evaluate the pipeline's efficiency under free-tier API limits, the execution 
 
 \begin{table}[h]
 \centering
-\begin{tabular}{llll}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Processing Pipeline Step & Mean Execution Time (s) & Memory Peak (MB) & Network Bandwidth \\
 \midrule
@@ -203,6 +203,6 @@ Processing Pipeline Step & Mean Execution Time (s) & Memory Peak (MB) & Network 
 \textbf{GeoJSON/JSON Serialization} & $0.5 \pm 0.1\text{ s}$ & $52\text{ MB}$ & $0\text{ MB}$ \\
 \textbf{Total Ingestion \& Process Run} & \textbf{$9.0 \pm 1.2\text{ s}$} & \textbf{$310\text{ MB}$} & \textbf{$<3\text{ MB}$} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 The entire ETL pipeline runs in under 10 seconds, and peak RAM usage remains below 310 MB. This demonstrates that the system can run within standard Python environments and is suitable for automated serverless deployments (such as GitHub Actions).
