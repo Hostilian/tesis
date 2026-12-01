@@ -54,14 +54,14 @@ const academicChapters = {
         title: "Chapter 2: Theoretical Framework & Literature Review",
         sections: [
             { name: "2.1 Remote Sensing Principles", text: "Remote sensing is the science of acquiring information about the Earth's surface without physical contact, primarily by measuring electromagnetic radiation reflected or emitted from sensors. Modalities include passive sensors (Sentinel-2, Landsat) which capture reflected solar bands, and active sensors (Sentinel-1 SAR) which emit radar beams and register backscatter reflections, penetrating cloud covers." },
-            { name: "2.2 Economic Intelligence history", text: "Mining footprints, shipping volume indexes, and urban night lights radiance (VIIRS DNB) act as leading economic proxies. Unsupervised anomaly models like Isolation Forest isolate outliers without requiring extensive labelled ground-truth grids." }
+            { name: "2.2 Economic Intelligence history", text: "[Earlier synthetic demonstrator, not used for results] Mining footprints, shipping volume indexes, and urban night lights radiance (VIIRS DNB) act as leading economic proxies. Unsupervised anomaly models like Isolation Forest isolate outliers without requiring extensive labelled ground-truth grids." }
         ]
     },
     "3": {
         title: "Chapter 3: Methodology",
         sections: [
             { name: "3.1 Multi-Spectral Index Formulations", text: "To detect change, raw bands are combined mathematically:<br><strong>NDVI</strong> = (NIR - Red) / (NIR + Red) - measures forest density.<br><strong>NDWI</strong> = (Green - NIR) / (Green + NIR) - measures open water surface.<br><strong>BSI</strong> = ((SWIR1 + Red) - (NIR + Blue)) / ((SWIR1 + Red) + (NIR + Blue)) - isolates exposed mining soil." },
-            { name: "3.2 Unsupervised AI Engine", text: "A multi-spectral feature matrix is extracted. An Isolation Forest is fitted with contamination = 0.08, calculating path length distributions to isolate anomalous land cover deviations." }
+            { name: "3.2 Unsupervised AI Engine", text: "[Earlier synthetic demonstrator, not used for results] A multi-spectral feature matrix is extracted. An Isolation Forest is fitted with contamination = 0.08, calculating path length distributions to isolate anomalous land cover deviations." }
         ]
     },
     "4": {
@@ -460,7 +460,7 @@ const uiTranslations = {
         confidenceLabel: "Detection Confidence",
         beforeAfterLabel: "Before / After Imagery Comparison",
         spectralBandModeLabel: "Spectral Band Rendering Mode",
-        groundTruthHudLabel: "Verification Ground Truth",
+        groundTruthHudLabel: "Reference status (demo)",
         btnExportReport: "Export Report",
         constellationTitle: "APIs Constellation Network",
         constellationDesc: "Mapping relationships between orbital sensors, public finance overlays, and processed outputs.",
@@ -489,7 +489,7 @@ const uiTranslations = {
         confidenceLabel: "Důvěryhodnost detekce",
         beforeAfterLabel: "Srovnání snímků Před / Po",
         spectralBandModeLabel: "Režim spektrálních pásem",
-        groundTruthHudLabel: "Ověření - Ground Truth",
+        groundTruthHudLabel: "Stav ověření (demo)",
         btnExportReport: "Exportovat zprávu",
         constellationTitle: "Konstelace satelitních API",
         constellationDesc: "Mapování vztahů mezi orbitálními senzory, veřejnými rozpočty a výstupními daty.",
@@ -1385,7 +1385,7 @@ SPECTRAL FOOTPRINT:
 - BSI : ${currentSelectedAnomaly.spectral_profile.bsi}
 
 VERIFICATION:
-- Ground Truth Reference: ${currentSelectedAnomaly.verification.ground_truth}
+- Suggested reference (not checked): ${currentSelectedAnomaly.verification.ground_truth}
 - Audit Status: ${currentSelectedAnomaly.verification.status}
 
 DETAILS:

@@ -54,14 +54,14 @@
       "title": "Capítulo 2: Marco Teórico y Revisión de Literatura",
       "sections": [
         { "name": "2.1 Principios de Teledetección", "text": "La teledetección es la ciencia de adquirir información sobre la superficie de la Tierra sin contacto físico, principalmente midiendo la radiación electromagnética reflejada o emitida por sensores. Las modalidades incluyen sensores pasivos (Sentinel-2, Landsat) que capturan bandas solares reflejadas, y sensores activos (Sentinel-1 SAR) que emiten haces de radar y registran reflejos de retrodispersión, penetrando la cobertura de nubes." },
-        { "name": "2.2 Historia de la Inteligencia Económica", "text": "La huella minera, los índices de volumen de transporte y la radiancia de luces nocturnas urbanas (VIIRS DNB) actúan como indicadores económicos clave. Los modelos de anomalías no supervisados, como Isolation Forest, aíslan los valores atípicos sin requerir redes extensas etiquetadas de control en tierra." }
+        { "name": "2.2 Historia de la Inteligencia Económica", "text": "[Demostrador sintético anterior, no usado para resultados] La huella minera, los índices de volumen de transporte y la radiancia de luces nocturnas urbanas (VIIRS DNB) actúan como indicadores económicos clave. Los modelos de anomalías no supervisados, como Isolation Forest, aíslan los valores atípicos sin requerir redes extensas etiquetadas de control en tierra." }
       ]
     },
     "3": {
       "title": "Capítulo 3: Metodología",
       "sections": [
         { "name": "3.1 Formulaciones de Índices Multiespectrales", "text": "Para detectar cambios, las bandas sin procesar se combinan matemáticamente:<br><strong>NDVI</strong> = (NIR - Rojo) / (NIR + Rojo) - mide la densidad forestal.<br><strong>NDWI</strong> = (Verde - NIR) / (Verde + NIR) - mide la superficie de agua abierta.<br><strong>BSI</strong> = ((SWIR1 + Rojo) - (NIR + Azul)) / ((SWIR1 + Rojo) + (NIR + Azul)) - aísla el suelo minero expuesto." },
-        { "name": "3.2 Motor de Inteligencia Artificial No Supervisado", "text": "Se extrae una matriz de características multiespectrales. Se entrena un Isolation Forest con una tasa de contaminación de 0.08, calculando las distribuciones de longitud de ruta para aislar las desviaciones anómalas de la cobertura del suelo." }
+        { "name": "3.2 Motor de Inteligencia Artificial No Supervisado", "text": "[Demostrador sintético anterior, no usado para resultados] Se extrae una matriz de características multiespectrales. Se entrena un Isolation Forest con una tasa de contaminación de 0.08, calculando las distribuciones de longitud de ruta para aislar las desviaciones anómalas de la cobertura del suelo." }
       ]
     },
     "4": {

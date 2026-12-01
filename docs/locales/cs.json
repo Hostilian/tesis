@@ -15,7 +15,7 @@
     "confidenceLabel": "Důvěryhodnost detekce",
     "beforeAfterLabel": "Srovnání snímků Před / Po",
     "spectralBandModeLabel": "Režim spektrálních pásem",
-    "groundTruthHudLabel": "Ověření - Ground Truth",
+    "groundTruthHudLabel": "Stav ověření (demo)",
     "btnExportReport": "Exportovat zprávu",
     "constellationTitle": "Konstelace satelitních API",
     "constellationDesc": "Mapování vztahů mezi orbitálními senzory, veřejnými rozpočty a výstupními daty.",
@@ -54,14 +54,14 @@
       "title": "Kapitola 2: Teoretický rámec",
       "sections": [
         { "name": "2.1 Principy dálkového průzkumu Země", "text": "Dálkový průzkum je věda o získávání informací o zemském povrchu bez fyzického kontaktu, a to měřením elektromagnetického záření. Mezi hlavní platformy patří optické (Sentinel-2, Landsat) a radarové (Sentinel-1 SAR) senzory." },
-        { "name": "2.2 Historie ekonomického zpravodajství", "text": "Těžební stopy, indexy objemu lodní dopravy a radiance nočních městských světel (VIIRS DNB) fungují jako přední ekonomické indikátory. Unsupervised modely anomálií, jako je Isolation Forest, izolují odlehlé hodnoty bez nutnosti rozsáhlých označených referenčních dat." }
+        { "name": "2.2 Historie ekonomického zpravodajství", "text": "[Starší syntetická ukázka, nepoužito pro výsledky] Těžební stopy, indexy objemu lodní dopravy a radiance nočních městských světel (VIIRS DNB) fungují jako přední ekonomické indikátory. Unsupervised modely anomálií, jako je Isolation Forest, izolují odlehlé hodnoty bez nutnosti rozsáhlých označených referenčních dat." }
       ]
     },
     "3": {
       "title": "Kapitola 3: Metodika",
       "sections": [
         { "name": "3.1 Formulace multi-spektrálních indexů", "text": "K detekci změn jsou využívány matematické kombinace pásem:<br><strong>NDVI</strong> = (NIR - Red) / (NIR + Red) - měří hustotu vegetace.<br><strong>NDWI</strong> = (Green - NIR) / (Green + NIR) - měří otevřenou vodní plochu.<br><strong>BSI</strong> = ((SWIR1 + Red) - (NIR + Blue)) / ((SWIR1 + Red) + (NIR + Blue)) - izoluje odhalenou těženou půdu." },
-        { "name": "3.2 Bezdozorový AI Engine", "text": "Je extrahována multi-spektrální matice příznaků. Isolation Forest je natrénován s parametrem contamination = 0.08, přičemž se počítá distribuce délek cest k izolaci anomálních odchylek zemského krytu." }
+        { "name": "3.2 Bezdozorový AI Engine", "text": "[Starší syntetická ukázka, nepoužito pro výsledky] Je extrahována multi-spektrální matice příznaků. Isolation Forest je natrénován s parametrem contamination = 0.08, přičemž se počítá distribuce délek cest k izolaci anomálních odchylek zemského krytu." }
       ]
     },
     "4": {
