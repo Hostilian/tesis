@@ -1,87 +1,64 @@
 
 % AI-assisted rewording, 26 Nov 2026 (Claude). CZU Rector's Directive 7/2026, Art. 8(4) allows AI help with style, structure, rewording and source search in the literature review only. Declare this in the thesis declaration and the AI-use note.
-% AI-assisted draft: pending supervisor permission (27 Nov 2026: slop_check fix, line on map agreement)
+% AI-assisted draft: pending supervisor permission (27 Nov 2026: slop\_check fix, line on map agreement)
+% AI-assisted restructuring, 30 Nov 2026 (Claude): reordered around the Portuguese Sentinel-2 case study; shortened the night-light and anomaly-detection sections. No new sources.
 
-This chapter covers the background the thesis builds on. It explains how satellites measure the surface and how their data have served as evidence of economic activity. It then covers open data access, change detection and evaluation, and earlier studies of the Alentejo region. It ends with the gap this thesis addresses.
+This chapter reviews the literature the Portuguese case study rests on. It covers how Sentinel-2 measures the surface and how open data can be reached. It then covers change detection with a threshold and how to check a change map against an official land-use map. It then reviews earlier work in Alentejo and, briefly, the wider use of satellite data in economics. It ends with the gap this thesis addresses.
 
 \section{How satellites measure the surface}
 
-Remote sensing means collecting information about the Earth's surface without touching it, by measuring the electromagnetic radiation that the surface reflects or emits \cite{R201}. Textbooks describe two kinds of sensor: passive sensors, which record reflected sunlight or emitted heat, and active sensors, which send out their own signal and record the echo \cite{R212, R214}.
+Remote sensing collects information about the Earth's surface without touching it, by measuring the radiation the surface reflects or emits \cite{R201}. Passive sensors record reflected sunlight or emitted heat. Active sensors send out their own signal and record the echo \cite{R212, R214}.
 
-\subsection{Optical sensors}
+\subsection{Optical sensors and Sentinel-2}
 
-Optical sensors record sunlight reflected in a set of wavelength bands. This thesis uses the MultiSpectral Instrument on Sentinel-2. It records 13 bands from visible light to short-wave infrared at 10, 20 or 60 m resolution, and with two satellites it revisits each place about every five days \cite{R262}. Landsat 8, in orbit since 2013, records similar bands at 30 m \cite{R238}.
+This thesis uses the MultiSpectral Instrument on Sentinel-2. It records 13 bands from visible light to short-wave infrared at 10, 20 or 60 m resolution. With two satellites it revisits each place about every five days \cite{R262}. Landsat 8, in orbit since 2013, records similar bands at 30 m \cite{R238}.
 
-Different surfaces reflect light differently, and this is what makes the bands useful \cite{R201}:
+The bands are useful because surfaces reflect light differently \cite{R201}:
 
 \begin{itemize}
-  \item \textbf{Vegetation} absorbs red light for photosynthesis and reflects strongly in the near infrared (NIR).
+  \item \textbf{Vegetation} absorbs red light and reflects strongly in the near infrared (NIR).
   \item \textbf{Bare soil} reflects more as the wavelength increases, with no sharp red–NIR contrast.
   \item \textbf{Water} absorbs almost all NIR and short-wave infrared (SWIR) light.
 
 \end{itemize}
-Spectral indices turn these differences into a single number per pixel. The Normalised Difference Vegetation Index (NDVI) compares red and NIR reflectance. It was introduced in the 1970s \cite{R219} and became the standard measure of green vegetation \cite{R215}. Related indices reduce the influence of soil brightness \cite{R217} or highlight open water \cite{R216}. The bare soil index used in this thesis follows the same logic, combining SWIR, red, NIR and blue.
+\subsection{Spectral indices}
 
-The main limits of optical data are clouds, haze and illumination. Clouds hide the surface completely, and the atmosphere changes the signal even on clear days \cite{R201}. Data providers therefore deliver "surface reflectance" products with an atmospheric correction and a per-pixel cloud and scene classification. Sentinel-2 Level-2A is such a product \cite{R262}.
+A spectral index turns these differences into one number per pixel. The Normalised Difference Vegetation Index (NDVI) compares red and NIR reflectance. It was introduced in the 1970s \cite{R219} and became the standard measure of green vegetation \cite{R215}. Related indices reduce the effect of soil brightness \cite{R217} or pick out open water \cite{R216}. The bare soil index used for the Neves-Corvo mine follows the same logic. It combines SWIR, red, NIR and blue, so that exposed soil and rock score high and vegetation scores low.
 
-\subsection{Radar sensors}
+\subsection{Limits of optical data}
 
-Synthetic Aperture Radar (SAR), for example on Sentinel-1, sends microwave pulses and measures the echo. Radar works through clouds and at night \cite{R220, R221}. Smooth surfaces such as calm water look dark, vegetation scatters the signal in many directions, and buildings return strong echoes \cite{R220}. Sentinel-1 time series have been used to detect deforestation under persistent cloud \cite{R225}. This thesis does not use radar, but it is the obvious second source where clouds block optical images.
+Clouds hide the surface completely, and the atmosphere changes the signal even on clear days \cite{R201}. Providers therefore deliver surface reflectance products with an atmospheric correction and a per-pixel scene classification that marks clouds and shadows. Sentinel-2 Level-2A is such a product \cite{R262}.
 
-\section{Satellite data as evidence of economic activity}
+Radar avoids the cloud problem. Synthetic Aperture Radar (SAR) on Sentinel-1 sends microwave pulses and works through clouds and at night \cite{R220, R221}. Sentinel-1 time series have been used to detect forest loss under persistent cloud \cite{R225}. This thesis does not use radar. It is the obvious second source where clouds block optical images.
 
-Economists have used satellite data for about two decades. Donaldson and Storeygard review these uses and explain why they help: images cover places and periods that official statistics miss, at a fine spatial scale \cite{R226}.
-
-\textbf{Night-time lights.} Light at night is related to population, economic activity and electricity use \cite{R228}. Henderson, Storeygard and Weil used changes in night lights to improve estimates of GDP growth, especially for countries with weak statistics \cite{R227}. Chen and Nordhaus reached a similar conclusion: lights add the most value where official data are poor, and little where statistics are good \cite{R229}. Newer VIIRS night-light data are sharper than the older DMSP data and do not saturate in bright city centres \cite{R230}.
-
-\textbf{Sector-level signals.} Optical images are used to detect and classify ships, which supports monitoring of shipping activity \cite{R233}. Mining is directly visible from space: Maus and co-authors mapped mining areas worldwide from satellite images, which makes mining footprints comparable across countries \cite{R235}.
-
-These studies treat the satellite signal as a proxy. A proxy can show that something changed. It cannot say why without other evidence. The thesis keeps this distinction in every result.
-
-\section{Open satellite data and how to access it}
+\section{Open satellite data and how to reach it}
 
 Three developments made satellite analysis possible without commercial licences or a data centre.
 
 \begin{enumerate}
   \item \textbf{Free data.} The EU Space Programme makes Copernicus data, including Sentinel-1 and Sentinel-2, free and open to everyone \cite{R256}. Landsat data are also free \cite{R238}.
-  \item \textbf{Cloud platforms.} Google Earth Engine stores a multi-petabyte archive next to large-scale processing, so users run analyses without downloading data \cite{R207}. The Copernicus Data Space Ecosystem has offered Sentinel data and processing services since 2023 \cite{R202}. NASA Earthdata provides the US archives \cite{R205}.
-  \item \textbf{Standard catalogues.} The SpatioTemporal Asset Catalog (STAC) specification describes satellite scenes in a common JSON format, so one program can search several archives the same way \cite{R250}. Combined with cloud-optimised image files, a script can read just the small window it needs from a scene.
+  \item \textbf{Cloud platforms.} Google Earth Engine keeps a multi-petabyte archive next to the computing, so users analyse data without downloading it \cite{R207}. The Copernicus Data Space Ecosystem has offered Sentinel data and processing since 2023 \cite{R202}. NASA Earthdata serves the US archives \cite{R205}.
+  \item \textbf{Standard catalogues.} The SpatioTemporal Asset Catalog (STAC) describes satellite scenes in a common JSON format, so one program can search several archives the same way \cite{R250}. With cloud-optimised image files, a script can read only the small window it needs.
 
 \end{enumerate}
-The case study in this thesis uses the third route: a public STAC catalogue and windowed reads of public files, with no account and no platform lock-in.
+The case study uses the third route: a public STAC catalogue and windowed reads of public files, with no account and no platform lock-in. This matters for reproducibility, because anyone can repeat the same search and read the same pixels.
 
-\section{Detecting change and anomalies}
+\section{Detecting change with an index and a threshold}
 
-An anomaly is an observation that does not fit the expected pattern. A widely cited survey distinguishes three types \cite{R239}:
-
-\begin{itemize}
-  \item \textbf{point anomalies:} single unusual values;
-  \item \textbf{contextual anomalies:} values that are unusual only in their place or season;
-  \item \textbf{collective anomalies:} groups of values that together are unusual.
-
-\end{itemize}
-General-purpose detectors include the local outlier factor \cite{R244}, one-class support vector machines \cite{R246} and Isolation Forest, which isolates unusual points with random splits \cite{R206, R247}.
-
-For satellite images, the more specific field is change detection. Zhu reviews how Landsat time series are used to find change, and what affects the results: image frequency, preprocessing and the choice of algorithm \cite{R240}. Two well-known approaches:
+Zhu reviews change detection with Landsat time series. The results depend on how often images are taken, how they are preprocessed and which algorithm is used \cite{R240}. Two well-known time-series methods show the range:
 
 \begin{itemize}
   \item LandTrendr fits trends to yearly images to find disturbance and recovery \cite{R242}.
-  \item BFAST separates a time series into trend, seasonal and remaining parts, so that seasonal greening is not mistaken for change \cite{R243}.
+  \item BFAST splits a time series into trend, seasonal and remaining parts, so that seasonal greening is not mistaken for change \cite{R243}.
 
 \end{itemize}
-The common lesson is that much apparent change is caused by season, weather, soil moisture or sensor differences. A method has to control for these before calling something a change.
+The shared lesson is that much apparent change comes from season, weather, soil moisture or sensor differences. A method has to control for these before it calls something a change.
 
-The simplest method compares an index between two dates and flags pixels whose difference passes a threshold. It is easy to explain and to check. Its weak points are the choice of threshold and the dates. The thesis therefore fixes the threshold with a short-interval control pair and compares images from the same season.
+The simplest method compares an index between two dates and flags pixels whose difference passes a threshold. It is easy to explain and to check. Its weak points are the threshold and the choice of dates. The thesis therefore compares images from the same season and sets the threshold from a short-interval control pair: two dates close enough that little real change is expected. A pixel that passes the threshold is a candidate change. It shows where the surface changed, not why.
 
-\section{Machine learning for Earth observation}
+More complex methods exist. Supervised classifiers such as random forests and neural networks map land cover well when training data are good and plentiful \cite{R245}. Foundation models pre-trained on large satellite archives, such as Prithvi, can be adapted with fewer labels, but they need more computing power and are harder to explain \cite{R204, R248}. This thesis has no independent field labels, so it keeps the transparent index difference as its baseline.
 
-Supervised classifiers such as random forests, support vector machines and neural networks are widely used to map land cover. Their quality depends on the quality and amount of training data \cite{R245}. Unsupervised detectors need no labels, but they still need an interpretable input and an independent check \cite{R247}.
-
-Foundation models pre-trained on large satellite archives, such as Prithvi, can be adapted to new tasks with fewer labels \cite{R204, R248}. They require more computing power and are harder to explain.
-
-This thesis has no independent field labels. It therefore uses a transparent index difference as its baseline and leaves trained models for future work.
-
-\section{Evaluating a change map without field data}
+\section{Checking a change map without field data}
 
 Olofsson and co-authors set out good practice for checking land-change maps \cite{R263}:
 
@@ -91,55 +68,31 @@ Olofsson and co-authors set out good practice for checking land-change maps \cit
   \item report the error matrix and the uncertainty of the mapped area.
 
 \end{itemize}
-Where no field data exist, an independent map from a national agency can serve as the reference. Agreement with that map is then agreement with another map, not with conditions checked in the field.
+Where no field data exist, an independent map from a national agency can serve as the reference. Agreement with that map is agreement with another map, not with conditions checked in the field.
 
 Two further issues matter for pixel data:
 
 \begin{itemize}
-  \item \textbf{Neighbouring pixels are not independent}, so counting pixels overstates the evidence. Evaluating whole fields or polygons reduces this problem.
+  \item \textbf{Neighbouring pixels are not independent}, so counting pixels overstates the evidence. Comparing whole fields or map polygons reduces this problem.
   \item \textbf{Mixed pixels.} At 10 m, a pixel in a hedgerow orchard mixes tree canopy, bare soil between rows and irrigation lines. Small features are therefore hard to resolve \cite{R201}.
-
-\end{itemize}
-\section{Data engineering and web delivery}
-
-The pipeline follows the extract–transform–load (ETL) pattern described in the data-warehousing literature \cite{R252}:
-
-\begin{enumerate}
-  \item extract data from a source;
-  \item transform it into a clean, consistent form;
-  \item load it into a store that analysts use.
-
-\end{enumerate}
-For geographic data, standards make each step reusable:
-
-\begin{itemize}
-  \item The OGC Web Map Service defines how map images are requested \cite{R249}.
-  \item GeoJSON is the standard JSON format for geographic features \cite{R251}. Serving pre-computed results as GeoJSON lets a light web page show them without processing raster data itself.
-  \item ISO 19115 defines what metadata should describe a dataset \cite{R254}.
-
-\end{itemize}
-Dashboards that turn such data into clear indicators are a form of decision support system. A survey of agricultural decision support shows the same needs found here: clear indicators, honest uncertainty and data the user can trust \cite{R253}.
-
-\section{Legal and ethical points}
-
-\begin{itemize}
-  \item \textbf{Licensing.} Copernicus data are free and open under the EU Space Programme \cite{R256}. The Portuguese land-use map used as a reference is published under an open licence.
-  \item \textbf{Privacy.} Data protection law applies when data can identify a person \cite{R257}. At 10 m resolution, Sentinel-2 cannot show individuals. The thesis also avoids any private farm boundaries and uses public bounding boxes only.
-  \item \textbf{Over-interpretation.} A change flag can affect how a farm or mine is seen. Results therefore always state what was measured and what is only interpretation.
 
 \end{itemize}
 \section{The study region: irrigation and orchard expansion in Alentejo}
 
-The main case study lies in the area served by the Alqueva irrigation scheme in Alentejo, southern Portugal. Over the past 30 years, water from the Alqueva irrigation network let olive groves in Alentejo expand and intensify fast, mainly on the most productive soils \cite{R265}. In one region of southern Portugal, irrigated olive groves went from almost none in 1990 to about 6 \% of the area in 2017 \cite{R264}. They replaced mainly open rainfed annual crops (63 \% of the expansion) and traditional rainfed olive groves (21 \%). Public irrigation water and large farms were the main drivers \cite{R264}.
+The main case study lies in the area served by the Alqueva irrigation scheme in Alentejo, southern Portugal. Over the past 30 years, water from the Alqueva network let olive groves expand and intensify fast, mainly on the most productive soils \cite{R265}. In one region of southern Portugal, irrigated olive groves went from almost none in 1990 to about 6 \% of the area in 2017 \cite{R264}. They mainly replaced open rainfed annual crops (63 \% of the expansion) and traditional rainfed olive groves (21 \%). Public irrigation water and large farms were the main drivers \cite{R264}.
 
 Mapping these orchards from free satellite data works, but with limits:
 
 \begin{itemize}
-  \item Around the Alqueva reservoir, a classifier using Sentinel-1 and Sentinel-2 images reached 91 \% overall accuracy. It identified almond groves with an F1 score of 0.90 and three olive-growing systems with F1 scores of at least 0.78. Its agreement with the official map COS 2018 was lower (F1 score 0.60) \cite{R266}.
+  \item Around the Alqueva reservoir, a classifier using Sentinel-1 and Sentinel-2 reached 91 \% overall accuracy. It found almond groves with an F1 score of 0.90 and three olive-growing systems with F1 scores of at least 0.78. Its agreement with the official map COS 2018 was lower, with an F1 score of 0.60 \cite{R266}.
   \item Researchers at Portugal's Directorate-General for Territory (DGT) tested 2018 Sentinel-2 images over about 1.2 million ha of southern Portugal. Olive groves and orchards had the lowest producer's accuracy of all classes, 46 \% and 35 \%. The authors explain that a 10 m pixel mixes the trees with the soil around them \cite{R269}.
-  \item A Sentinel-2 study of olive planting systems reached about 80 \% accuracy. The most frequent errors were intensive or super-intensive groves labelled as traditional ones, and the authors name the 10 m pixel size as a challenge \cite{R267}.
+  \item A Sentinel-2 study of olive planting systems reached about 80 \% accuracy. The most frequent error was intensive or super-intensive groves labelled as traditional ones, and the authors name the 10 m pixel size as a challenge \cite{R267}.
 
 \end{itemize}
+Together, these studies suggest that at 10 m a change in orchard type is harder to see than a change from open field to irrigated crop.
+
+\subsection{The COS land-use map}
+
 The reference map in this thesis is COS, the land-use map of mainland Portugal made by DGT. Its 2018v4 and 2025v1 editions share one specification \cite{R268}:
 
 \begin{itemize}
@@ -151,3 +104,38 @@ The reference map in this thesis is COS, the land-use map of mainland Portugal m
 \end{itemize}
 DGT states that only these two editions can be compared with each other \cite{R268}.
 
+\section{Satellite data as economic evidence}
+
+Economists have used satellite data for about two decades. Donaldson and Storeygard explain why: images cover places and periods that official statistics miss, at a fine spatial scale \cite{R226}. The best-known example is night-time light, which is related to population, economic activity and electricity use \cite{R228}. Changes in night lights improve estimates of GDP growth, mostly where official statistics are weak \cite{R227, R229}. Newer VIIRS data are sharper than the older DMSP data \cite{R230}.
+
+Other studies detect ships in optical images \cite{R233} or map mining areas worldwide \cite{R235}. The second is closest to the Neves-Corvo case, because a mine footprint is directly visible as bare ground.
+
+General anomaly detection offers another route. A survey separates point, contextual and collective anomalies \cite{R239}. Common detectors include the local outlier factor \cite{R244}, one-class support vector machines \cite{R246} and Isolation Forest \cite{R206, R247}. They need no labels, but they still need an interpretable input and an independent check \cite{R247}.
+
+All these studies treat the satellite signal as a proxy. A proxy can show that something changed. It cannot say why without other evidence.
+
+\section{Reproducible processing and web delivery}
+
+The pipeline follows the extract–transform–load (ETL) pattern from data warehousing \cite{R252}. It extracts data from a source, transforms it into a clean and consistent form, and loads it into a store that analysts use. Open standards make each step reusable:
+
+\begin{itemize}
+  \item The OGC Web Map Service defines how map images are requested \cite{R249}.
+  \item GeoJSON is the standard JSON format for geographic features \cite{R251}. Serving pre-computed results as GeoJSON lets a light web page show them without processing raster data.
+  \item ISO 19115 defines what metadata should describe a dataset \cite{R254}.
+
+\end{itemize}
+A survey of agricultural decision support systems lists needs that also apply here: clear indicators, stated uncertainty and data the user can trust \cite{R253}.
+
+\section{Legal and ethical points}
+
+\begin{itemize}
+  \item \textbf{Licensing.} Copernicus data are free and open under the EU Space Programme \cite{R256}. The Portuguese land-use map used as a reference is published under an open licence.
+  \item \textbf{Privacy.} Data protection law applies when data can identify a person \cite{R257}. At 10 m, Sentinel-2 cannot show individuals. The thesis uses no private farm boundaries, only public bounding boxes.
+  \item \textbf{Over-interpretation.} A change flag can affect how a farm or mine is seen. Results therefore state what was measured and what is only interpretation.
+
+\end{itemize}
+\section{Gap and position of this thesis}
+
+The literature offers the building blocks: free imagery, standard catalogues, well-studied indices, change-detection methods and good practice for checking maps. Studies usually report a method and a result. They rarely publish a complete, rerunnable path from catalogue entry to web map that records which scenes, settings and code produced each number.
+
+This thesis builds such a path for two public study areas in Portugal. It uses a simple, transparent change method, checks it against the official land-use map, and states what 10 m data can and cannot show.
