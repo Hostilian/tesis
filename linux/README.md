@@ -2,6 +2,18 @@
 
 This folder lets anyone rerun the thesis evidence on a Linux computer. You need no API keys, no accounts and no admin rights.
 
+## Soil lab results vs Sentinel-2
+
+The main reason to use a bigger machine is the soil test: do lab results (organic carbon, clay, ...) relate to what Sentinel-2 sees on bare fields?
+
+```bash
+bash linux/setup.sh                       # Python environment, once
+bash linux/run_soil.sh                    # self-test on invented data, no lab file needed
+bash linux/run_soil.sh lab_results.csv    # real run
+```
+
+The lab file has one row per sample: `sample_id, lat, lon, date` (YYYY-MM-DD), then one column per lab property. `depth`, `method` and `unit` columns are kept as notes. `example_lab_results_SYNTHETIC.csv` shows the format; its values are invented (**synthetic demonstration**) and prove nothing. Results go to `out/soil-<time>/`; the report holds only summary numbers, no coordinates or sample ids. Set `WORKERS=16` to read more samples in parallel. The method is described in `docs/SOIL_LINK_PLAN.md`.
+
 ## What it needs
 
 Every number below was measured on 27 November 2026 unless it says "estimate".
