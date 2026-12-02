@@ -5,7 +5,7 @@
 // Network-first for dynamic API/data endpoints.
 // ============================================================
 
-const CACHE_VERSION = 'orbital-intel-v11-terrain-radar-20261202';
+const CACHE_VERSION = 'orbital-intel-v12-network-first-shell-20261202';
 const OFFLINE_URL = 'offline.html';
 
 const STATIC_ASSETS = [
@@ -79,13 +79,22 @@ self.addEventListener('fetch', event => {
   // Ignore non-GET requests and chrome-extension requests
   if (request.method !== 'GET' || !url.protocol.startsWith('http')) return;
 
+  // Other sites (map tiles, live feeds) are never cached here: live layers must stay live.
+  if (url.origin !== self.location.origin) return;
+
   // Network-first for data files (always try to get fresh data)
   if (url.pathname.includes('/data/') || url.pathname.includes('/api/v1/')) {
     event.respondWith(networkFirst(request));
     return;
   }
 
-  // Cache-first for everything else (static shell)
+  // Pages and scripts: network first, so a deploy reaches visitors at once; cache when offline.
+  if (request.mode === 'navigate' || /\.(html|js|css)$/.test(url.pathname) || url.pathname.endsWith('/')) {
+    event.respondWith(networkFirstShell(request));
+    return;
+  }
+
+  // Cache-first for everything else (icons, images)
   event.respondWith(cacheFirst(request));
 });
 
@@ -125,5 +134,24 @@ async function networkFirst(request) {
       status: 503,
       headers: { 'Content-Type': 'application/json' }
     });
+  }
+}
+
+async function networkFirstShell(request) {
+  try {
+    const response = await fetch(request, { cache: 'no-cache' });
+    if (response.ok) {
+      const cache = await caches.open(CACHE_VERSION);
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (request.mode === 'navigate') {
+      const offlinePage = await caches.match(OFFLINE_URL);
+      if (offlinePage) return offlinePage;
+    }
+    return new Response('Offline', { status: 503 });
   }
 }

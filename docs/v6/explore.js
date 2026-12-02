@@ -30,16 +30,16 @@
       tiles: gibs("VIIRS_Black_Marble", "2016-01-01", 8, "png"), src: "NASA GIBS" },
     { group: "Land cover and imagery", id: "sst", label: `Sea surface temperature, ${day}`, kind: "raster", maxzoom: 7, opacity: 0.7,
       tiles: gibs("GHRSST_L4_MUR_Sea_Surface_Temperature", day, 7, "png"), src: "NASA GIBS / JPL MUR" },
-    { group: "Terrain and radar", id: "hill", label: "Terrain shading (Copernicus DEM 30 m)", kind: "pcmosaic", maxzoom: 14, opacity: 0.55,
+    { group: "Terrain and radar", id: "hill", label: "Terrain shading (Copernicus DEM 30 m, zoom in to see)", kind: "pcmosaic", minzoom: 8, maxzoom: 14, opacity: 0.55,
       search: { collections: ["cop-dem-glo-30"], bbox: PT_BOX }, query: "collection=cop-dem-glo-30&assets=data&algorithm=hillshade&buffer=3&format=png",
       src: "Copernicus DEM GLO-30 via Planetary Computer" },
-    { group: "Terrain and radar", id: "elev", label: "Elevation, 0-600 m (Copernicus DEM)", kind: "pcmosaic", maxzoom: 14, opacity: 0.6,
+    { group: "Terrain and radar", id: "elev", label: "Elevation, 0-600 m (Copernicus DEM, zoom in to see)", kind: "pcmosaic", minzoom: 8, maxzoom: 14, opacity: 0.6,
       search: { collections: ["cop-dem-glo-30"], bbox: PT_BOX }, query: "collection=cop-dem-glo-30&assets=data&rescale=0,600&colormap_name=terrain&format=png",
       src: "Copernicus DEM GLO-30 via Planetary Computer" },
-    { group: "Terrain and radar", id: "s1a", label: "Sentinel-1 radar VV, 30 Aug 2018", kind: "pcmosaic", maxzoom: 14,
+    { group: "Terrain and radar", id: "s1a", label: "Sentinel-1 radar VV, 30 Aug 2018 (zoom in to see)", kind: "pcmosaic", minzoom: 8, maxzoom: 14,
       search: { collections: ["sentinel-1-rtc"], bbox: PT_BOX, datetime: "2018-08-30T00:00:00Z/2018-08-31T00:00:00Z" },
       query: "collection=sentinel-1-rtc&assets=vv&rescale=0,0.4&colormap_name=gray&format=png", src: "Sentinel-1 RTC via Planetary Computer" },
-    { group: "Terrain and radar", id: "s1b", label: "Sentinel-1 radar VV, 29 Aug 2025", kind: "pcmosaic", maxzoom: 14,
+    { group: "Terrain and radar", id: "s1b", label: "Sentinel-1 radar VV, 29 Aug 2025 (zoom in to see)", kind: "pcmosaic", minzoom: 8, maxzoom: 14,
       search: { collections: ["sentinel-1-rtc"], bbox: PT_BOX, datetime: "2025-08-29T00:00:00Z/2025-08-30T00:00:00Z" },
       query: "collection=sentinel-1-rtc&assets=vv&rescale=0,0.4&colormap_name=gray&format=png", src: "Sentinel-1 RTC via Planetary Computer" },
     { group: "Hazards (live)", id: "fires", label: `Active fires (VIIRS), ${day}`, kind: "mvt", maxzoom: 8, color: "#ff3b1f",
@@ -121,7 +121,7 @@
       try {
         if (L.kind === "raster") {
           if (!map.getSource(`wl-${L.id}`)) {
-            map.addSource(`wl-${L.id}`, { type: "raster", tiles: [L.tiles], tileSize: 256, maxzoom: L.maxzoom, attribution: L.src });
+            map.addSource(`wl-${L.id}`, { type: "raster", tiles: [L.tiles], tileSize: 256, minzoom: L.minzoom || 0, maxzoom: L.maxzoom, attribution: L.src });
             map.addLayer({ id: `wl-${L.id}`, type: "raster", source: `wl-${L.id}`, paint: { "raster-opacity": L.opacity ?? 0.9 } }, firstCaseLayer());
           }
           setStatus(L, "on");
