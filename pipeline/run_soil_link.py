@@ -329,6 +329,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
             lon=lon,
             n_permutations=args.permutations,
             seed=args.seed,
+            workers=args.workers,
         )
         res["block_km"] = block_km
         res["empirical_range_km"] = rng_km
@@ -473,6 +474,12 @@ def main(argv: list[str] | None = None) -> int:
         help="CV block size; 0 = auto from the variogram",
     )
     e.add_argument("--permutations", type=int, default=199)
+    e.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="processes for the null-model repeats (same result as 1)",
+    )
     e.add_argument("--seed", type=int, default=0)
     e.add_argument("--no-terrain", action="store_true", help="spectra only")
     e.set_defaults(fn=cmd_evaluate)

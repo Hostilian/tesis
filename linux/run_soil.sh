@@ -58,6 +58,10 @@ need_file() { [ -f "$1" ] || { echo "no such file: $1"; exit 2; }; }
 if [ $# -eq 0 ]; then
   step selftest $SOIL demo --out "$OUT/selftest.json"
 
+elif [ "$1" = "benchmark" ]; then
+  # Timing at larger sample counts from a real pack (synthetic copies).
+  step benchmark python linux/benchmark_soil.py --pack "${2:-soil_pack}"     --sizes ${SIZES:-1000 5000 10000} --workers "$WORKERS"
+
 elif [ "$1" = "collect" ]; then
   LAB="${2:?usage: run_soil.sh collect lab_results.csv [soil_pack]}"
   PACK="${3:-soil_pack}"
@@ -85,7 +89,7 @@ else
   step bare_soil_share $SOIL availability --cache-dir "$CACHE" \
     --features "$OUT/features.csv" --out "$OUT/bare_soil_share.json"
   step evaluate $SOIL evaluate --samples "$LAB" \
-    --features "$OUT/features.csv" --out "$OUT/report.json"
+    --features "$OUT/features.csv" --out "$OUT/report.json" --workers "$WORKERS"
 fi
 
 echo; echo "Summary: $SUMMARY"

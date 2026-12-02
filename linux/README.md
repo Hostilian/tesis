@@ -13,7 +13,7 @@ bash linux/run_soil.sh collect lab_results.csv soil_pack   # on a computer WITH 
 bash linux/run_soil.sh lab_results.csv soil_pack      # anywhere, NO internet needed
 ```
 
-**Working without internet.** `collect` saves the small image windows around each sample, plus terrain, into one folder (the image pack). Copy the pack and the lab file to the other machine and run the last command there; it never goes online. For the setup itself, run `bash linux/make_wheels.sh` on a Linux computer with internet first: it downloads the Python packages into `linux/wheels/`, and `setup.sh` then installs from there. Measured pack size: 82 windows for 6 samples = 0.5 MB, about 6 KB per window. 1,000 samples with 24 dates each would be roughly 150 MB (estimate).
+**Working without internet.** `collect` saves the small image windows around each sample, plus terrain, into one folder (the image pack). Copy the pack and the lab file to the other machine and run the last command there; it never goes online. For the setup itself, run `bash linux/make_wheels.sh` on a Linux computer with internet first: it downloads the Python packages into `linux/wheels/`, and `setup.sh` then installs from there. Measured pack size: 82 windows for 6 samples = 334,749 bytes, 4.1 KB per window. At 24 dates per sample that is about 0.1 GB per 1,000 samples, 1 GB per 10,000 and 10 GB per 100,000 (extrapolated). `bash linux/run_soil.sh benchmark` times the offline steps at 1,000, 5,000 and 10,000 samples on the machine it runs on.
 
 The pack and `features.csv` contain the sample locations. Keep them with the private lab data, never in this repository.
 

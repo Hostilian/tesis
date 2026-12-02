@@ -746,3 +746,14 @@ def test_one_per_date_ties_go_to_lowest_item_id():
     obs = [("2025-08-01", "S2A_29SNC_b", 20), ("2025-08-01", "S2A_29SNB_a", 20)]
     kept, dropped = sl.one_per_date(obs)
     assert kept == [1] and dropped == [0]
+
+
+def test_parallel_null_model_gives_identical_result():
+    X, t, lat, lon = sl.synthetic_dataset(n=120, seed=3, scenario="planted_signal")
+    kw = dict(lat=lat, lon=lon, n_permutations=9, seed=3, models=fast_models())
+    groups = sl.spatial_blocks(lat, lon, 5)
+    one = sl.evaluate_property(X, t["soc_g_kg"], groups, sl.FEATURE_NAMES, **kw)
+    two = sl.evaluate_property(
+        X, t["soc_g_kg"], groups, sl.FEATURE_NAMES, workers=2, **kw
+    )
+    assert one == two
