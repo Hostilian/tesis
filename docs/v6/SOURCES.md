@@ -165,6 +165,8 @@ Checked against God's Eye View commit `a9bd09aae6e2` (2 Dec 2026), whose `LICENS
 | Sentinel-2 cloudless 2018, 2024 | EOX tiles | CC BY-NC-SA 4.0 |
 | MODIS and VIIRS true colour, sea surface temperature, Black Marble night lights | NASA GIBS WMTS | NASA open data |
 | Active fires (VIIRS) | NASA FIRMS via GIBS vector tiles | NASA open data |
+| Terrain shading, elevation | Copernicus DEM GLO-30, Planetary Computer mosaic tiles | Copernicus DEM licence, attribution |
+| Sentinel-1 radar VV, 30 Aug 2018 and 29 Aug 2025 | Sentinel-1 RTC, Planetary Computer mosaic tiles | Copernicus Sentinel data; RTC terms on the PC dataset page |
 | Earthquakes, last 24 h | USGS GeoJSON feed | US public domain |
 | Natural events | NASA EONET v3 | NASA open data |
 | Earth-observation satellites, space stations | CelesTrak TLE + satellite.js 5.0.0 (MIT) | CelesTrak free use |

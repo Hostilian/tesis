@@ -5,7 +5,7 @@
 // Network-first for dynamic API/data endpoints.
 // ============================================================
 
-const CACHE_VERSION = 'orbital-intel-v10-worldcover-pc-20261202';
+const CACHE_VERSION = 'orbital-intel-v11-terrain-radar-20261202';
 const OFFLINE_URL = 'offline.html';
 
 const STATIC_ASSETS = [
