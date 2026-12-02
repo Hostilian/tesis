@@ -53,3 +53,12 @@ def test_run_check_degrades_when_offline(monkeypatch):
     )
     assert out["status"] == "unavailable"
     assert "offline" in out["reason"]
+
+
+def test_bsi_matches_case_study_formula():
+    one = np.array([0.2])
+    # swir+red = 0.6, nir+blue = 0.2 -> 0.4 / 0.8
+    out = lc.bsi(
+        red=one, nir=np.array([0.1]), swir=np.array([0.4]), blue=np.array([0.1])
+    )
+    assert abs(out[0] - 0.5) < 1e-12

@@ -73,7 +73,9 @@ class StaticApiHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve committed static JSON API for contract tests")
+    parser = argparse.ArgumentParser(
+        description="Serve committed static JSON API for contract tests"
+    )
     parser.add_argument("--port", type=int, default=8081)
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), StaticApiHandler) as server:

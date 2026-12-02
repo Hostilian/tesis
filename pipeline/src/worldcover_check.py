@@ -66,30 +66,37 @@ def _direction(props: Mapping[str, Any]) -> str:
 # --- network part -----------------------------------------------------------
 
 
-def _read(bbox: Sequence[float]) -> tuple[NDArray[Any], Any, Any]:
+def _read_collection(
+    collection: str, asset: str, bbox: Sequence[float], datetime: str | None
+) -> tuple[NDArray[Any], Any, Any, list[str]]:
+    """Mosaic one asset of a Planetary Computer collection over a WGS84 box."""
     import rasterio
     from rasterio.merge import merge
 
     from pipeline.src.case_study import _gdal_env
     from pipeline.src.provider_pc import fetch_sas_token, open_pc_catalog, sign_href
 
-    token = fetch_sas_token(WC_COLLECTION)
-    items = list(
-        open_pc_catalog()
-        .search(collections=[WC_COLLECTION], bbox=list(bbox), datetime=WC_YEAR)
-        .items()
-    )
+    token = fetch_sas_token(collection)
+    kw: dict[str, Any] = {"collections": [collection], "bbox": list(bbox)}
+    if datetime:
+        kw["datetime"] = datetime
+    items = list(open_pc_catalog().search(**kw).items())
     if not items:
-        raise LookupError("no WorldCover tile for this AOI")
+        raise LookupError(f"no {collection} item for this AOI")
     with _gdal_env():
-        srcs = [rasterio.open(sign_href(it.assets["map"].href, token)) for it in items]
+        srcs = [rasterio.open(sign_href(it.assets[asset].href, token)) for it in items]
         try:
-            arr, transform = merge(srcs, bounds=tuple(bbox), nodata=0)
+            nodata = srcs[0].nodata if srcs[0].nodata is not None else 0
+            arr, transform = merge(srcs, bounds=tuple(bbox), nodata=nodata)
             crs = srcs[0].crs
         finally:
             for s in srcs:
                 s.close()
-    return arr[0], transform, crs, [it.id for it in items]  # type: ignore[return-value]
+    return arr[0], transform, crs, [it.id for it in items]
+
+
+def _read(bbox: Sequence[float]) -> tuple[NDArray[Any], Any, Any, list[str]]:
+    return _read_collection(WC_COLLECTION, "map", bbox, WC_YEAR)
 
 
 def _patch_masks(

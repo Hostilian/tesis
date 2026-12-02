@@ -21,9 +21,15 @@ def run_fuzz_scan() -> int:
 
     fuzz_payloads = [
         {"indicator": "a" * 10000, "value": 10.0},  # Oversized field
-        {"indicator": "spot_price", "value": "string-instead-of-float"},  # Type mismatch
+        {
+            "indicator": "spot_price",
+            "value": "string-instead-of-float",
+        },  # Type mismatch
         {"indicator": "spot_price", "value": None},  # Null value validation
-        {"indicator": "spot_price'; DROP TABLE anomalies;--", "value": 100.0},  # SQL injection test
+        {
+            "indicator": "spot_price'; DROP TABLE anomalies;--",
+            "value": 100.0,
+        },  # SQL injection test
         {"indicator": "<script>alert('xss')</script>", "value": 200.0},  # XSS payload
         {"indicator": "", "value": -1.0},  # Empty string bounds
         {},  # Empty object
@@ -39,9 +45,13 @@ def run_fuzz_scan() -> int:
                 print(f"[-] CRITICAL: Server crashed with 500 on payload: {payload}")
                 failed = True
             else:
-                print(f"[+] PASS: Payload rejected or processed cleanly ({response.status_code})")
+                print(
+                    f"[+] PASS: Payload rejected or processed cleanly ({response.status_code})"
+                )
         except Exception as exc:
-            print(f"[-] CRITICAL: Client raised uncaught exception on payload {payload}: {exc}")
+            print(
+                f"[-] CRITICAL: Client raised uncaught exception on payload {payload}: {exc}"
+            )
             failed = True
 
     print("====================================================")

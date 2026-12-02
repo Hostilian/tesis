@@ -102,6 +102,9 @@
     <h2>Independent reference (DGT COS)</h2>
     <div id="reference"><p class="muted">Loading…</p></div>
 
+    <h2>Second sources (context, not validation)</h2>
+    <div id="extra"><p class="muted">Loading…</p></div>
+
     <h2>Provenance</h2>
     <div id="provenance"></div>
 
@@ -195,6 +198,24 @@ function renderLayers(caseId) {
   });
 }
 
+
+function renderExtra(x) {
+  const box = document.getElementById("extra");
+  if (!x) { box.innerHTML = '<p class="muted">No second-source file for this area.</p>'; return; }
+  const na = s => `<li><b>${esc(s)}</b>: unavailable</li>`;
+  const top = (c, n = 2) => Object.entries(c.classes || {}).sort((a, b) => b[1].pixels - a[1].pixels).slice(0, n).map(([k, v]) => `${esc(k.replace(/_/g, " "))} ${pct(v.share)}`).join(", ");
+  const li = [];
+  const L = x.landsat;
+  if (L.status === "ok") li.push(`<li><b>Landsat 8/9</b> ${badge(L.data_status)} (${esc(L.scenes.before.datetime.slice(0, 10))} → ${esc(L.scenes.after.datetime.slice(0, 10))}, 30 m): median ${esc((L.index || "ndvi").toUpperCase())} change ${fmt(L.summary.delta_median, 3)}; ${fmt(L.summary.increase_area_ha_unfiltered, 0)} ha up and ${fmt(L.summary.decrease_area_ha_unfiltered, 0)} ha down past the same threshold, no patch filter (Sentinel-2: ${fmt(x.sentinel2_reference.increase_area_ha, 0)} ha up, ${fmt(x.sentinel2_reference.decrease_area_ha, 0)} ha down, in patches). The two sensors are not cross-calibrated, so a shift in the whole distribution moves these areas.</li>`); else li.push(na("Landsat 8/9"));
+  const W = x.worldcover;
+  if (W.status === "ok") { const u = W.under_change_patches || {}; li.push(`<li><b>ESA WorldCover 2021</b> ${badge(u.data_status)}: under increase patches ${top(u.increase || {})}; under decrease patches ${top(u.decrease || {})}.</li>`); } else li.push(na("ESA WorldCover 2021"));
+  const D = x.dem;
+  if (D.status === "ok") { const u = D.under_change_patches || {}; li.push(`<li><b>Copernicus DEM</b> ${badge(u.data_status)}: median slope ${fmt(D.aoi_box.slope_deg.median, 1)}° in the box, ${fmt(u.increase?.slope_deg.median, 1)}° under increase and ${fmt(u.decrease?.slope_deg.median, 1)}° under decrease patches.</li>`); } else li.push(na("Copernicus DEM"));
+  const S = x.sentinel1;
+  if (S.status === "ok") li.push(`<li><b>Sentinel-1 radar</b> ${badge(S.data_status)} (${esc(S.scenes.before.datetime.slice(0, 10))} → ${esc(S.scenes.after.datetime.slice(0, 10))}, orbit ${esc(S.scenes.before.relative_orbit)}): median VV change ${fmt(S.summary.delta_db_median, 2)} dB; ${pct(S.summary.share_increase)} of pixels up and ${pct(S.summary.share_decrease)} down by 3 dB or more.</li>`); else li.push(na("Sentinel-1 radar"));
+  box.innerHTML = `<ul>${li.join("")}</ul><p class="muted">Different sensors, grids and dates. These give context; they do not confirm or reject the Sentinel-2 flags. File: <a href="${DATA}${esc(x.case_id)}/extra_checks.json">extra_checks.json</a>, made by <code>${esc(x.command)}</code>.</p>`;
+}
+
 async function loadCase(caseId, index) {
   clearCase();
   const meta = index.cases[caseId];
@@ -204,6 +225,7 @@ async function loadCase(caseId, index) {
   let results, manifest, ref;
   try {
     [results, manifest, ref] = await Promise.all([getJSON(base + "results.json"), getJSON(base + "manifest.json"), getJSON(base + "reference_cos.json", true)]);
+    getJSON(base + "extra_checks.json", true).then(renderExtra).catch(() => renderExtra(null));
   } catch (e) {
     document.getElementById("numbers").innerHTML = `<p class="err" role="alert">Results for this area could not be loaded (${esc(e.message)}). No change layer is shown.</p>`;
     document.getElementById("map-summary").textContent = `${meta.title}. Results could not be loaded; no change layer is shown.`;

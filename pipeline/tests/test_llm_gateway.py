@@ -176,11 +176,15 @@ def test_claude_cli_retries_then_raises_clean_error():
 
     p = gw.ProviderConfig("claude-cli", "claude", "")
     with pytest.raises(gw.GatewayError) as e:
-        gw.chat_cli(p, [{"role": "user", "content": "q"}], runner=runner, sleep=lambda s: None)
+        gw.chat_cli(
+            p, [{"role": "user", "content": "q"}], runner=runner, sleep=lambda s: None
+        )
     assert len(calls) == 2
     assert "sk-abcdefghijklmnop" not in str(e.value)
 
 
 def test_fallback_models_differ_per_provider():
     assert gw.fallback_model(gw.ProviderConfig("claude-cli", "c", "")) == "sonnet"
-    assert gw.fallback_model(gw.ProviderConfig("openrouter", "u", "k")) == gw.DEFAULT_MODEL
+    assert (
+        gw.fallback_model(gw.ProviderConfig("openrouter", "u", "k")) == gw.DEFAULT_MODEL
+    )

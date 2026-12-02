@@ -128,10 +128,22 @@ def _read_window(href: str, bbox: Sequence[float], token: str) -> NDArray[Any]:
         return np.asarray(ds.read(1, window=win, boundless=True, fill_value=0))
 
 
-def _load(item: Any, bbox: Sequence[float], token: str) -> tuple[Any, Any]:
-    red = to_reflectance(_read_window(item.assets["red"].href, bbox, token))
-    nir = to_reflectance(_read_window(item.assets["nir08"].href, bbox, token))
+def bsi(red: Any, nir: Any, swir: Any, blue: Any) -> Any:
+    """Bare-soil index, same formula as the Sentinel-2 case study."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return ((swir + red) - (nir + blue)) / ((swir + red) + (nir + blue))
+
+
+def _load(
+    item: Any, bbox: Sequence[float], token: str, index: str = "ndvi"
+) -> tuple[Any, Any]:
+    def band(key: str) -> Any:
+        return to_reflectance(_read_window(item.assets[key].href, bbox, token))
+
+    red, nir = band("red"), band("nir08")
     qa = _read_window(item.assets["qa_pixel"].href, bbox, token)
+    if index == "bsi":
+        return bsi(red, nir, band("swir16"), band("blue")), clear_mask(qa)
     return ndvi(red, nir), clear_mask(qa)
 
 
@@ -142,6 +154,7 @@ def run_check(
     threshold: float,
     days: int = 16,
     max_cloud: float = 10.0,
+    index: str = "ndvi",
 ) -> dict[str, Any]:
     """Full check. Returns a JSON-ready dict; status 'unavailable' on any I/O failure."""
     from pipeline.src.provider_pc import fetch_sas_token, redact_url
@@ -154,8 +167,8 @@ def run_check(
             dicts = [it.to_dict() for it in items]
             pick = pick_scene(dicts, iso)
             chosen[name] = next(it for it in items if it.id == pick["id"])
-        nb, vb = _load(chosen["before"], bbox, token)
-        na, va = _load(chosen["after"], bbox, token)
+        nb, vb = _load(chosen["before"], bbox, token, index)
+        na, va = _load(chosen["after"], bbox, token, index)
         if nb.shape != na.shape:
             h, w = min(nb.shape[0], na.shape[0]), min(nb.shape[1], na.shape[1])
             nb, vb, na, va = nb[:h, :w], vb[:h, :w], na[:h, :w], va[:h, :w]
@@ -177,6 +190,7 @@ def run_check(
             }
             for k, it in chosen.items()
         },
+        "index": index,
         "pixel_size_m": 30,
         "note": "Unfiltered pixel counts (no minimum patch). Not the same grid as Sentinel-2.",
         "summary": change_summary(nb, na, vb & va, threshold),

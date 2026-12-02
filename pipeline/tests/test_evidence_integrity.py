@@ -26,9 +26,7 @@ def test_published_anomalies_match_api_records() -> None:
     assert published == index
 
     for record in published:
-        assert _read(
-            f"docs/api/v1/anomalies/{record['id']}/index.json"
-        ) == record
+        assert _read(f"docs/api/v1/anomalies/{record['id']}/index.json") == record
 
 
 def test_demo_data_cannot_claim_ground_truth_verification() -> None:
@@ -45,9 +43,7 @@ def test_demo_data_cannot_claim_ground_truth_verification() -> None:
         )
         assert record["data_lineage"]["satellite_scene_ids"] == []
         assert record["osm_overlap_pct"] is None
-        assert "not a calibrated probability" in record[
-            "confidence_interpretation"
-        ]
+        assert "not a calibrated probability" in record["confidence_interpretation"]
 
 
 def test_static_status_discloses_snapshot_mode() -> None:
@@ -95,9 +91,7 @@ def test_v4_does_not_confuse_opaque_fetch_with_api_health() -> None:
 
 
 def test_scheduled_rehearsal_is_read_only() -> None:
-    workflow = (ROOT / ".github/workflows/data-refresh.yml").read_text(
-        encoding="utf-8"
-    )
+    workflow = (ROOT / ".github/workflows/data-refresh.yml").read_text(encoding="utf-8")
     assert "contents: read" in workflow
     assert "MOCK_MODE: 'true'" in workflow
     assert "git push" not in workflow.replace("# No automatic git push.", "")
@@ -119,7 +113,9 @@ def test_public_satellite_evidence_layers_remain_separate() -> None:
     assert len(sample["studies"]) == 3
     assert sum(region["valid_pixels"] for region in sample["studies"]) == 21253
     assert sample["raw_rasters_or_pixel_npzs_published"] is False
-    assert all(len(region["derived_pixel_npz_sha256"]) == 64 for region in sample["studies"])
+    assert all(
+        len(region["derived_pixel_npz_sha256"]) == 64 for region in sample["studies"]
+    )
     assert all(anomaly["data_origin"] == "synthetic_demo" for anomaly in demo)
 
 
