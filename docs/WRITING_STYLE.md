@@ -35,6 +35,6 @@ The reader is a supervisor or examiner with little time. Every sentence should e
 - Links instead of attachments where possible.
 - No apologies, no flattery.
 
-## AI-use boundary (CZU Directive 7/2026, Art. 8)
+## AI-use boundary (CZU Directive 7/2026, Art. 6(4)–(7))
 
 AI may reword and polish the literature review. For results, discussion and conclusions it supplies facts and tables only; the author writes the prose. Mark AI-assisted text so it can be declared.

@@ -2,6 +2,23 @@
 
 This folder lets anyone rerun the thesis evidence on a Linux computer. You need no API keys, no accounts and no admin rights.
 
+## Soil lab results vs Sentinel-2
+
+The main reason to use a bigger machine is the soil test: do lab results (organic carbon, clay, ...) relate to what Sentinel-2 sees on bare fields?
+
+```bash
+bash linux/setup.sh                                   # Python environment, once
+bash linux/run_soil.sh                                # self-test on invented data, no lab file needed
+bash linux/run_soil.sh collect lab_results.csv soil_pack   # on a computer WITH internet
+bash linux/run_soil.sh lab_results.csv soil_pack      # anywhere, NO internet needed
+```
+
+**Working without internet.** `collect` saves the small image windows around each sample, plus terrain, into one folder (the image pack). Copy the pack and the lab file to the other machine and run the last command there; it never goes online. For the setup itself, run `bash linux/make_wheels.sh` on a Linux computer with internet first: it downloads the Python packages into `linux/wheels/`, and `setup.sh` then installs from there. Measured pack size: 82 windows for 6 samples = 334,749 bytes, 4.1 KB per window. At 24 dates per sample that is about 0.1 GB per 1,000 samples, 1 GB per 10,000 and 10 GB per 100,000 (extrapolated). `bash linux/run_soil.sh benchmark` times the offline steps at 1,000, 5,000 and 10,000 samples on the machine it runs on.
+
+The pack and `features.csv` contain the sample locations. Keep them with the private lab data, never in this repository.
+
+The lab file has one row per sample: `sample_id, lat, lon, date` (YYYY-MM-DD), then one column per lab property. `depth`, `method` and `unit` columns are kept as notes. `example_lab_results_SYNTHETIC.csv` shows the format; its values are invented (**synthetic demonstration**) and prove nothing. Results go to `out/soil-<time>/`; the report holds only summary numbers, no coordinates or sample ids. Set `WORKERS=16` to read more samples in parallel. The method is described in `docs/SOIL_LINK_PLAN.md`.
+
 ## What it needs
 
 Every number below was measured on 27 November 2026 unless it says "estimate".

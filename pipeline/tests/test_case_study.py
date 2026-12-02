@@ -50,7 +50,10 @@ def test_normalized_difference_bounds_and_zero_denominator():
 
 
 def test_bsi_formula():
-    bands = {k: np.array([v], dtype="float32") for k, v in {"blue": 0.05, "red": 0.10, "nir": 0.20, "swir16": 0.30}.items()}
+    bands = {
+        k: np.array([v], dtype="float32")
+        for k, v in {"blue": 0.05, "red": 0.10, "nir": 0.20, "swir16": 0.30}.items()
+    }
     expected = ((0.30 + 0.10) - (0.20 + 0.05)) / ((0.30 + 0.10) + (0.20 + 0.05))
     assert cs.compute_index("bsi", bands)[0] == pytest.approx(expected, rel=1e-5)
 
@@ -114,7 +117,9 @@ def test_item_metadata_refuses_missing_calibration():
     with pytest.raises(ValueError, match="calibration"):
         cs.item_metadata(_FakeItem([{"nodata": 0}]))
     meta = cs.item_metadata(_FakeItem([{"nodata": 0, "scale": 0.0001, "offset": -0.1}]))
-    assert meta["assets"]["red"]["offset"] == 0.0  # offset already applied in the pixels
+    assert (
+        meta["assets"]["red"]["offset"] == 0.0
+    )  # offset already applied in the pixels
     assert meta["assets"]["red"]["offset_in_stac_metadata"] == -0.1
 
 
@@ -142,13 +147,20 @@ def test_seasonal_split():
     spring = np.array([0.55, 0.2, np.nan, 0.1], dtype="float32")
     valid = np.array([True, True, True, True])
     out = cs.seasonal_split(inc, summer, spring, valid, 0.15)
-    assert out == {"increase_pixels": 3, "with_valid_second_date": 2, "stable_within_year": 1, "strongly_seasonal": 1}
+    assert out == {
+        "increase_pixels": 3,
+        "with_valid_second_date": 2,
+        "stable_within_year": 1,
+        "strongly_seasonal": 1,
+    }
 
 
 # --- configuration ------------------------------------------------------------
 
 
-@pytest.mark.parametrize("path", sorted(CONFIG_DIR.glob("*.json")), ids=lambda p: p.stem)
+@pytest.mark.parametrize(
+    "path", sorted(CONFIG_DIR.glob("*.json")), ids=lambda p: p.stem
+)
 def test_shipped_configs_load(path):
     cfg = cs.CaseStudyConfig.from_file(path)
     assert cfg.case_id == path.stem
@@ -159,9 +171,16 @@ def test_shipped_configs_load(path):
 
 def test_config_validation_errors():
     base = {
-        "case_id": "x", "title": "x", "bbox": [-8.0, 38.0, -7.9, 38.1], "index": "ndvi",
-        "before_item": "a", "after_item": "b", "control_before_item": "c", "control_after_item": "b",
-        "primary_threshold": 0.2, "thresholds": [0.1, 0.2],
+        "case_id": "x",
+        "title": "x",
+        "bbox": [-8.0, 38.0, -7.9, 38.1],
+        "index": "ndvi",
+        "before_item": "a",
+        "after_item": "b",
+        "control_before_item": "c",
+        "control_after_item": "b",
+        "primary_threshold": 0.2,
+        "thresholds": [0.1, 0.2],
     }
     cs.CaseStudyConfig.from_mapping(base)
     with pytest.raises(ValueError):
@@ -182,7 +201,9 @@ def test_binary_agreement():
     ref = np.array([1, 0, 1, 0, 1], dtype=bool)
     out = rc.binary_agreement(pred, ref)
     assert (out["tp"], out["fp"], out["fn"], out["tn"]) == (2, 1, 1, 1)
-    assert out["precision"] == pytest.approx(2 / 3) and out["recall"] == pytest.approx(2 / 3)
+    assert out["precision"] == pytest.approx(2 / 3) and out["recall"] == pytest.approx(
+        2 / 3
+    )
 
 
 def test_polygon_agreement_majority_rule():
@@ -209,12 +230,16 @@ def test_public_artifacts_are_consistent(case_id):
     pub = PUBLIC / case_id
     manifest = json.loads((pub / "manifest.json").read_text(encoding="utf-8"))
     results = json.loads((pub / "results.json").read_text(encoding="utf-8"))
-    index = json.loads((PUBLIC / "index.json").read_text(encoding="utf-8"))["cases"][case_id]
+    index = json.loads((PUBLIC / "index.json").read_text(encoding="utf-8"))["cases"][
+        case_id
+    ]
     assert manifest["run_id"] == results["run_id"] == index["run_id"]
     assert manifest["status"] == "ok"
     for name, out in manifest["outputs"].items():
         data = (REPO / out["path"]).read_bytes()
-        assert hashlib.sha256(data).hexdigest() == out["sha256"], f"{name} changed after the run (stale or edited artifact)"
+        assert (
+            hashlib.sha256(data).hexdigest() == out["sha256"]
+        ), f"{name} changed after the run (stale or edited artifact)"
     # no signed URLs or tokens in public metadata
     text = (pub / "manifest.json").read_text(encoding="utf-8")
     for marker in ("X-Amz-Signature", "token=", "sig=", "Authorization"):
@@ -222,11 +247,18 @@ def test_public_artifacts_are_consistent(case_id):
     # arithmetic in results is internally consistent
     px_area = results["aoi"]["grid"]["pixel_size_m"] ** 2
     ch = results["change"]
-    assert ch["increase_area_ha"] == pytest.approx(ch["increase_pixels_in_patches"] * px_area / 10_000)
+    assert ch["increase_area_ha"] == pytest.approx(
+        ch["increase_pixels_in_patches"] * px_area / 10_000
+    )
     assert 0.8 <= results["coverage"]["joint_valid_fraction_main"] <= 1.0
     with open(pub / "sensitivity.csv", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
-    assert [float(r["threshold"]) for r in rows] == [r["threshold"] for r in results["sensitivity"]]
+    assert [float(r["threshold"]) for r in rows] == [
+        r["threshold"] for r in results["sensitivity"]
+    ]
     t = results["threshold"]["value"]
     assert any(math.isclose(r["threshold"], t) for r in results["sensitivity"])
-    assert results["index_summary"]["abs_delta_control_p99"] <= t or "exceeds grid" in results["threshold"]["rule"]
+    assert (
+        results["index_summary"]["abs_delta_control_p99"] <= t
+        or "exceeds grid" in results["threshold"]["rule"]
+    )

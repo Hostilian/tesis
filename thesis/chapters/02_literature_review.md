@@ -1,6 +1,6 @@
 # Chapter 2: Literature Review
 
-<!-- AI-assisted rewording, 26 Nov 2026 (Claude). CZU Rector's Directive 7/2026, Art. 8(4) allows AI help with style, structure, rewording and source search in the literature review only. Declare this in the thesis declaration and the AI-use note. -->
+<!-- AI-assisted rewording, 26 Nov 2026 (Claude). CZU Rector's Directive 7/2026, Art. 6(4) allows AI help with style, structure, rewording and source search in the literature review only. Declare this in the thesis declaration and the AI-use note. -->
 <!-- AI-assisted draft: pending supervisor permission (27 Nov 2026: slop_check fix, line on map agreement) -->
 <!-- AI-assisted restructuring, 30 Nov 2026 (Claude): reordered around the Portuguese Sentinel-2 case study; shortened the night-light and anomaly-detection sections. No new sources. -->
 

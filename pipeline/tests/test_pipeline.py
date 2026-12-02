@@ -47,6 +47,7 @@ from pipeline.src.http_resilience import ResilientHTTPClient
 
 # ── 1. Spectral Index Formula Bounds ──────────────────────────────────────────
 
+
 class TestNDVI:
     def test_basic_formula(self):
         """NDVI = (NIR - Red) / (NIR + Red)."""
@@ -63,7 +64,7 @@ class TestNDVI:
         red = rng.uniform(0, 1, 1000)
         result = calculate_ndvi(nir, red)
         assert np.all(result >= -1.0), "NDVI below -1.0 detected"
-        assert np.all(result <= 1.0),  "NDVI above  1.0 detected"
+        assert np.all(result <= 1.0), "NDVI above  1.0 detected"
 
     def test_zero_denominator_handled(self):
         """Zero denominator must not raise ZeroDivisionError."""
@@ -78,7 +79,9 @@ class TestNDVI:
         nir = np.array([0.85])
         red = np.array([0.05])
         result = calculate_ndvi(nir, red)
-        assert result[0] >= 0.60, f"Expected healthy forest NDVI >= 0.6, got {result[0]:.3f}"
+        assert (
+            result[0] >= 0.60
+        ), f"Expected healthy forest NDVI >= 0.6, got {result[0]:.3f}"
 
 
 class TestNDWI:
@@ -107,11 +110,11 @@ class TestNDWI:
 class TestBSI:
     def test_basic_formula(self):
         swir = np.array([0.4, 0.2])
-        red  = np.array([0.3, 0.1])
-        nir  = np.array([0.2, 0.4])
+        red = np.array([0.3, 0.1])
+        nir = np.array([0.2, 0.4])
         blue = np.array([0.1, 0.2])
         result = calculate_bsi(swir, red, nir, blue)
-        assert result[0] == pytest.approx(0.40,    abs=1e-3)
+        assert result[0] == pytest.approx(0.40, abs=1e-3)
         assert result[1] == pytest.approx(-0.3333, abs=1e-3)
 
     def test_output_range(self):
@@ -123,14 +126,15 @@ class TestBSI:
     def test_exposed_mining_soil_high_bsi(self):
         """Exposed mining soil should show BSI > 0.15 (Chapter 3 §3.3.3)."""
         swir = np.array([0.45])
-        red  = np.array([0.30])
-        nir  = np.array([0.12])
+        red = np.array([0.30])
+        nir = np.array([0.12])
         blue = np.array([0.08])
         result = calculate_bsi(swir, red, nir, blue)
         assert result[0] > 0.15
 
 
 # ── 2. Cloud Mask Correctness ─────────────────────────────────────────────────
+
 
 class TestSentinelCloudMask:
     def test_clear_pixel_is_true(self):
@@ -139,22 +143,22 @@ class TestSentinelCloudMask:
         assert mask[0] == True
 
     def test_cloud_bit10_is_false(self):
-        qa = np.array([1 << 10], dtype=int)   # Opaque cloud flag
+        qa = np.array([1 << 10], dtype=int)  # Opaque cloud flag
         mask = apply_sentinel_cloud_mask(qa)
         assert mask[0] == False
 
     def test_cirrus_bit11_is_false(self):
-        qa = np.array([1 << 11], dtype=int)   # Cirrus cloud flag
+        qa = np.array([1 << 11], dtype=int)  # Cirrus cloud flag
         mask = apply_sentinel_cloud_mask(qa)
         assert mask[0] == False
 
     def test_mixed_qa_values(self):
         qa = np.array([0, 1024, 2048, 512], dtype=int)
         mask = apply_sentinel_cloud_mask(qa)
-        assert mask[0] == True   # Clear
+        assert mask[0] == True  # Clear
         assert mask[1] == False  # Opaque cloud
         assert mask[2] == False  # Cirrus
-        assert mask[3] == True   # Not a cloud bit (bit 9)
+        assert mask[3] == True  # Not a cloud bit (bit 9)
 
     def test_cloud_cover_fraction_matches_mask(self):
         """Cloud fraction from QA mask should equal expected fraction."""
@@ -165,6 +169,7 @@ class TestSentinelCloudMask:
 
 
 # ── 3. Isolation Forest Score Normalization ───────────────────────────────────
+
 
 class TestAnomalyDetectorModel:
     def test_output_scores_in_0_to_1(self):
@@ -194,8 +199,9 @@ class TestAnomalyDetectorModel:
         preds, _ = detector.fit_predict_spatial(features)
         observed_rate = (preds == -1).sum() / len(preds)
         # Allow ±5% tolerance around the target rate
-        assert abs(observed_rate - contamination) < 0.05, \
-            f"Observed anomaly rate {observed_rate:.3f} deviates from {contamination}"
+        assert (
+            abs(observed_rate - contamination) < 0.05
+        ), f"Observed anomaly rate {observed_rate:.3f} deviates from {contamination}"
 
     def test_deterministic_with_same_seed(self):
         """Same seed must produce identical predictions."""
@@ -219,17 +225,20 @@ VALID_GEOJSON = {
             "properties": {"name": "Atacama", "anomaly_type": "Lithium Expansion"},
             "geometry": {
                 "type": "Polygon",
-                "coordinates": [[
-                    [-68.5, -23.8],
-                    [-68.1, -23.8],
-                    [-68.1, -23.2],
-                    [-68.5, -23.2],
-                    [-68.5, -23.8],
-                ]]
-            }
+                "coordinates": [
+                    [
+                        [-68.5, -23.8],
+                        [-68.1, -23.8],
+                        [-68.1, -23.2],
+                        [-68.5, -23.2],
+                        [-68.5, -23.8],
+                    ]
+                ],
+            },
         }
-    ]
+    ],
 }
+
 
 class TestGeoJSONSchema:
     def test_top_level_type_is_featurecollection(self):
@@ -240,8 +249,8 @@ class TestGeoJSONSchema:
 
     def test_each_feature_has_type_geometry_properties(self):
         for f in VALID_GEOJSON["features"]:
-            assert "type"       in f, "Missing 'type' in Feature"
-            assert "geometry"   in f, "Missing 'geometry' in Feature"
+            assert "type" in f, "Missing 'type' in Feature"
+            assert "geometry" in f, "Missing 'geometry' in Feature"
             assert "properties" in f, "Missing 'properties' in Feature"
 
     def test_polygon_first_last_coord_match(self):
@@ -249,8 +258,9 @@ class TestGeoJSONSchema:
         for f in VALID_GEOJSON["features"]:
             if f["geometry"]["type"] == "Polygon":
                 for ring in f["geometry"]["coordinates"]:
-                    assert ring[0] == ring[-1], \
-                        "Polygon ring is not closed (first != last coordinate)"
+                    assert (
+                        ring[0] == ring[-1]
+                    ), "Polygon ring is not closed (first != last coordinate)"
 
     def test_coordinates_are_lon_lat_order(self):
         """RFC 7946 §3.1.1: coordinate order is [longitude, latitude]."""
@@ -259,7 +269,7 @@ class TestGeoJSONSchema:
                 for ring in f["geometry"]["coordinates"]:
                     for lon, lat in ring:
                         assert -180 <= lon <= 180, f"Invalid longitude: {lon}"
-                        assert -90  <= lat <= 90,  f"Invalid latitude: {lat}"
+                        assert -90 <= lat <= 90, f"Invalid latitude: {lat}"
 
     def test_serializes_to_valid_json(self):
         serialized = json.dumps(VALID_GEOJSON)
@@ -268,6 +278,7 @@ class TestGeoJSONSchema:
 
 
 # ── 5. Null Coordinate Detection ──────────────────────────────────────────────
+
 
 class TestNullCoordinates:
     @pytest.fixture
@@ -282,19 +293,23 @@ class TestNullCoordinates:
         for a in sample_anomalies:
             coords = a.get("coordinates")
             assert coords is not None, f"Null coordinates in anomaly {a['id']}"
-            assert len(coords) == 2, f"Coordinates must be [lat, lon] pair, got {coords}"
+            assert (
+                len(coords) == 2
+            ), f"Coordinates must be [lat, lon] pair, got {coords}"
             assert None not in coords, f"None value in coordinates for {a['id']}"
-            assert all(isinstance(c, (int, float)) for c in coords), \
-                f"Non-numeric coordinate in {a['id']}"
+            assert all(
+                isinstance(c, (int, float)) for c in coords
+            ), f"Non-numeric coordinate in {a['id']}"
 
     def test_coordinates_within_global_bounds(self, sample_anomalies):
         for a in sample_anomalies:
             lat, lon = a["coordinates"]
-            assert -90  <= lat <= 90,  f"Latitude {lat} out of range for {a['id']}"
+            assert -90 <= lat <= 90, f"Latitude {lat} out of range for {a['id']}"
             assert -180 <= lon <= 180, f"Longitude {lon} out of range for {a['id']}"
 
 
 # ── 6. Date Format Consistency (ISO-8601) ─────────────────────────────────────
+
 
 class TestDateFormatConsistency:
     VALID_DATES = ["2024-10-12", "2025-03-22", "2025-06-01", "2026-02-28"]
@@ -302,6 +317,7 @@ class TestDateFormatConsistency:
 
     def test_valid_iso8601_dates_pass(self):
         from datetime import datetime
+
         for d in self.VALID_DATES:
             try:
                 datetime.strptime(d, "%Y-%m-%d")
@@ -310,6 +326,7 @@ class TestDateFormatConsistency:
 
     def test_invalid_dates_raise(self):
         from datetime import datetime
+
         for d in self.INVALID_DATES:
             with pytest.raises((ValueError, TypeError)):
                 datetime.strptime(d, "%Y-%m-%d")
@@ -343,6 +360,7 @@ VALID_ANOMALY_TYPES = {
     "Water Body Expansion",
 }
 
+
 class TestAnomalyTypeTaxonomy:
     def test_all_sample_anomaly_types_in_taxonomy(self):
         """Every anomaly record type must belong to the approved taxonomy."""
@@ -352,8 +370,9 @@ class TestAnomalyTypeTaxonomy:
             {"type": "NTL Economic Expansion"},
         ]
         for rec in sample_records:
-            assert rec["type"] in VALID_ANOMALY_TYPES, \
-                f"Unknown anomaly type: '{rec['type']}'"
+            assert (
+                rec["type"] in VALID_ANOMALY_TYPES
+            ), f"Unknown anomaly type: '{rec['type']}'"
 
     def test_taxonomy_types_are_non_empty_strings(self):
         for t in VALID_ANOMALY_TYPES:
@@ -361,6 +380,7 @@ class TestAnomalyTypeTaxonomy:
 
 
 # ── 8. Economic Overlay Pearson r ─────────────────────────────────────────────
+
 
 class TestEconomicOverlay:
     def test_pearson_r_perfect_positive(self):
@@ -380,7 +400,7 @@ class TestEconomicOverlay:
 
     def test_h2_hypothesis_supported_with_known_values(self):
         """H₂ requires r >= 0.65, p < 0.05 (Master Prompt §5.3.2).
-        
+
         Test uses synthetic data with a known strong positive correlation
         to validate the H₂ decision logic in compute_ntl_gdp_correlation().
         The thesis r=0.724 was computed against the real ČSÚ GDP time series
@@ -390,16 +410,18 @@ class TestEconomicOverlay:
         overlay = EconomicOverlay()
         # Generate strongly positively correlated data (r ≈ 0.95 by construction)
         import numpy as np
+
         rng = np.random.default_rng(42)
         base = rng.normal(0, 1, 21)
         noise = rng.normal(0, 0.3, 21)
-        z_scores  = base.tolist()
-        gdp_vals  = (base + noise).tolist()
+        z_scores = base.tolist()
+        gdp_vals = (base + noise).tolist()
 
         result = overlay.compute_ntl_gdp_correlation(z_scores, gdp_vals)
         # H₂ threshold test: r ≥ 0.65
-        assert result["r"] >= 0.65, \
-            f"Pearson r below H₂ threshold: expected >= 0.65, got {result['r']}"
+        assert (
+            result["r"] >= 0.65
+        ), f"Pearson r below H₂ threshold: expected >= 0.65, got {result['r']}"
         assert result["p_value"] < 0.05, f"p-value not significant: {result['p_value']}"
         assert result["h2_supported"] is True
         assert 0.65 <= result["r"] <= 1.0, f"r = {result['r']} out of expected range"
@@ -426,8 +448,12 @@ class TestEnterpriseIngestion:
     def test_mock_sentinel2_summary_is_deterministic_and_bounded(self):
         mock = MockDataClient(seed=42)
         bbox = [-68.5, -23.8, -68.1, -23.2]
-        first = mock.spectral_summary(bbox, "2024-01-01", "2024-12-31", "Sentinel-2 L2A")
-        second = mock.spectral_summary(bbox, "2024-01-01", "2024-12-31", "Sentinel-2 L2A")
+        first = mock.spectral_summary(
+            bbox, "2024-01-01", "2024-12-31", "Sentinel-2 L2A"
+        )
+        second = mock.spectral_summary(
+            bbox, "2024-01-01", "2024-12-31", "Sentinel-2 L2A"
+        )
         assert first == second
         assert -1.0 <= first["ndvi"] <= 1.0
         assert -1.0 <= first["ndwi"] <= 1.0
@@ -464,6 +490,7 @@ class TestEnterpriseIngestion:
 
 # ── 9. Temporal Z-Score ───────────────────────────────────────────────────────
 
+
 class TestTemporalZScore:
     def test_early_values_are_zero(self):
         values = np.ones(15) * 10.0
@@ -489,13 +516,14 @@ class TestTemporalZScore:
 
 # ── 10. Orchestrator Edge Cases ───────────────────────────────────────────────
 
+
 class TestOrchestratorEdgeCases:
     def _make_bands(self, size=(100, 100), cloud_fraction=0.0):
         rng = np.random.default_rng(42)
         qa = np.zeros(size, dtype=int)
         if cloud_fraction > 0:
             n_cloudy = int(cloud_fraction * size[0] * size[1])
-            qa.flat[:n_cloudy] = 1024   # Opaque cloud bit
+            qa.flat[:n_cloudy] = 1024  # Opaque cloud bit
         return {
             "B2": rng.uniform(0.01, 0.15, size),
             "B3": rng.uniform(0.02, 0.18, size),
@@ -537,11 +565,13 @@ class TestOrchestratorEdgeCases:
 
 # ── 11. Landsat composite and Signed Audit Trail tests ──────────────────────────
 
+
 class TestNewIngestionAndAudit:
     def test_landsat_composite_mock_fetch(self):
         """Test mock execution of fetch_landsat_composite in SatelliteDataIngester."""
         from pipeline.src.config import PipelineConfig
         from pipeline.src.ingestion import SatelliteDataIngester
+
         config = PipelineConfig(mock_mode=True)
         ingester = SatelliteDataIngester(config)
         bbox = [-68.5, -23.8, -68.1, -23.2]
@@ -553,6 +583,7 @@ class TestNewIngestionAndAudit:
     def test_pipeline_run_record_signature_validation(self):
         """Test that PipelineRunRecord calculates and verifies signatures correctly."""
         from pipeline.run_pipeline import PipelineRunRecord
+
         # Instantiate a record
         record = PipelineRunRecord(
             run_id="test_run_123",
@@ -565,7 +596,7 @@ class TestNewIngestionAndAudit:
             anomalies_produced=9,
             providers_used=["mock"],
             mock_mode=True,
-            operator="academic-audit"
+            operator="academic-audit",
         )
         record.sign_record(secret_key="my_super_secret")
         assert record.signature is not None
@@ -575,4 +606,3 @@ class TestNewIngestionAndAudit:
         # Verify it fails for modified content
         record.anomalies_produced = 10
         assert record.verify_signature(secret_key="my_super_secret") is False
-

@@ -122,16 +122,35 @@ def cmd_power(args: argparse.Namespace) -> int:
 def cmd_features(args: argparse.Namespace) -> int:
     samples = sl.read_samples(Path(args.samples))
     t0 = time.time()
+    cache_dir = Path(args.cache_dir) if args.cache_dir else None
+    offline: dict = {}
+    if args.offline_pack:
+        pack = Path(args.offline_pack)
+        cache_dir = None  # read the pack only; never write or go online
+        offline = {
+            "search": sl.offline_search(pack / "cache"),
+            "reader": sl.offline_reader(pack / "cache"),
+            "terrain": (
+                sl.offline_terrain(pack / sl.TERRAIN_CSV, samples)
+                if (pack / sl.TERRAIN_CSV).exists()
+                else None
+            ),
+        }
+    elif args.pack:
+        cache_dir = Path(args.pack) / "cache"
     rows = sl.extract_features(
         samples,
+        **offline,
         window_days=args.window_days,
         max_cloud=args.max_cloud,
         max_scenes=args.max_scenes,
         workers=args.workers,
         ndvi_max=args.ndvi_max,
         nbr2_max=args.nbr2_max,
-        cache_dir=Path(args.cache_dir) if args.cache_dir else None,
+        cache_dir=cache_dir,
     )
+    if args.pack and not args.offline_pack:
+        sl.write_terrain_csv(Path(args.pack) / sl.TERRAIN_CSV, rows)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     fields: list[str] = []
@@ -310,6 +329,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
             lon=lon,
             n_permutations=args.permutations,
             seed=args.seed,
+            workers=args.workers,
         )
         res["block_km"] = block_km
         res["empirical_range_km"] = rng_km
@@ -403,6 +423,14 @@ def main(argv: list[str] | None = None) -> int:
         "--cache-dir",
         help="store every read window as .npz here (reused; enables `availability`)",
     )
+    f.add_argument(
+        "--pack",
+        help="collect an offline image pack here (windows in cache/, terrain.csv)",
+    )
+    f.add_argument(
+        "--offline-pack",
+        help="work only from a pack made with --pack; no internet needed",
+    )
     f.set_defaults(fn=cmd_features)
 
     av = sub.add_parser(
@@ -446,6 +474,12 @@ def main(argv: list[str] | None = None) -> int:
         help="CV block size; 0 = auto from the variogram",
     )
     e.add_argument("--permutations", type=int, default=199)
+    e.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="processes for the null-model repeats (same result as 1)",
+    )
     e.add_argument("--seed", type=int, default=0)
     e.add_argument("--no-terrain", action="store_true", help="spectra only")
     e.set_defaults(fn=cmd_evaluate)

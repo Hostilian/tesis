@@ -65,11 +65,11 @@
 <body>
 <a class="skip" href="#details">Skip to study area, layers and numbers</a>
 <header>
-  <h1>Portugal case study · Sentinel-2 change 2018 → 2025</h1>
+  <h1>What changed in southern Portugal, 2018 → 2025</h1>
   <span class="spacer"></span>
   <nav aria-label="Site">
     <a href="../"><span aria-hidden="true">← </span>Main dashboard</a>
-    <a href="../index6.html">3D globe view (version 6)</a>
+    <a href="../index6.html">3D globe with world layers (version 6)</a>
     <a href="https://github.com/Hostilian/tesis/tree/main/pipeline" rel="noopener">Pipeline code</a>
   </nav>
 </header>
@@ -80,6 +80,7 @@
     <label for="case" class="muted">Study area</label>
     <select id="case"></select>
     <p id="case-desc" class="muted"></p>
+    <p>Two free Sentinel-2 images of the same place, August 2018 and August 2025. Coloured pixels are where the surface changed more than the threshold. The map shows <em>where</em> it changed, not <em>why</em>. Every number below comes from the run files linked under Provenance and can be rerun with one command.</p>
 
     <h2 id="layers-h">Layers</h2>
     <div id="layers" role="group" aria-labelledby="layers-h"></div>
@@ -100,6 +101,9 @@
 
     <h2>Independent reference (DGT COS)</h2>
     <div id="reference"><p class="muted">Loading…</p></div>
+
+    <h2>Second sources (context, not validation)</h2>
+    <div id="extra"><p class="muted">Loading…</p></div>
 
     <h2>Provenance</h2>
     <div id="provenance"></div>
@@ -131,7 +135,20 @@ const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/servi
   maxZoom: 18, attribution: "Basemap © Esri, Maxar, Earthstar Geographics · Overlays: contains modified Copernicus Sentinel data 2018, 2025 · COS © DGT (CC-BY)"
 }).addTo(map);
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap contributors" });
-L.control.layers({ "Satellite (Esri World Imagery)": satellite, "OpenStreetMap": osm }, null, { position: "topleft" }).addTo(map);
+// Optional keyless context layers (idea from God's Eye View, MIT, github.com/bilawalsidhu/gods-eye-view).
+// Context only, not thesis evidence. A layer that fails to load just shows no tiles.
+const gibsDay = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10);
+const gibs = (layer, time, lvl, ext) => L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${time}/GoogleMapsCompatible_Level${lvl}/{z}/{y}/{x}.${ext}`, { maxNativeZoom: lvl, maxZoom: 18, attribution: "NASA GIBS / EOSDIS" });
+const eox = y => L.tileLayer(`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${y}_3857/default/g/{z}/{y}/{x}.jpg`, { maxZoom: 18, attribution: `Sentinel-2 cloudless ${y} by EOX (CC BY-NC-SA 4.0), modified Copernicus Sentinel data` });
+const overlays = {
+  "Place names and borders (Esri)": L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "© Esri" }),
+  "ESA WorldCover 2021 land cover": L.tileLayer("https://services.terrascope.be/wmts/v2?layer=WORLDCOVER_2021_MAP&style=&tilematrixset=EPSG:3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/png&TileMatrix=EPSG:3857:{z}&TileCol={x}&TileRow={y}", { maxZoom: 18, opacity: 0.6, attribution: "© ESA WorldCover project 2021 (CC BY 4.0)" }),
+  ["MODIS true colour, " + gibsDay]: gibs("MODIS_Terra_CorrectedReflectance_TrueColor", gibsDay, 9, "jpg"),
+  ["VIIRS true colour, " + gibsDay]: gibs("VIIRS_NOAA20_CorrectedReflectance_TrueColor", gibsDay, 9, "jpg"),
+  "Night lights (VIIRS Black Marble 2016)": gibs("VIIRS_Black_Marble", "2016-01-01", 8, "png"),
+};
+const bases = { "Satellite (Esri World Imagery)": satellite, "OpenStreetMap": osm, "Sentinel-2 cloudless 2018 (EOX)": eox(2018), "Sentinel-2 cloudless 2024 (EOX)": eox(2024) };
+L.control.layers(bases, overlays, { position: "topleft", collapsed: true }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
 
 let current = { layers: {}, aoi: null };
@@ -181,6 +198,24 @@ function renderLayers(caseId) {
   });
 }
 
+
+function renderExtra(x) {
+  const box = document.getElementById("extra");
+  if (!x) { box.innerHTML = '<p class="muted">No second-source file for this area.</p>'; return; }
+  const na = s => `<li><b>${esc(s)}</b>: unavailable</li>`;
+  const top = (c, n = 2) => Object.entries(c.classes || {}).sort((a, b) => b[1].pixels - a[1].pixels).slice(0, n).map(([k, v]) => `${esc(k.replace(/_/g, " "))} ${pct(v.share)}`).join(", ");
+  const li = [];
+  const L = x.landsat;
+  if (L.status === "ok") li.push(`<li><b>Landsat 8/9</b> ${badge(L.data_status)} (${esc(L.scenes.before.datetime.slice(0, 10))} → ${esc(L.scenes.after.datetime.slice(0, 10))}, 30 m): median ${esc((L.index || "ndvi").toUpperCase())} change ${fmt(L.summary.delta_median, 3)}; ${fmt(L.summary.increase_area_ha_unfiltered, 0)} ha up and ${fmt(L.summary.decrease_area_ha_unfiltered, 0)} ha down past the same threshold, no patch filter (Sentinel-2: ${fmt(x.sentinel2_reference.increase_area_ha, 0)} ha up, ${fmt(x.sentinel2_reference.decrease_area_ha, 0)} ha down, in patches). The two sensors are not cross-calibrated, so a shift in the whole distribution moves these areas.</li>`); else li.push(na("Landsat 8/9"));
+  const W = x.worldcover;
+  if (W.status === "ok") { const u = W.under_change_patches || {}; li.push(`<li><b>ESA WorldCover 2021</b> ${badge(u.data_status)}: under increase patches ${top(u.increase || {})}; under decrease patches ${top(u.decrease || {})}.</li>`); } else li.push(na("ESA WorldCover 2021"));
+  const D = x.dem;
+  if (D.status === "ok") { const u = D.under_change_patches || {}; li.push(`<li><b>Copernicus DEM</b> ${badge(u.data_status)}: median slope ${fmt(D.aoi_box.slope_deg.median, 1)}° in the box, ${fmt(u.increase?.slope_deg.median, 1)}° under increase and ${fmt(u.decrease?.slope_deg.median, 1)}° under decrease patches.</li>`); } else li.push(na("Copernicus DEM"));
+  const S = x.sentinel1;
+  if (S.status === "ok") li.push(`<li><b>Sentinel-1 radar</b> ${badge(S.data_status)} (${esc(S.scenes.before.datetime.slice(0, 10))} → ${esc(S.scenes.after.datetime.slice(0, 10))}, orbit ${esc(S.scenes.before.relative_orbit)}): median VV change ${fmt(S.summary.delta_db_median, 2)} dB; ${pct(S.summary.share_increase)} of pixels up and ${pct(S.summary.share_decrease)} down by 3 dB or more.</li>`); else li.push(na("Sentinel-1 radar"));
+  box.innerHTML = `<ul>${li.join("")}</ul><p class="muted">Different sensors, grids and dates. These give context; they do not confirm or reject the Sentinel-2 flags. File: <a href="${DATA}${esc(x.case_id)}/extra_checks.json">extra_checks.json</a>, made by <code>${esc(x.command)}</code>.</p>`;
+}
+
 async function loadCase(caseId, index) {
   clearCase();
   const meta = index.cases[caseId];
@@ -190,6 +225,7 @@ async function loadCase(caseId, index) {
   let results, manifest, ref;
   try {
     [results, manifest, ref] = await Promise.all([getJSON(base + "results.json"), getJSON(base + "manifest.json"), getJSON(base + "reference_cos.json", true)]);
+    getJSON(base + "extra_checks.json", true).then(renderExtra).catch(() => renderExtra(null));
   } catch (e) {
     document.getElementById("numbers").innerHTML = `<p class="err" role="alert">Results for this area could not be loaded (${esc(e.message)}). No change layer is shown.</p>`;
     document.getElementById("map-summary").textContent = `${meta.title}. Results could not be loaded; no change layer is shown.`;

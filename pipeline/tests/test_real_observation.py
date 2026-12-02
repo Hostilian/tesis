@@ -51,7 +51,9 @@ def test_observed_raster_decoder_rejects_incomplete_data() -> None:
     with pytest.raises(ValueError):
         decode_sample({"B2": [[1000.0]]})
     with pytest.raises(ValueError):
-        decode_sample({name: [[-9999.0] * 6] * 6 for name in ("B2", "B3", "B4", "B8", "B11")})
+        decode_sample(
+            {name: [[-9999.0] * 6] * 6 for name in ("B2", "B3", "B4", "B8", "B11")}
+        )
 
 
 def test_decoder_rejects_misaligned_bands() -> None:
@@ -75,7 +77,10 @@ def test_public_docs_path_refused(tmp_path: Path) -> None:
 
 def test_saved_observation_manifest_is_unvalidated(tmp_path: Path) -> None:
     # Test-only fabricated values deliberately must NOT become public output.
-    sample = {name: [[1000.0] * 6 for _ in range(6)] for name in ("B2", "B3", "B4", "B8", "B11")}
+    sample = {
+        name: [[1000.0] * 6 for _ in range(6)]
+        for name in ("B2", "B3", "B4", "B8", "B11")
+    }
     sample["B8"] = [[3000.0] * 6 for _ in range(6)]
     bands = decode_sample(sample)
     npz, metadata = save_observation(

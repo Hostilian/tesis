@@ -22,10 +22,14 @@ from pipeline.planetary_observation import (
 BANDS = ("B2", "B3", "B4", "B8", "B11")
 
 
-def _scene(id_: str, cloud: float, bands: tuple[str, ...] = tuple(PC_ASSET_KEY.values())) -> SimpleNamespace:
+def _scene(
+    id_: str, cloud: float, bands: tuple[str, ...] = tuple(PC_ASSET_KEY.values())
+) -> SimpleNamespace:
     return SimpleNamespace(
         id=id_,
-        assets={k: SimpleNamespace(href="not-requested-in-test") for k in (*bands, "SCL")},
+        assets={
+            k: SimpleNamespace(href="not-requested-in-test") for k in (*bands, "SCL")
+        },
         properties={"eo:cloud_cover": cloud, "datetime": "2024-10-09T12:00:00Z"},
     )
 

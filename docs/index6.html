@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' https://server.arcgisonline.com; worker-src blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://services.arcgisonline.com https://services.terrascope.be https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov https://celestrak.org https://opensky-network.org https://a.tile.opentopomap.org; connect-src 'self' https://server.arcgisonline.com https://services.arcgisonline.com https://services.terrascope.be https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov https://earthquake.usgs.gov https://eonet.gsfc.nasa.gov https://celestrak.org https://opensky-network.org https://a.tile.opentopomap.org; worker-src blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Portugal from orbit: Sentinel-2 change 2018–2025 (version 6) | Eren Öztürk thesis</title>
   <meta name="description" content="3D globe view of the Portugal Sentinel-2 case study: Alqueva irrigation area and Neves-Corvo mine, 2018 vs 2025. Every number is read from the published results files and carries a data-status label.">
   <link rel="icon" href="favicon.ico">
@@ -63,6 +63,11 @@
     <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.85" aria-valuetext="85 %">
     <div id="legend" class="legend"></div>
 
+    <h2 id="world-h">World layers (live context, not evidence)</h2>
+    <p class="muted">Free public feeds. Each one loads on its own; if a feed is down it says so and the rest keeps working.</p>
+    <p><button type="button" id="wl-all">All included</button> <button type="button" id="wl-none">Clear</button></p>
+    <div id="world-layers" class="world-layers" role="group" aria-labelledby="world-h"></div>
+
     <h2>Map in words</h2>
     <p id="map-words">Loading the study area.</p>
 
@@ -84,6 +89,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script src="v6/vendor/gev-dms.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js" crossorigin="anonymous"></script>
+<script src="v6/explore.js"></script>
 <script src="v6/app.js"></script>
 </body>
 </html>

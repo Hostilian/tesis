@@ -4,7 +4,7 @@
 
 ## The question
 
-Do laboratory soil results correlate with what Sentinel-2 sees on bare fields, beyond what location alone explains? If yes, satellite images could later give a first indication of soil conditions in places without a laboratory. They would not replace the laboratory.
+Do laboratory soil results correlate with what Sentinel-2 sees on bare fields, beyond what location alone explains? If yes, satellite images could later give a first indication of soil conditions in places without a laboratory.
 
 ## What can and cannot work
 

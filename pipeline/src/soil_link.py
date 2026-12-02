@@ -716,6 +716,92 @@ def cached_reader(reader: SceneReader, cache_dir: Path) -> SceneReader:
     return read
 
 
+# ---------------------------------------------------------------------------
+# Offline image pack: the cached windows plus terrain, collected once on a
+# computer with internet, then copied to a machine without it.
+#   <pack>/cache/<sample>/<item>.npz   one window per sample and date
+#   <pack>/terrain.csv                 sample_id, elevation_m, slope_deg
+# ---------------------------------------------------------------------------
+
+TERRAIN_CSV = "terrain.csv"
+
+
+@dataclass
+class CachedItem:
+    """Stands in for a catalogue item when working from a pack."""
+
+    id: str
+    properties: dict[str, Any] = field(default_factory=dict)
+
+
+def offline_search(cache_dir: Path) -> SceneSearch:
+    """List a sample's cached windows instead of asking the catalogue."""
+    root = Path(cache_dir)
+
+    def search(s: Sample) -> list[Any]:
+        sdir = root / _safe_name(s.sample_id)
+        if not sdir.is_dir():
+            return []
+        items = []
+        for f in sorted(sdir.glob("*.npz")):
+            if ".tmp." in f.name:
+                continue
+            with np.load(f, allow_pickle=False) as z:
+                items.append(
+                    CachedItem(str(z["item_id"]), {"datetime": str(z["datetime"])})
+                )
+        return sorted(items, key=lambda it: it.properties["datetime"])
+
+    return search
+
+
+def offline_reader(cache_dir: Path) -> SceneReader:
+    """Read a window from the pack only; never goes to the network."""
+
+    def read(item: Any, s: Sample) -> tuple[dict[str, np.ndarray], np.ndarray]:
+        path = scene_cache_path(cache_dir, s.sample_id, getattr(item, "id", item))
+        c = load_scene_cache(path)  # missing file -> recorded as a sample error
+        return c["bands"], c["scl"]
+
+    return read
+
+
+def write_terrain_csv(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:
+    """Keep the terrain values of a features run so they can be reused offline."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cols = ["sample_id", *TERRAIN_NAMES]
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, cols, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, math.nan) for k in cols})
+
+
+def offline_terrain(
+    path: Path, samples: Sequence[Sample]
+) -> Callable[[float, float], dict[str, float]]:
+    """Terrain lookup by coordinates from a pack's terrain.csv."""
+    by_id: dict[str, dict[str, float]] = {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            vals = {}
+            for k in TERRAIN_NAMES:
+                try:
+                    vals[k] = float(r.get(k) or "nan")
+                except ValueError:
+                    vals[k] = math.nan
+            by_id[r["sample_id"]] = vals
+    by_xy = {
+        (s.lat, s.lon): by_id[s.sample_id] for s in samples if s.sample_id in by_id
+    }
+    empty = {k: math.nan for k in TERRAIN_NAMES}
+
+    def terrain(lat: float, lon: float) -> dict[str, float]:
+        return dict(by_xy.get((lat, lon), empty))
+
+    return terrain
+
+
 def load_cache_dir(
     cache_dir: Path, only: Mapping[str, Iterable[str]] | None = None
 ) -> dict[str, list[dict[str, Any]]]:
@@ -1218,6 +1304,21 @@ class SpectralSurrogates:
         return m + self.V @ (a * rng.choice([-1.0, 1.0], size=len(a)))
 
 
+def _null_scores(
+    score: Callable[[np.ndarray, np.ndarray], float],
+    X: np.ndarray,
+    targets: Sequence[np.ndarray],
+    workers: int = 1,
+) -> np.ndarray:
+    """Score every null copy, optionally in parallel processes (same order)."""
+    if workers <= 1 or len(targets) < 2:
+        return np.asarray([score(X, t) for t in targets])
+    from joblib import Parallel, delayed
+
+    out = Parallel(n_jobs=workers)(delayed(score)(X, t) for t in targets)
+    return np.asarray(out, dtype=float)
+
+
 def evaluate_property(
     X: np.ndarray,
     y: np.ndarray,
@@ -1232,8 +1333,13 @@ def evaluate_property(
     strata: np.ndarray | None = None,
     min_added_r2: float = 0.02,
     min_independent_areas: int = 10,
+    workers: int = 1,
 ) -> dict[str, Any]:
     """Spatial-block CV and a spatial null model.
+
+    ``workers`` > 1 spreads the null-model repetitions over that many
+    processes. The random copies are drawn first, in the same order, so the
+    result is identical to ``workers=1``.
 
     Verdict "signal_above_chance" requires ALL of:
       - the best model beats the mean baseline (nested CV R2 > 0 and > the
@@ -1338,8 +1444,8 @@ def evaluate_property(
         needed = max(min_independent_areas, int(math.ceil(2.5 * X.shape[1])))
         stat = best_r2(Xd, yd)
         surrogate = SpectralSurrogates(xy)
-        null_a = np.asarray(
-            [best_r2(Xd, surrogate(yd, rng)) for _ in range(n_permutations)]
+        null_a = _null_scores(
+            best_r2, Xd, [surrogate(yd, rng) for _ in range(n_permutations)], workers
         )
         p_val = (int(np.sum(null_a >= stat)) + 1) / (n_permutations + 1)
         test = {
@@ -1362,8 +1468,11 @@ def evaluate_property(
         inconclusive = n_indep < needed
     else:
         strata = groups if strata is None else strata
-        null_a = np.asarray(
-            [best_r2(X, _permute_within(y, strata, rng)) for _ in range(n_permutations)]
+        null_a = _null_scores(
+            best_r2,
+            X,
+            [_permute_within(y, strata, rng) for _ in range(n_permutations)],
+            workers,
         )
         # Unchanged test: the best plain CV R2, compared with the best plain CV
         # R2 of every permutation (the choice is repeated on both sides).

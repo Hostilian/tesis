@@ -87,7 +87,7 @@ CATEGORY_PROMPTS: dict[str, tuple[str, list[str]]] = {
         ["## Tool", "## Command", "## Passing result", "## Risk if skipped"],
     ),
     "E": (
-        "This is a THESIS-TEXT preparation question. CZU Rector's Directive 7/2026 Art. 8(5) "
+        "This is a THESIS-TEXT preparation question. CZU Rector's Directive 7/2026 Art. 6(5) "
         "forbids AI from writing the student's results, discussion or conclusions. Reply with "
         "BULLET FACTS ONLY (numbers, file names, JSON keys) that the student can turn into "
         "their own sentences. Do NOT write connected prose, do NOT draw conclusions, do NOT "

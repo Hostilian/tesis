@@ -59,7 +59,7 @@ def test_api_financial_webhook(client, monkeypatch, tmp_path):
         "indicator": "lithium_carbonate_spot_price",
         "value": 14200.0,
         "currency": "USD",
-        "source": "LME"
+        "source": "LME",
     }
     response = client.post("/api/v1/webhooks/financial", json=payload)
     assert response.status_code == 200
@@ -77,7 +77,7 @@ def test_api_satellite_ingest_endpoint(client):
     payload = {
         "bbox": [-68.5, -23.8, -68.1, -23.2],
         "start_date": "2024-01-01",
-        "end_date": "2024-12-31"
+        "end_date": "2024-12-31",
     }
     response = client.post("/api/v1/ingest/satellite", json=payload)
     assert response.status_code == 200

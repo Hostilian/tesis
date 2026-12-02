@@ -341,6 +341,68 @@ def test_scene_cache_allows_offline_threshold_sensitivity(tmp_path):
     assert list(sub) == ["P1"] and len(sub["P1"]) == 1
 
 
+def test_offline_pack_gives_the_same_features_without_network(tmp_path):
+    samples = [
+        sl.Sample("P1", 38.0, -8.0, date(2025, 10, 1)),
+        sl.Sample("P2", 37.7, -8.1, date(2025, 10, 1)),
+    ]
+    scenes = {
+        ("P1", "2025-10-03"): bands(0.15, 0.05, (4, 4)),
+        ("P1", "2025-07-20"): bands(0.20, 0.11, (4, 4)),
+        ("P2", "2025-10-03"): bands(0.18, 0.06, (4, 4)),
+    }
+
+    def search(s):
+        return [
+            SimpleNamespace(id=f"S2_{d}", properties={"datetime": d + "T11:00:00Z"})
+            for (sid, d) in scenes
+            if sid == s.sample_id
+        ]
+
+    def reader(item, s):
+        return scenes[(s.sample_id, item.properties["datetime"][:10])], np.full(
+            (4, 4), 5, np.uint8
+        )
+
+    def terrain(lat, lon):
+        return {"elevation_m": 100 + lat, "slope_deg": abs(lon)}
+
+    pack = tmp_path / "pack"
+    online = sl.extract_features(
+        samples,
+        search,
+        reader,
+        terrain=terrain,
+        log=lambda m: None,
+        cache_dir=pack / "cache",
+    )
+    sl.write_terrain_csv(pack / sl.TERRAIN_CSV, online)
+
+    offline = sl.extract_features(
+        samples,
+        sl.offline_search(pack / "cache"),
+        sl.offline_reader(pack / "cache"),
+        terrain=sl.offline_terrain(pack / sl.TERRAIN_CSV, samples),
+        log=lambda m: None,
+    )
+
+    # same numbers; only the listing order of scene ids may differ (by date)
+    def norm(rows):
+        return [{**r, "scene_ids": sorted(r["scene_ids"].split(";"))} for r in rows]
+
+    assert norm(online) == norm(offline)
+
+    # a sample with nothing in the pack: no images, no crash, no network
+    lone = sl.extract_features(
+        [sl.Sample("P9", 37.0, -7.0, date(2025, 10, 1))],
+        sl.offline_search(pack / "cache"),
+        sl.offline_reader(pack / "cache"),
+        terrain=sl.offline_terrain(pack / sl.TERRAIN_CSV, samples),
+        log=lambda m: None,
+    )
+    assert lone[0]["n_scenes_read"] == 0 and math.isnan(lone[0]["elevation_m"])
+
+
 def test_soilgrids_point_converts_units_from_the_response():
     """Offline: a fake transport returns the shape of the real API response."""
     seen = {}
@@ -684,3 +746,14 @@ def test_one_per_date_ties_go_to_lowest_item_id():
     obs = [("2025-08-01", "S2A_29SNC_b", 20), ("2025-08-01", "S2A_29SNB_a", 20)]
     kept, dropped = sl.one_per_date(obs)
     assert kept == [1] and dropped == [0]
+
+
+def test_parallel_null_model_gives_identical_result():
+    X, t, lat, lon = sl.synthetic_dataset(n=120, seed=3, scenario="planted_signal")
+    kw = dict(lat=lat, lon=lon, n_permutations=9, seed=3, models=fast_models())
+    groups = sl.spatial_blocks(lat, lon, 5)
+    one = sl.evaluate_property(X, t["soc_g_kg"], groups, sl.FEATURE_NAMES, **kw)
+    two = sl.evaluate_property(
+        X, t["soc_g_kg"], groups, sl.FEATURE_NAMES, workers=2, **kw
+    )
+    assert one == two

@@ -39,18 +39,10 @@ def test_imf_period_query_preserves_missing_years(monkeypatch: Any) -> None:
         return {
             "structure": {
                 "dimensions": {
-                    "observation": [
-                        {"values": [{"id": "2023"}, {"id": "2024"}]}
-                    ]
+                    "observation": [{"values": [{"id": "2023"}, {"id": "2024"}]}]
                 }
             },
-            "dataSets": [
-                {
-                    "series": {
-                        "0:0:0": {"observations": {"1": ["1.8"]}}
-                    }
-                }
-            ],
+            "dataSets": [{"series": {"0:0:0": {"observations": {"1": ["1.8"]}}}}],
         }
 
     monkeypatch.setattr(client.http, "request_json", fake_request)

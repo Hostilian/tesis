@@ -1,0 +1,243 @@
+{
+  "schema": "extra_checks/1",
+  "case_id": "alqueva_olive",
+  "generated_utc": "2026-12-02T17:05:58+00:00",
+  "command": "python pipeline/run_extra_checks.py alqueva_olive",
+  "note": "Optional second sources. Context for the Sentinel-2 result, not a validation of it.",
+  "sentinel2_reference": {
+    "increase_area_ha": 2260.19,
+    "decrease_area_ha": 372.39,
+    "threshold": 0.3
+  },
+  "landsat": {
+    "status": "ok",
+    "data_status": "observation_derived_result",
+    "source": "Planetary Computer STAC landsat-c2-l2",
+    "scenes": {
+      "before": {
+        "id": "LC08_L2SP_203034_20180814_02_T1",
+        "datetime": "2018-08-14T11:08:09.698280Z",
+        "platform": "landsat-8",
+        "eo_cloud_cover": 0.04
+      },
+      "after": {
+        "id": "LC08_L2SP_203034_20250817_02_T1",
+        "datetime": "2025-08-17T11:08:47.154933Z",
+        "platform": "landsat-8",
+        "eo_cloud_cover": 0.35
+      }
+    },
+    "index": "ndvi",
+    "pixel_size_m": 30,
+    "note": "Unfiltered pixel counts (no minimum patch). Not the same grid as Sentinel-2.",
+    "summary": {
+      "joint_valid_pixels": 113569,
+      "joint_valid_fraction": 1.0,
+      "delta_mean": 0.08400741198460265,
+      "delta_median": 0.06192798108913666,
+      "delta_p05": -0.23621423697379898,
+      "delta_p95": 0.3722311651072509,
+      "threshold_from_sentinel2": 0.3,
+      "increase_pixels": 14192,
+      "decrease_pixels": 4200,
+      "increase_area_ha_unfiltered": 1277.28,
+      "decrease_area_ha_unfiltered": 378.0,
+      "increase_share_of_valid": 0.12496367846859618
+    }
+  },
+  "worldcover": {
+    "status": "ok",
+    "data_status": "public_observation",
+    "source": "Planetary Computer STAC esa-worldcover 2021",
+    "licence": "CC BY 4.0, ESA WorldCover project 2021",
+    "items": [
+      "ESA_WorldCover_10m_2021_v200_N36W009"
+    ],
+    "aoi_box": {
+      "pixels": 1477440,
+      "classes": {
+        "tree_cover": {
+          "pixels": 504557,
+          "share": 0.3415076077539528
+        },
+        "shrubland": {
+          "pixels": 96966,
+          "share": 0.06563109161793372
+        },
+        "grassland": {
+          "pixels": 263064,
+          "share": 0.17805393112410656
+        },
+        "cropland": {
+          "pixels": 589487,
+          "share": 0.39899217565518735
+        },
+        "built_up": {
+          "pixels": 5147,
+          "share": 0.003483728611652588
+        },
+        "bare_sparse_vegetation": {
+          "pixels": 2056,
+          "share": 0.0013915962746372103
+        },
+        "permanent_water": {
+          "pixels": 16163,
+          "share": 0.010939868962529782
+        }
+      }
+    },
+    "under_change_patches": {
+      "data_status": "observation_derived_result",
+      "increase": {
+        "pixels": 330990,
+        "classes": {
+          "tree_cover": {
+            "pixels": 201048,
+            "share": 0.607414121272546
+          },
+          "shrubland": {
+            "pixels": 21475,
+            "share": 0.0648811142330584
+          },
+          "grassland": {
+            "pixels": 18329,
+            "share": 0.055376295356355174
+          },
+          "cropland": {
+            "pixels": 89850,
+            "share": 0.27145835221607906
+          },
+          "built_up": {
+            "pixels": 3,
+            "share": 9.063717937097797e-06
+          },
+          "bare_sparse_vegetation": {
+            "pixels": 121,
+            "share": 0.00036556995679627784
+          },
+          "permanent_water": {
+            "pixels": 164,
+            "share": 0.0004954832472280129
+          }
+        }
+      },
+      "decrease": {
+        "pixels": 53546,
+        "classes": {
+          "tree_cover": {
+            "pixels": 1990,
+            "share": 0.037164307324543386
+          },
+          "shrubland": {
+            "pixels": 519,
+            "share": 0.009692600754491465
+          },
+          "grassland": {
+            "pixels": 3011,
+            "share": 0.05623202480110559
+          },
+          "cropland": {
+            "pixels": 48025,
+            "share": 0.8968923915885407
+          },
+          "built_up": {
+            "pixels": 1,
+            "share": 1.8675531318866023e-05
+          }
+        }
+      }
+    }
+  },
+  "dem": {
+    "status": "ok",
+    "data_status": "public_observation",
+    "source": "Planetary Computer STAC cop-dem-glo-30",
+    "licence": "Copernicus DEM GLO-30, (c) DLR/Airbus, provided under COPERNICUS by the EU and ESA",
+    "items": [
+      "Copernicus_DSM_COG_10_N37_00_W009_00_DEM",
+      "Copernicus_DSM_COG_10_N37_00_W008_00_DEM"
+    ],
+    "note": "Single snapshot (2011-2015 acquisitions); not a terrain-change measurement.",
+    "aoi_box": {
+      "elevation_m": {
+        "pixels": 132840,
+        "mean": 159.82771597508744,
+        "median": 158.78890228271484,
+        "p05": 139.5481948852539,
+        "p95": 184.67939147949218
+      },
+      "slope_deg": {
+        "pixels": 132840,
+        "mean": 2.282061040983987,
+        "median": 1.4613498581160662,
+        "p05": 0.29684625834288386,
+        "p95": 5.09186872801646
+      }
+    },
+    "under_change_patches": {
+      "data_status": "observation_derived_result",
+      "increase": {
+        "elevation_m": {
+          "pixels": 29839,
+          "mean": 159.48187947027955,
+          "median": 158.01649475097656,
+          "p05": 142.98967742919922,
+          "p95": 182.17501525878905
+        },
+        "slope_deg": {
+          "pixels": 29839,
+          "mean": 1.881483006088912,
+          "median": 1.4408302446235766,
+          "p05": 0.34109551019781315,
+          "p95": 4.263431649341491
+        }
+      },
+      "decrease": {
+        "elevation_m": {
+          "pixels": 4809,
+          "mean": 163.54401171631315,
+          "median": 156.56240844726562,
+          "p05": 144.09879455566406,
+          "p95": 207.04398193359376
+        },
+        "slope_deg": {
+          "pixels": 4809,
+          "mean": 2.6119255035812445,
+          "median": 1.6527443853492654,
+          "p05": 0.4165356743952002,
+          "p95": 3.967696756313615
+        }
+      }
+    }
+  },
+  "sentinel1": {
+    "status": "ok",
+    "data_status": "observation_derived_result",
+    "source": "Planetary Computer STAC sentinel-1-rtc",
+    "scenes": {
+      "before": {
+        "id": "S1B_IW_GRDH_1SDV_20180830T183416_20180830T183441_012496_0170B7_rtc",
+        "datetime": "2018-08-30T18:34:29.484744Z",
+        "relative_orbit": 45,
+        "orbit_state": "ascending"
+      },
+      "after": {
+        "id": "S1C_IW_GRDH_1SDV_20250829T183412_20250829T183437_003891_007C03_rtc",
+        "datetime": "2025-08-29T18:34:24.790428Z",
+        "relative_orbit": 45,
+        "orbit_state": "ascending"
+      }
+    },
+    "note": "VV gamma0 in dB; single dates, speckle not filtered. Context only.",
+    "summary": {
+      "joint_valid_pixels": 1022120,
+      "delta_db_mean": 0.8235465188681836,
+      "delta_db_median": 0.8159444651541974,
+      "delta_db_p05": -4.838272633711674,
+      "delta_db_p95": 6.516585861573411,
+      "threshold_db": 3.0,
+      "share_increase": 0.2598510938050327,
+      "share_decrease": 0.13002093687629632
+    }
+  }
+}
