@@ -7,10 +7,15 @@ This folder lets anyone rerun the thesis evidence on a Linux computer. You need 
 The main reason to use a bigger machine is the soil test: do lab results (organic carbon, clay, ...) relate to what Sentinel-2 sees on bare fields?
 
 ```bash
-bash linux/setup.sh                       # Python environment, once
-bash linux/run_soil.sh                    # self-test on invented data, no lab file needed
-bash linux/run_soil.sh lab_results.csv    # real run
+bash linux/setup.sh                                   # Python environment, once
+bash linux/run_soil.sh                                # self-test on invented data, no lab file needed
+bash linux/run_soil.sh collect lab_results.csv soil_pack   # on a computer WITH internet
+bash linux/run_soil.sh lab_results.csv soil_pack      # anywhere, NO internet needed
 ```
+
+**Working without internet.** `collect` saves the small image windows around each sample, plus terrain, into one folder (the image pack). Copy the pack and the lab file to the other machine and run the last command there; it never goes online. For the setup itself, run `bash linux/make_wheels.sh` on a Linux computer with internet first: it downloads the Python packages into `linux/wheels/`, and `setup.sh` then installs from there. Measured pack size: 82 windows for 6 samples = 0.5 MB, about 6 KB per window. 1,000 samples with 24 dates each would be roughly 150 MB (estimate).
+
+The pack and `features.csv` contain the sample locations. Keep them with the private lab data, never in this repository.
 
 The lab file has one row per sample: `sample_id, lat, lon, date` (YYYY-MM-DD), then one column per lab property. `depth`, `method` and `unit` columns are kept as notes. `example_lab_results_SYNTHETIC.csv` shows the format; its values are invented (**synthetic demonstration**) and prove nothing. Results go to `out/soil-<time>/`; the report holds only summary numbers, no coordinates or sample ids. Set `WORKERS=16` to read more samples in parallel. The method is described in `docs/SOIL_LINK_PLAN.md`.
 
