@@ -9,6 +9,8 @@
   const day = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10);
   const gibs = (layer, time, lvl, ext) =>
     `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${time}/GoogleMapsCompatible_Level${lvl}/{z}/{y}/{x}.${ext}`;
+  const PC_DATA = "https://planetarycomputer.microsoft.com/api/data/v1";
+  const PT_BOX = [-9.6, 36.9, -6.2, 42.2]; // mainland Portugal
   const IBERIA = { lamin: 35, lomin: -11, lamax: 44.5, lomax: 4 };
 
   // kind: "raster" (tiles) | "geojson" (fetched, optional refresh) | "sats" (TLE + satellite.js)
@@ -28,6 +30,18 @@
       tiles: gibs("VIIRS_Black_Marble", "2016-01-01", 8, "png"), src: "NASA GIBS" },
     { group: "Land cover and imagery", id: "sst", label: `Sea surface temperature, ${day}`, kind: "raster", maxzoom: 7, opacity: 0.7,
       tiles: gibs("GHRSST_L4_MUR_Sea_Surface_Temperature", day, 7, "png"), src: "NASA GIBS / JPL MUR" },
+    { group: "Terrain and radar", id: "hill", label: "Terrain shading (Copernicus DEM 30 m)", kind: "pcmosaic", maxzoom: 14, opacity: 0.55,
+      search: { collections: ["cop-dem-glo-30"], bbox: PT_BOX }, query: "collection=cop-dem-glo-30&assets=data&algorithm=hillshade&buffer=3&format=png",
+      src: "Copernicus DEM GLO-30 via Planetary Computer" },
+    { group: "Terrain and radar", id: "elev", label: "Elevation, 0-600 m (Copernicus DEM)", kind: "pcmosaic", maxzoom: 14, opacity: 0.6,
+      search: { collections: ["cop-dem-glo-30"], bbox: PT_BOX }, query: "collection=cop-dem-glo-30&assets=data&rescale=0,600&colormap_name=terrain&format=png",
+      src: "Copernicus DEM GLO-30 via Planetary Computer" },
+    { group: "Terrain and radar", id: "s1a", label: "Sentinel-1 radar VV, 30 Aug 2018", kind: "pcmosaic", maxzoom: 14,
+      search: { collections: ["sentinel-1-rtc"], bbox: PT_BOX, datetime: "2018-08-30T00:00:00Z/2018-08-31T00:00:00Z" },
+      query: "collection=sentinel-1-rtc&assets=vv&rescale=0,0.4&colormap_name=gray&format=png", src: "Sentinel-1 RTC via Planetary Computer" },
+    { group: "Terrain and radar", id: "s1b", label: "Sentinel-1 radar VV, 29 Aug 2025", kind: "pcmosaic", maxzoom: 14,
+      search: { collections: ["sentinel-1-rtc"], bbox: PT_BOX, datetime: "2025-08-29T00:00:00Z/2025-08-30T00:00:00Z" },
+      query: "collection=sentinel-1-rtc&assets=vv&rescale=0,0.4&colormap_name=gray&format=png", src: "Sentinel-1 RTC via Planetary Computer" },
     { group: "Hazards (live)", id: "fires", label: `Active fires (VIIRS), ${day}`, kind: "mvt", maxzoom: 8, color: "#ff3b1f",
       sourceLayer: "VIIRS_NOAA20_Thermal_Anomalies_375m_All",
       tiles: gibs("VIIRS_NOAA20_Thermal_Anomalies_375m_All", day, 8, "mvt"), src: "NASA FIRMS via GIBS" },
@@ -59,11 +73,11 @@
       properties: { icao24: s[0], callsign: (s[1] || "").trim(), country: s[2], alt: s[7] != null ? Math.round(s[7]) : null } })) };
   }
 
-  async function fetchT(url, asText) {
+  async function fetchT(url, asText, opts) {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
     try {
-      const r = await fetch(url, { signal: ctl.signal });
+      const r = await fetch(url, { ...(opts || {}), signal: ctl.signal });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return asText ? r.text() : r.json();
     } finally { clearTimeout(t); }
@@ -112,6 +126,15 @@
           }
           setStatus(L, "on");
           return;
+        }
+        if (L.kind === "pcmosaic") {
+          // Planetary Computer: register a STAC search once, then use its tile endpoint.
+          if (!L.tiles) {
+            const r = await fetchT(`${PC_DATA}/mosaic/register`, false, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(L.search) });
+            L.tiles = `${PC_DATA}/mosaic/${r.searchid}/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?${L.query}`;
+          }
+          L.kind = "raster";
+          return load(L);
         }
         if (L.kind === "mvt") {
           if (!map.getSource(`wl-${L.id}`)) {
