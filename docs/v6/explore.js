@@ -13,9 +13,9 @@
 
   // kind: "raster" (tiles) | "geojson" (fetched, optional refresh) | "sats" (TLE + satellite.js)
   const LAYERS = [
-    { group: "Land cover and imagery", id: "wc", label: "ESA WorldCover 2021 land cover", kind: "raster", opacity: 0.65, maxzoom: 18,
-      tiles: "https://services.terrascope.be/wmts/v2?layer=WORLDCOVER_2021_MAP&style=&tilematrixset=EPSG:3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/png&TileMatrix=EPSG:3857:{z}&TileCol={x}&TileRow={y}",
-      src: "ESA WorldCover (CC BY 4.0)" },
+    { group: "Land cover and imagery", id: "wc", label: "ESA WorldCover 2021 land cover (southern Portugal)", kind: "raster", opacity: 0.65, maxzoom: 18,
+      tiles: "https://planetarycomputer.microsoft.com/api/data/v1/item/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?collection=esa-worldcover&item=ESA_WorldCover_10m_2021_v200_N36W009&assets=map&colormap_name=esa-worldcover&format=png",
+      src: "ESA WorldCover (CC BY 4.0) via Planetary Computer" },
     { group: "Land cover and imagery", id: "s2c18", label: "Sentinel-2 cloudless mosaic 2018", kind: "raster", maxzoom: 15,
       tiles: "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2018_3857/default/g/{z}/{y}/{x}.jpg", src: "EOX (CC BY-NC-SA 4.0)" },
     { group: "Land cover and imagery", id: "s2c24", label: "Sentinel-2 cloudless mosaic 2024", kind: "raster", maxzoom: 15,

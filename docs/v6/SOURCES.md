@@ -161,7 +161,7 @@ Checked against God's Eye View commit `a9bd09aae6e2` (2 Dec 2026), whose `LICENS
 
 | Layer | Source | Licence / terms |
 |---|---|---|
-| ESA WorldCover 2021 | Terrascope WMTS | CC BY 4.0 |
+| ESA WorldCover 2021 (tile N36W009, southern Portugal) | Planetary Computer tile API (Terrascope WMTS was unreachable on 2 Dec) | CC BY 4.0 |
 | Sentinel-2 cloudless 2018, 2024 | EOX tiles | CC BY-NC-SA 4.0 |
 | MODIS and VIIRS true colour, sea surface temperature, Black Marble night lights | NASA GIBS WMTS | NASA open data |
 | Active fires (VIIRS) | NASA FIRMS via GIBS vector tiles | NASA open data |
