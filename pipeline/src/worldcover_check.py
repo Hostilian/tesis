@@ -100,7 +100,7 @@ def _read(bbox: Sequence[float]) -> tuple[NDArray[Any], Any, Any, list[str]]:
 
 
 def _patch_masks(
-    path: str, shape: tuple[int, int], transform: Any, crs: Any
+    path: str, shape: tuple[int, ...], transform: Any, crs: Any
 ) -> dict[str, Any]:
     import json
 

@@ -25,7 +25,8 @@ DEM_COLLECTION = "cop-dem-glo-30"
 def slope_degrees(z: NDArray[Any], dx_m: float, dy_m: float) -> NDArray[Any]:
     """Slope in degrees from a DEM with pixel sizes in metres."""
     gy, gx = np.gradient(z.astype("float64"), dy_m, dx_m)
-    return np.degrees(np.arctan(np.hypot(gx, gy)))
+    out: NDArray[Any] = np.degrees(np.arctan(np.hypot(gx, gy)))
+    return out
 
 
 def pixel_size_m(transform: Any, lat_deg: float) -> tuple[float, float]:

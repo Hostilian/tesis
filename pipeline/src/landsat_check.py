@@ -44,7 +44,8 @@ def clear_mask(qa: NDArray[Any]) -> NDArray[Any]:
 
 def ndvi(red: NDArray[Any], nir: NDArray[Any]) -> NDArray[Any]:
     with np.errstate(divide="ignore", invalid="ignore"):
-        return (nir - red) / (nir + red)
+        out: NDArray[Any] = (nir - red) / (nir + red)
+    return out
 
 
 def date_window(iso: str, days: int) -> str:
