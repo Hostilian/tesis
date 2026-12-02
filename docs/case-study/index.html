@@ -69,7 +69,7 @@
   <span class="spacer"></span>
   <nav aria-label="Site">
     <a href="../"><span aria-hidden="true">← </span>Main dashboard</a>
-    <a href="../index6.html">3D globe view (version 6)</a>
+    <a href="../index6.html">3D globe with world layers (version 6)</a>
     <a href="https://github.com/Hostilian/tesis/tree/main/pipeline" rel="noopener">Pipeline code</a>
   </nav>
 </header>
@@ -132,7 +132,20 @@ const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/servi
   maxZoom: 18, attribution: "Basemap © Esri, Maxar, Earthstar Geographics · Overlays: contains modified Copernicus Sentinel data 2018, 2025 · COS © DGT (CC-BY)"
 }).addTo(map);
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap contributors" });
-L.control.layers({ "Satellite (Esri World Imagery)": satellite, "OpenStreetMap": osm }, null, { position: "topleft" }).addTo(map);
+// Optional keyless context layers (idea from God's Eye View, MIT, github.com/bilawalsidhu/gods-eye-view).
+// Context only, not thesis evidence. A layer that fails to load just shows no tiles.
+const gibsDay = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10);
+const gibs = (layer, time, lvl, ext) => L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${time}/GoogleMapsCompatible_Level${lvl}/{z}/{y}/{x}.${ext}`, { maxNativeZoom: lvl, maxZoom: 18, attribution: "NASA GIBS / EOSDIS" });
+const eox = y => L.tileLayer(`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${y}_3857/default/g/{z}/{y}/{x}.jpg`, { maxZoom: 18, attribution: `Sentinel-2 cloudless ${y} by EOX (CC BY-NC-SA 4.0), modified Copernicus Sentinel data` });
+const overlays = {
+  "Place names and borders (Esri)": L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "© Esri" }),
+  "ESA WorldCover 2021 land cover": L.tileLayer("https://services.terrascope.be/wmts/v2?layer=WORLDCOVER_2021_MAP&style=&tilematrixset=EPSG:3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/png&TileMatrix=EPSG:3857:{z}&TileCol={x}&TileRow={y}", { maxZoom: 18, opacity: 0.6, attribution: "© ESA WorldCover project 2021 (CC BY 4.0)" }),
+  ["MODIS true colour, " + gibsDay]: gibs("MODIS_Terra_CorrectedReflectance_TrueColor", gibsDay, 9, "jpg"),
+  ["VIIRS true colour, " + gibsDay]: gibs("VIIRS_NOAA20_CorrectedReflectance_TrueColor", gibsDay, 9, "jpg"),
+  "Night lights (VIIRS Black Marble 2016)": gibs("VIIRS_Black_Marble", "2016-01-01", 8, "png"),
+};
+const bases = { "Satellite (Esri World Imagery)": satellite, "OpenStreetMap": osm, "Sentinel-2 cloudless 2018 (EOX)": eox(2018), "Sentinel-2 cloudless 2024 (EOX)": eox(2024) };
+L.control.layers(bases, overlays, { position: "topleft", collapsed: true }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
 
 let current = { layers: {}, aoi: null };

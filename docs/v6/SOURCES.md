@@ -152,3 +152,24 @@ Not errors, but logged: Chrome's software renderer prints GPU performance warnin
 Screenshots: `screenshots/desktop-1440x900.png` and `screenshots/mobile-390x844-reduced-motion.png`.
 
 Not tested: screen readers, Firefox and Safari, a real phone, and a GPU-accelerated browser.
+
+## World layers (added 2 December 2026)
+
+Code: `docs/v6/explore.js`. Button "All included" turns every layer on. These layers are live context, not thesis evidence. Each one loads on its own and shows `on`, `loading` or `unavailable` with the reason, so a dead feed never breaks the globe.
+
+Checked against God's Eye View commit `a9bd09aae6e2` (2 Dec 2026), whose `LICENSE` is MIT, Copyright (c) 2026 Bilawal Sidhu. The idea of a grouped layer catalogue with status per layer comes from there; the keyless sources were picked from its `DATA_SOURCES.md`. No code was copied from it in this step. No cameras, licence-plate readers, ships (needs a key) or Google 3D tiles (needs a key).
+
+| Layer | Source | Licence / terms |
+|---|---|---|
+| ESA WorldCover 2021 | Terrascope WMTS | CC BY 4.0 |
+| Sentinel-2 cloudless 2018, 2024 | EOX tiles | CC BY-NC-SA 4.0 |
+| MODIS and VIIRS true colour, sea surface temperature, Black Marble night lights | NASA GIBS WMTS | NASA open data |
+| Active fires (VIIRS) | NASA FIRMS via GIBS vector tiles | NASA open data |
+| Earthquakes, last 24 h | USGS GeoJSON feed | US public domain |
+| Natural events | NASA EONET v3 | NASA open data |
+| Earth-observation satellites, space stations | CelesTrak TLE + satellite.js 5.0.0 (MIT) | CelesTrak free use |
+| Aircraft over Iberia | OpenSky Network REST, anonymous | Non-commercial research use |
+| Place names, borders | Esri reference tiles | Esri terms, attribution |
+| Topographic map | OpenTopoMap | CC BY-SA, OSM ODbL |
+
+Browser check, 2 Dec 2026, local server: 13 of 15 layers on. WorldCover tiles returned 503 and OpenSky failed to fetch; both showed "unavailable" and the rest kept working.

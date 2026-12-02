@@ -72,6 +72,7 @@
   }), "bottom-right");
 
   const mapLoaded = new Promise(res => map.on("load", res));
+  mapLoaded.then(() => window.dispatchEvent(new CustomEvent("v6-map-ready", { detail: map })));
   const empty = { type: "FeatureCollection", features: [] };
   const RASTERS = ["after", "before", "delta", "change"];
   const FILES = { after: "overlay_after.jpg", before: "overlay_before.jpg", delta: "overlay_delta.png", change: "overlay_change.png" };

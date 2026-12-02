@@ -28,3 +28,8 @@ def test_run_check_degrades_when_offline(monkeypatch):
     monkeypatch.setattr("pipeline.src.provider_pc.fetch_sas_token", boom)
     out = wc.run_check([0, 0, 1, 1])
     assert out["status"] == "unavailable" and "offline" in out["reason"]
+
+
+def test_direction_reads_published_change_class():
+    assert wc._direction({"change_class": "increase"}) == "increase"
+    assert wc._direction({"change_class": "decrease"}) == "decrease"

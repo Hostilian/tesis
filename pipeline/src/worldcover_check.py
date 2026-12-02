@@ -54,7 +54,7 @@ def class_shares(
 
 
 def _direction(props: Mapping[str, Any]) -> str:
-    for key in ("direction", "change", "sign", "kind", "type"):
+    for key in ("change_class", "direction", "change", "sign", "kind", "type"):
         v = str(props.get(key, "")).lower()
         if "inc" in v or v in ("+", "1", "positive"):
             return "increase"
