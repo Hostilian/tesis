@@ -38,6 +38,9 @@ requests==2.33.0
 
 # ── REST Webhooks & Task Queues (YC Enterprise Upgrades) ──────────────────────
 fastapi==0.165.0
+# FastAPI 0.165 passes logger version/provider positionally; 1.46.0 breaks API tests.
+# Retain the compatible published 1.45.2 signature until upstream compatibility is verified.
+opentelemetry-api==1.45.2
 uvicorn==0.30.1
 celery==5.4.0
 redis==5.0.4
