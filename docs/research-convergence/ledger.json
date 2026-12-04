@@ -67,18 +67,18 @@
       "title": "Predicting Soil Organic Carbon from Sentinel-2 Imagery and Regional Calibration Approach in Salt-Affected Agricultural Lands",
       "url": "https://doi.org/10.3390/rs17162877",
       "program": "A",
-      "notes": "Publisher checked; Portugal prior art, texture/salinity confounding",
-      "status": "Publisher record checked",
+      "notes": "Table 3 maxBSI linear regression: SOC R² 0.52, RMSE 0.16 percentage points; clay R² 0.68, sand 0.76, EC(e) 0.15. Local cross-validation, not transfer. Compare bare-soil mosaics and texture ablation.",
+      "status": "Publisher results checked",
       "checked_date": "2026-12-04",
       "replicated": false
     },
     {
       "id": "P08",
       "title": "A European soil organic carbon monitoring system leveraging Sentinel 2 imagery and the LUCAS soil data base",
-      "url": "https://www.sciencedirect.com/science/article/pii/S0016706124003422",
+      "url": "https://doi.org/10.1016/j.geoderma.2024.117113",
       "program": "A",
-      "notes": "Publisher record checked; European mapping and bare-soil availability",
-      "status": "Publisher record checked",
+      "notes": "Publisher abstract: continental SOC R² 0.41 croplands, 0.28 permanently vegetated areas. Verify validation protocol before comparison.",
+      "status": "Publisher results checked",
       "checked_date": "2026-12-04",
       "replicated": false
     },
@@ -87,18 +87,18 @@
       "title": "Influence of Soil Texture on the Estimation of Soil Organic Carbon From Sentinel-2 Temporal Mosaics at 34 European Sites",
       "url": "https://doi.org/10.1111/ejss.70054",
       "program": "A",
-      "notes": "Institutional record checked; investigate texture confounding",
-      "status": "Metadata checked",
+      "notes": "34 sites, 8 SOC RPD >1.5, 2 >2.0, 8 <1.1. Texture addition mean RPD gain 0.16; site-specific leave-one-out. Test held-out sites and texture-only baseline.",
+      "status": "Publisher results checked",
       "checked_date": "2026-12-04",
       "replicated": false
     },
     {
       "id": "P10",
       "title": "Spatiotemporal Monitoring of Cropland Soil Organic Carbon Changes From Space",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11626691/",
+      "url": "https://doi.org/10.1111/gcb.17608",
       "program": "A,E",
-      "notes": "Open text located; temporal changes are harder than spatial levels; audit metrics and subsets",
-      "status": "Full text available; review pending",
+      "notes": "SOC levels R² 0.61, RMSE 5.6 g/kg; temporal trend R² 0.16. Replication data/code listed at Zenodo 14191435, CC BY-NC-ND 4.0. No local replication.",
+      "status": "Publisher results checked",
       "checked_date": "2026-12-04",
       "replicated": false
     },
@@ -107,8 +107,8 @@
       "title": "Artificial intelligence for soil organic carbon prediction, mapping, and monitoring: a systematic review of methods, validation, and interpretability",
       "url": "https://doi.org/10.1186/s13717-026-00769-3",
       "program": "A",
-      "notes": "Publisher record checked; review methods and validation",
-      "status": "Publisher record checked",
+      "notes": "Review reports ~0.05–0.15 R² declines in limited comparisons of random vs spatial block validation; not a universal correction. Validate transfer separately.",
+      "status": "Publisher results checked",
       "checked_date": "2026-12-04",
       "replicated": false
     },
@@ -179,6 +179,16 @@
       "program": "B",
       "notes": "Publisher record located; PROSPECT-PRO errors and hybrid models",
       "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P19",
+      "title": "A Comparative Study of EO Data Fusion and Satellite Embeddings for Soil Organic Carbon Estimation in Mainland Portugal",
+      "url": "https://doi.org/10.1111/sum.70310",
+      "program": "A,D",
+      "notes": "Idrees, Cabral and Saad Ahmed Jamal, published 28 Sep 2026. RF on Google Satellite Embeddings: spatial CV R² 0.34, RMSE 19.2 gC/kg; independent 43 samples R² 0.44, RMSE 19.89 gC/kg. Data/code available on reasonable request; not yet obtained. No thesis-scope or collaboration approval implied.",
+      "status": "Publisher abstract and access statement checked",
       "checked_date": "2026-12-04",
       "replicated": false
     }
@@ -327,6 +337,12 @@
       "url": "",
       "action": "Check bands, timing, licence, resolution and true independence",
       "status": "investigate"
+    },
+    {
+      "name": "Broeg SOC replication archive (D18)",
+      "url": "https://zenodo.org/records/14191435",
+      "action": "Inspect SOC_data.csv, training_data.csv, Field_ID/year joins, R Markdown; CC BY-NC-ND 4.0, no redistribution of adapted assets; local replication pending.",
+      "status": "Public metadata and licence checked; not downloaded"
     }
   ],
   "tasks": [
@@ -1873,6 +1889,54 @@
       "locator": "Abstract, results; reference 28",
       "claim": "Simulated Sentinel-2 SVM mean validation R² 0.61, RMSE 0.23; mean training R² 0.81, RMSE 0.15.",
       "limit": "Ground spectra resampled to satellite responses, not actual satellite imagery; crop and protocol differ."
+    },
+    {
+      "id": "CL04",
+      "paper": "P07",
+      "source": "https://www.mdpi.com/2072-4292/17/16/2877",
+      "locator": "Table 3 and §3.4",
+      "claim": "Table 3 maxBSI linear regression: SOC R² 0.52, RMSE 0.16 percentage points; clay R² 0.68, sand 0.76, EC(e) 0.15. Local cross-validation, not transfer. Compare bare-soil mosaics and texture ablation.",
+      "limit": "Published evidence only; not independent project replication. See SOIL-EVIDENCE-FOLLOWUP.md for specific limitations."
+    },
+    {
+      "id": "CL05",
+      "paper": "P08",
+      "source": "https://doi.org/10.1016/j.geoderma.2024.117113",
+      "locator": "Abstract",
+      "claim": "Publisher abstract: continental SOC R² 0.41 croplands, 0.28 permanently vegetated areas. Verify validation protocol before comparison.",
+      "limit": "Published evidence only; not independent project replication. See SOIL-EVIDENCE-FOLLOWUP.md for specific limitations."
+    },
+    {
+      "id": "CL06",
+      "paper": "P09",
+      "source": "https://doi.org/10.1111/ejss.70054",
+      "locator": "§3.3–3.5",
+      "claim": "34 sites, 8 SOC RPD >1.5, 2 >2.0, 8 <1.1. Texture addition mean RPD gain 0.16; site-specific leave-one-out. Test held-out sites and texture-only baseline.",
+      "limit": "Published evidence only; not independent project replication. See SOIL-EVIDENCE-FOLLOWUP.md for specific limitations."
+    },
+    {
+      "id": "CL07",
+      "paper": "P10",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11626691/",
+      "locator": "Abstract",
+      "claim": "SOC levels R² 0.61, RMSE 5.6 g/kg; temporal trend R² 0.16. Replication data/code listed at Zenodo 14191435, CC BY-NC-ND 4.0. No local replication.",
+      "limit": "Published evidence only; not independent project replication. See SOIL-EVIDENCE-FOLLOWUP.md for specific limitations."
+    },
+    {
+      "id": "CL08",
+      "paper": "P11",
+      "source": "https://doi.org/10.1186/s13717-026-00769-3",
+      "locator": "Spatial autocorrelation section",
+      "claim": "Review reports ~0.05–0.15 R² declines in limited comparisons of random vs spatial block validation; not a universal correction. Validate transfer separately.",
+      "limit": "Published evidence only; not independent project replication. See SOIL-EVIDENCE-FOLLOWUP.md for specific limitations."
+    },
+    {
+      "id": "CL09",
+      "paper": "P19",
+      "source": "https://doi.org/10.1111/sum.70310",
+      "locator": "Abstract and data availability",
+      "claim": "Idrees, Cabral and Saad Ahmed Jamal, published 28 Sep 2026. RF on Google Satellite Embeddings: spatial CV R² 0.34, RMSE 19.2 gC/kg; independent 43 samples R² 0.44, RMSE 19.89 gC/kg. Data/code available on reasonable request; not yet obtained. No thesis-scope or collaboration approval implied.",
+      "limit": "Published evidence only; not independent project replication. See SOIL-EVIDENCE-FOLLOWUP.md for specific limitations."
     }
   ]
 }
