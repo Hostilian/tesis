@@ -4,11 +4,11 @@
   "papers": [
     {
       "id": "P01",
-      "title": "Wang et al. 2022 — almond nitrogen / physiological traits",
+      "title": "Evaluating the role of solar-induced fluorescence (SIF) and plant physiological traits for leaf nitrogen assessment in almond using airborne hyperspectral imagery",
       "url": "https://doi.org/10.1016/j.rse.2022.113141",
       "program": "B",
-      "notes": "Prior lead; re-open DOI and confirm exact bibliographic metadata",
-      "status": "Prior lead",
+      "notes": "Wang et al. (2022), Remote Sensing of Environment 279, 113141. Confirmed in P03 publisher reference list; full methods review pending.",
+      "status": "Publisher reference verified",
       "checked_date": "2026-12-04",
       "replicated": false
     },
@@ -24,10 +24,10 @@
     },
     {
       "id": "P03",
-      "title": "Assessing plant traits derived from Sentinel-2 to characterize leaf nitrogen variability in almond orchards (2025)",
+      "title": "Assessing plant traits derived from Sentinel-2 to characterize leaf nitrogen variability in almond orchards: modeling and validation with airborne hyperspectral imagery",
       "url": "https://doi.org/10.1007/s11119-024-10198-x",
       "program": "B",
-      "notes": "Publisher abstract rechecked: two-year r²=0.82, nRMSE=13%; full journal access may require institution; no local replication",
+      "notes": "Published 18 Dec 2024, Precision Agriculture 26, article 13 (2025). Publisher abstract reports r²=0.82 and nRMSE=13% across two years. Full text access pending; no independent replication.",
       "status": "Abstract checked",
       "checked_date": "2026-12-04",
       "replicated": false
@@ -37,8 +37,8 @@
       "title": "Nitrogen content estimation of apple trees based on simulated satellite remote sensing data",
       "url": "https://doi.org/10.3389/fpls.2025.1613487",
       "program": "B",
-      "notes": "Bibliographic record located; earlier review indicates citation to P03; verify reference-list edge before promotion",
-      "status": "Citation lead",
+      "notes": "Li et al. (2025), reference 28 explicitly cites P03; simulated satellite band responses from ground canopy hyperspectral data. Reported mean validation R²=0.61, RMSE=0.23 for Sentinel-2 SVM, vs training R²=0.81. Not a real satellite-image or almond validation.",
+      "status": "Publisher citation verified",
       "checked_date": "2026-12-04",
       "replicated": false
     },
@@ -187,8 +187,10 @@
     {
       "from": "P04",
       "to": "P03",
-      "type": "citation candidate",
-      "source": "https://openalex.org/W4412855982"
+      "type": "publisher reference verified",
+      "source": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1613487/full",
+      "locator": "Reference 28; DOI 10.1007/s11119-024-10198-x",
+      "checked_date": "2026-12-04"
     },
     {
       "from": "P05",
@@ -213,6 +215,14 @@
       "to": "P02",
       "type": "related lead, not citation",
       "source": "https://doi.org/10.17660/ActaHortic.2024.1395.20"
+    },
+    {
+      "from": "P03",
+      "to": "P01",
+      "type": "publisher reference verified",
+      "source": "https://link.springer.com/article/10.1007/s11119-024-10198-x",
+      "locator": "References: Wang et al. (2022), RSE 279, 113141",
+      "checked_date": "2026-12-04"
     }
   ],
   "datasets": [
@@ -1837,6 +1847,32 @@
       "evidence": [],
       "next_action": "Investigate current evidence and execute bounded next step.",
       "owner": "project maintainer"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL01",
+      "paper": "P02",
+      "source": "https://ishs.org/ishs-article/1395_20/",
+      "locator": "Abstract",
+      "claim": "Sentinel-2 retrieved plant traits yielded reported r² 0.79 (2020) and 0.72 (2021).",
+      "limit": "Reported association; not independent replication or direct nitrogen measurement."
+    },
+    {
+      "id": "CL02",
+      "paper": "P03",
+      "source": "https://link.springer.com/article/10.1007/s11119-024-10198-x",
+      "locator": "Abstract, results",
+      "claim": "Reported two-year r² 0.82 and nRMSE 13%; dry matter and chlorophyll contributed.",
+      "limit": "Full method/metric definition and independent local transfer remain to be checked."
+    },
+    {
+      "id": "CL03",
+      "paper": "P04",
+      "source": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1613487/full",
+      "locator": "Abstract, results; reference 28",
+      "claim": "Simulated Sentinel-2 SVM mean validation R² 0.61, RMSE 0.23; mean training R² 0.81, RMSE 0.15.",
+      "limit": "Ground spectra resampled to satellite responses, not actual satellite imagery; crop and protocol differ."
     }
   ]
 }
