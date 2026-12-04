@@ -224,7 +224,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--fetch", action="store_true", help="explicitly enable public metadata requests")
-    parser.add_argument("--limit", type=int, default=3, choices=range(1, 19))
+    parser.add_argument("--limit", type=int, default=3, choices=range(1, 20))
     parser.add_argument("--pages", type=int, default=1, choices=range(1, 6))
     parser.add_argument("--out", type=Path, help="output path outside the tracked repository recommended")
     args = parser.parse_args()
