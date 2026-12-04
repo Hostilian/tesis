@@ -1,0 +1,1878 @@
+{
+  "as_of": "2026-12-04",
+  "purpose": "Public-safe research plan, all tasks queued until verified; seed literature metadata, not a systematic review",
+  "papers": [
+    {
+      "id": "P01",
+      "title": "Evaluating the role of solar-induced fluorescence (SIF) and plant physiological traits for leaf nitrogen assessment in almond using airborne hyperspectral imagery",
+      "url": "https://doi.org/10.1016/j.rse.2022.113141",
+      "program": "B",
+      "notes": "Wang et al. (2022), Remote Sensing of Environment 279, 113141. Confirmed in P03 publisher reference list; full methods review pending.",
+      "status": "Publisher reference verified",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P02",
+      "title": "Monitoring leaf nitrogen in almond orchards using airborne hyperspectral and Sentinel-2 imagery (2024)",
+      "url": "https://doi.org/10.17660/ActaHortic.2024.1395.20",
+      "program": "B",
+      "notes": "Publisher record rechecked; previous review reports r² 0.79 / 0.72 by year; check exact table and RMSE inconsistency against full text",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P03",
+      "title": "Assessing plant traits derived from Sentinel-2 to characterize leaf nitrogen variability in almond orchards: modeling and validation with airborne hyperspectral imagery",
+      "url": "https://doi.org/10.1007/s11119-024-10198-x",
+      "program": "B",
+      "notes": "Published 18 Dec 2024, Precision Agriculture 26, article 13 (2025). Publisher abstract reports r²=0.82 and nRMSE=13% across two years. Full text access pending; no independent replication.",
+      "status": "Abstract checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P04",
+      "title": "Nitrogen content estimation of apple trees based on simulated satellite remote sensing data",
+      "url": "https://doi.org/10.3389/fpls.2025.1613487",
+      "program": "B",
+      "notes": "Li et al. (2025), reference 28 explicitly cites P03; simulated satellite band responses from ground canopy hyperspectral data. Reported mean validation R²=0.61, RMSE=0.23 for Sentinel-2 SVM, vs training R²=0.81. Not a real satellite-image or almond validation.",
+      "status": "Publisher citation verified",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P05",
+      "title": "Bridging the gap between leaf and canopy nitrogen content in almond orchard with UAV-based sensor fusion",
+      "url": "https://doi.org/10.1016/j.atech.2025.101355",
+      "program": "B,D",
+      "notes": "Publisher and citing index checked; confirm actual reference edge and methods",
+      "status": "Citation lead",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P06",
+      "title": "Citrus nutrient diagnosis with CNNs",
+      "url": "https://doi.org/10.1016/j.eswa.2025.130517",
+      "program": "B",
+      "notes": "Listed in citing index; confirm title, reference list, model and validation",
+      "status": "Citation lead",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P07",
+      "title": "Predicting Soil Organic Carbon from Sentinel-2 Imagery and Regional Calibration Approach in Salt-Affected Agricultural Lands",
+      "url": "https://doi.org/10.3390/rs17162877",
+      "program": "A",
+      "notes": "Publisher checked; Portugal prior art, texture/salinity confounding",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P08",
+      "title": "A European soil organic carbon monitoring system leveraging Sentinel 2 imagery and the LUCAS soil data base",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0016706124003422",
+      "program": "A",
+      "notes": "Publisher record checked; European mapping and bare-soil availability",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P09",
+      "title": "Influence of Soil Texture on the Estimation of Soil Organic Carbon From Sentinel-2 Temporal Mosaics at 34 European Sites",
+      "url": "https://doi.org/10.1111/ejss.70054",
+      "program": "A",
+      "notes": "Institutional record checked; investigate texture confounding",
+      "status": "Metadata checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P10",
+      "title": "Spatiotemporal Monitoring of Cropland Soil Organic Carbon Changes From Space",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11626691/",
+      "program": "A,E",
+      "notes": "Open text located; temporal changes are harder than spatial levels; audit metrics and subsets",
+      "status": "Full text available; review pending",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P11",
+      "title": "Artificial intelligence for soil organic carbon prediction, mapping, and monitoring: a systematic review of methods, validation, and interpretability",
+      "url": "https://doi.org/10.1186/s13717-026-00769-3",
+      "program": "A",
+      "notes": "Publisher record checked; review methods and validation",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P12",
+      "title": "DSen2 — deep learning for Sentinel-2 super-resolution",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0924271618302636",
+      "program": "C",
+      "notes": "Prior lead; confirm metadata and code/licence",
+      "status": "Prior lead",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P13",
+      "title": "A radiometrically and spatially consistent super-resolution framework for Sentinel-2 (SEN2SR)",
+      "url": "https://doi.org/10.1016/j.rse.2025.115222",
+      "program": "C",
+      "notes": "Publisher and ESAOpenSR project located; verify benchmark split, spectral fidelity and bibliographic year",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P14",
+      "title": "SEN2NAIP: A large-scale dataset for Sentinel-2 Image Super-Resolution",
+      "url": "https://doi.org/10.1038/s41597-024-04214-y",
+      "program": "C",
+      "notes": "Publisher checked; US pairing does not establish Portuguese transfer",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P15",
+      "title": "Roberts et al. — Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+      "url": "https://doi.org/10.1111/ecog.02881",
+      "program": "A,B,C,D,E",
+      "notes": "Prior lead; examine spatial/temporal dependence and leakage",
+      "status": "Prior lead",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P16",
+      "title": "ESA OpenSR — robust accountable super-resolution research programme",
+      "url": "https://github.com/ESAOpenSR/SEN2SR",
+      "program": "C",
+      "notes": "Project/code lead; licence, version and metrics audit pending",
+      "status": "Project located",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P17",
+      "title": "3D radiative transfer modeling of almond canopy for nitrogen estimation by hyperspectral imaging",
+      "url": "https://doi.org/10.1007/s11119-024-10207-z",
+      "program": "B",
+      "notes": "Publisher record located; canopy geometry and nitrogen",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    },
+    {
+      "id": "P18",
+      "title": "Integrating hyperspectral radiative transfer modeling and machine learning for enhanced nitrogen sensing in almond leaves",
+      "url": "https://doi.org/10.1016/j.compag.2025.110195",
+      "program": "B",
+      "notes": "Publisher record located; PROSPECT-PRO errors and hybrid models",
+      "status": "Publisher record checked",
+      "checked_date": "2026-12-04",
+      "replicated": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "P04",
+      "to": "P03",
+      "type": "publisher reference verified",
+      "source": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1613487/full",
+      "locator": "Reference 28; DOI 10.1007/s11119-024-10198-x",
+      "checked_date": "2026-12-04"
+    },
+    {
+      "from": "P05",
+      "to": "P03",
+      "type": "citation candidate",
+      "source": "https://ouci.dntb.gov.ua/en/works/7X33VOX9/"
+    },
+    {
+      "from": "P06",
+      "to": "P03",
+      "type": "citation candidate",
+      "source": "https://ouci.dntb.gov.ua/en/works/7X33VOX9/"
+    },
+    {
+      "from": "P02",
+      "to": "P03",
+      "type": "related publication, not citation",
+      "source": "https://doi.org/10.1007/s11119-024-10198-x"
+    },
+    {
+      "from": "P01",
+      "to": "P02",
+      "type": "related lead, not citation",
+      "source": "https://doi.org/10.17660/ActaHortic.2024.1395.20"
+    },
+    {
+      "from": "P03",
+      "to": "P01",
+      "type": "publisher reference verified",
+      "source": "https://link.springer.com/article/10.1007/s11119-024-10198-x",
+      "locator": "References: Wang et al. (2022), RSE 279, 113141",
+      "checked_date": "2026-12-04"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "LUCAS Soil",
+      "url": "https://esdac.jrc.ec.europa.eu/projects/lucas",
+      "action": "Inventory survey years, coordinates, access",
+      "status": "investigate"
+    },
+    {
+      "name": "LUCAS 2018",
+      "url": "https://esdac.jrc.ec.europa.eu/content/lucas-2018-topsoil-data",
+      "action": "Check Portugal samples, access, depth, date and licence",
+      "status": "investigate"
+    },
+    {
+      "name": "LUCAS 2009",
+      "url": "https://esdac.jrc.ec.europa.eu/content/lucas-2009-topsoil-data",
+      "action": "Historical compatibility",
+      "status": "investigate"
+    },
+    {
+      "name": "WoSIS",
+      "url": "https://isric.org/explore/wosis",
+      "action": "Portugal and Mediterranean profiles",
+      "status": "investigate"
+    },
+    {
+      "name": "SoilGrids",
+      "url": "https://isric.org/explore/soilgrids/",
+      "action": "Model output, NOT independent ground truth; training overlap",
+      "status": "investigate"
+    },
+    {
+      "name": "Copernicus Data Space",
+      "url": "https://dataspace.copernicus.eu/",
+      "action": "Sentinel imagery and API audit",
+      "status": "investigate"
+    },
+    {
+      "name": "USGS EarthExplorer",
+      "url": "https://earthexplorer.usgs.gov/",
+      "action": "Landsat historic observations",
+      "status": "investigate"
+    },
+    {
+      "name": "DGT land-use maps",
+      "url": "https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/SMOS-CLMS",
+      "action": "Confirm COS editions, class definitions, spatial resolution",
+      "status": "investigate"
+    },
+    {
+      "name": "Climate Data Store",
+      "url": "https://cds.climate.copernicus.eu/",
+      "action": "ERA5-Land suitability",
+      "status": "investigate"
+    },
+    {
+      "name": "SEN2NAIP",
+      "url": "https://doi.org/10.1038/s41597-024-04214-y",
+      "action": "Paired image data; geography and spectral transfer",
+      "status": "investigate"
+    },
+    {
+      "name": "ESA OpenSR",
+      "url": "https://github.com/ESAOpenSR/SEN2SR",
+      "action": "Code, dependencies, licence",
+      "status": "investigate"
+    },
+    {
+      "name": "OpenTopography",
+      "url": "https://opentopography.org/",
+      "action": "Terrain covariates",
+      "status": "investigate"
+    },
+    {
+      "name": "MED",
+      "url": "https://www.med.uevora.pt/",
+      "action": "Local measurements; permission and introduction",
+      "status": "investigate"
+    },
+    {
+      "name": "Laboratory of Rural Engineering",
+      "url": "https://www.med.uevora.pt/med-units/11-laboratory-of-rural-engineering/",
+      "action": "Precision agriculture / irrigation / GIS",
+      "status": "investigate"
+    },
+    {
+      "name": "LABscape",
+      "url": "https://www.med.uevora.pt/med-units/52-labscape/",
+      "action": "Soil health, restoration, landscape",
+      "status": "investigate"
+    },
+    {
+      "name": "Private permitted data",
+      "url": "",
+      "action": "No public locations, lab values, credentials or company correspondence",
+      "status": "investigate"
+    },
+    {
+      "name": "Independent aerial data",
+      "url": "",
+      "action": "Check bands, timing, licence, resolution and true independence",
+      "status": "investigate"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A-01",
+      "group": "Soil-property estimation",
+      "title": "Soil organic carbon and organic matter",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-02",
+      "group": "Soil-property estimation",
+      "title": "Clay, sand and silt fractions",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-03",
+      "group": "Soil-property estimation",
+      "title": "Soil pH and electrical conductivity",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-04",
+      "group": "Soil-property estimation",
+      "title": "Nitrogen, phosphorus and potassium",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-05",
+      "group": "Soil-property estimation",
+      "title": "Moisture, bulk density and carbonates",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-06",
+      "group": "Soil-property estimation",
+      "title": "Bare-soil detection and multitemporal composites",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-07",
+      "group": "Soil-property estimation",
+      "title": "Soil spectroscopy and laboratory measurement methods",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-08",
+      "group": "Soil-property estimation",
+      "title": "Terrain, climate and land-management covariates",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "A-09",
+      "group": "Soil-property estimation",
+      "title": "Spatial validation, uncertainty and prediction limits",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-01",
+      "group": "Almond nitrogen research",
+      "title": "Reproduce Wang's published experimental methodology",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-02",
+      "group": "Almond nitrogen research",
+      "title": "Leaf chlorophyll and nitrogen relationships",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-03",
+      "group": "Almond nitrogen research",
+      "title": "Solar-induced fluorescence and photosynthesis",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-04",
+      "group": "Almond nitrogen research",
+      "title": "Leaf-level versus canopy-level nitrogen",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-05",
+      "group": "Almond nitrogen research",
+      "title": "Rootstock comparison with permitted data",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-06",
+      "group": "Almond nitrogen research",
+      "title": "Irrigation, water stress and seasonal confounders",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-07",
+      "group": "Almond nitrogen research",
+      "title": "Almond phenology and sampling dates",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-08",
+      "group": "Almond nitrogen research",
+      "title": "Independent aerial-image comparisons",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "B-09",
+      "group": "Almond nitrogen research",
+      "title": "Australian-to-Portuguese model transferability",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-01",
+      "group": "Super-resolution research",
+      "title": "Review Sentinel-5P research direction",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-02",
+      "group": "Super-resolution research",
+      "title": "Compare Sentinel-5P and Sentinel-2 instruments",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-03",
+      "group": "Super-resolution research",
+      "title": "Implement conventional interpolation baselines",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-04",
+      "group": "Super-resolution research",
+      "title": "Investigate DSen2 and SEN2SR",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-05",
+      "group": "Super-resolution research",
+      "title": "Evaluate SEN2NAIP and related datasets",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-06",
+      "group": "Super-resolution research",
+      "title": "Investigate CNNs, GANs, transformers and diffusion models",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-07",
+      "group": "Super-resolution research",
+      "title": "Measure spectral fidelity and artificial-detail risks",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-08",
+      "group": "Super-resolution research",
+      "title": "Validate against independent high-resolution imagery",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "C-09",
+      "group": "Super-resolution research",
+      "title": "Test whether enhanced imagery improves downstream predictions",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-01",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Satellite, aerial and ground-sensor fusion",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-02",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Authorized weather and soil measurements",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-03",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Authorized laboratory observations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-04",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Authorized historical irrigation records",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-05",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Temporal synchronization and spatial alignment",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-06",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Missing-data handling and sensor reliability",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-07",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Water stress and crop-condition monitoring",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-08",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Interoperable APIs and data schemas",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "D-09",
+      "group": "Agricultural multi-sensor intelligence",
+      "title": "Operational value and cost-benefit analysis",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-01",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Reproduce existing Portuguese case studies",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-02",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Alqueva orchard expansion",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-03",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Neves-Corvo mining-area changes",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-04",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Sentinel-1 and Sentinel-2 complementary observations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-05",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Landsat historical observations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-06",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Statistical and machine-learning anomaly detection",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-07",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Change-point and multitemporal analysis",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-08",
+      "group": "Geospatial anomaly and change detection",
+      "title": "Independent reference-map validation",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "E-09",
+      "group": "Geospatial anomaly and change detection",
+      "title": "False positives, uncertainty and model transferability",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-01",
+      "group": "Scientific evidence and literature",
+      "title": "Verify all 16 initial reading resources",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-02",
+      "group": "Scientific evidence and literature",
+      "title": "Read the original 2024 paper in full",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-03",
+      "group": "Scientific evidence and literature",
+      "title": "Read and compare both other Wang publications",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-04",
+      "group": "Scientific evidence and literature",
+      "title": "Audit tables, equations, figures and numerical inconsistencies",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-05",
+      "group": "Scientific evidence and literature",
+      "title": "Investigate all backward citations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-06",
+      "group": "Scientific evidence and literature",
+      "title": "Investigate forward-citing publications",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-07",
+      "group": "Scientific evidence and literature",
+      "title": "Verify competing papers and methodological alternatives",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-08",
+      "group": "Scientific evidence and literature",
+      "title": "Document researchers' methodological choices; distinguish evidence from inference",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-09",
+      "group": "Scientific evidence and literature",
+      "title": "Find negative results and contradictory evidence",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-10",
+      "group": "Scientific evidence and literature",
+      "title": "Build DOI, BibTeX and publication databases",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-11",
+      "group": "Scientific evidence and literature",
+      "title": "Create a claim-to-source evidence matrix",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-A-12",
+      "group": "Scientific evidence and literature",
+      "title": "Implement interactive citation network",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-01",
+      "group": "Mathematical and scientific competence",
+      "title": "Master descriptive statistics and probability",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-02",
+      "group": "Mathematical and scientific competence",
+      "title": "Understand Pearson r, squared correlation and predictive R²",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-03",
+      "group": "Mathematical and scientific competence",
+      "title": "Understand RMSE, MAE, nRMSE, bias and uncertainty",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-04",
+      "group": "Mathematical and scientific competence",
+      "title": "Implement independent R and Python examples",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-05",
+      "group": "Mathematical and scientific competence",
+      "title": "Study multivariate statistics, feature selection and PCA",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-06",
+      "group": "Mathematical and scientific competence",
+      "title": "Study regression, machine learning and neural networks",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-07",
+      "group": "Mathematical and scientific competence",
+      "title": "Study radiative transfer and physical simulations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-08",
+      "group": "Mathematical and scientific competence",
+      "title": "Study plant physiology and soil chemistry",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-09",
+      "group": "Mathematical and scientific competence",
+      "title": "Study spectral bands and remote-sensing physics",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-10",
+      "group": "Mathematical and scientific competence",
+      "title": "Study grouped, nested, spatial and temporal validation",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-11",
+      "group": "Mathematical and scientific competence",
+      "title": "Implement interactive learning modules",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-B-12",
+      "group": "Mathematical and scientific competence",
+      "title": "Prepare self-testing questions and verbal explanations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-01",
+      "group": "Professors and research collaboration",
+      "title": "Review existing introduction reply",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-02",
+      "group": "Professors and research collaboration",
+      "title": "Review short personal invitation privately",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-03",
+      "group": "Professors and research collaboration",
+      "title": "Investigate introduced researcher's available publications",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-04",
+      "group": "Professors and research collaboration",
+      "title": "Prepare all 12 research discussion questions",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-05",
+      "group": "Professors and research collaboration",
+      "title": "Audit Linux execution package",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-06",
+      "group": "Professors and research collaboration",
+      "title": "Track collaboration/data-access correspondence privately",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-07",
+      "group": "Professors and research collaboration",
+      "title": "Prepare MED outreach draft privately",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-08",
+      "group": "Professors and research collaboration",
+      "title": "Prepare Rural Engineering outreach draft privately",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-09",
+      "group": "Professors and research collaboration",
+      "title": "Prepare LABscape outreach draft privately",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-10",
+      "group": "Professors and research collaboration",
+      "title": "Investigate Soil Chair and Montado Living Lab",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-11",
+      "group": "Professors and research collaboration",
+      "title": "Identify further suitable research groups",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-C-12",
+      "group": "Professors and research collaboration",
+      "title": "Prepare thesis scope discussion with supervisor",
+      "status": "queued",
+      "dependency": "authorized correspondence; no sends",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-01",
+      "group": "Datasets and experimental development",
+      "title": "Audit all alternative datasets and access conditions",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-02",
+      "group": "Datasets and experimental development",
+      "title": "Investigate Portugal-specific LUCAS observations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-03",
+      "group": "Datasets and experimental development",
+      "title": "Review WoSIS and SoilGrids independence limitations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-04",
+      "group": "Datasets and experimental development",
+      "title": "Prepare soil and leaf measurement data dictionary",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-05",
+      "group": "Datasets and experimental development",
+      "title": "Validate dates, sampling depths, units and locations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-06",
+      "group": "Datasets and experimental development",
+      "title": "Design experiments for all five research programmes",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-07",
+      "group": "Datasets and experimental development",
+      "title": "Implement simple baseline models",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-08",
+      "group": "Datasets and experimental development",
+      "title": "Investigate all advanced model families",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-09",
+      "group": "Datasets and experimental development",
+      "title": "Prepare physical-model simulations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-10",
+      "group": "Datasets and experimental development",
+      "title": "Implement feature-selection and ablation strategies",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-11",
+      "group": "Datasets and experimental development",
+      "title": "Prepare spatial and temporal validation splits",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-12",
+      "group": "Datasets and experimental development",
+      "title": "Investigate confounders and uncertainties",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-13",
+      "group": "Datasets and experimental development",
+      "title": "Design independent aerial-image validation",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-14",
+      "group": "Datasets and experimental development",
+      "title": "Benchmark computation, memory and scalability",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-D-15",
+      "group": "Datasets and experimental development",
+      "title": "Document negative results and experimental limitations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-01",
+      "group": "Interactive research workspace",
+      "title": "Audit and preserve existing HTML pages",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-02",
+      "group": "Interactive research workspace",
+      "title": "Consolidate navigation and research modules",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-03",
+      "group": "Interactive research workspace",
+      "title": "Build interactive citation and literature explorers",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-04",
+      "group": "Interactive research workspace",
+      "title": "Build mathematical and statistical laboratory",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-05",
+      "group": "Interactive research workspace",
+      "title": "Build model comparison interface",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-06",
+      "group": "Interactive research workspace",
+      "title": "Build satellite and spectral-band comparisons",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-07",
+      "group": "Interactive research workspace",
+      "title": "Build soil and plant measurement catalogue",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-08",
+      "group": "Interactive research workspace",
+      "title": "Build super-resolution comparison tool",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-09",
+      "group": "Interactive research workspace",
+      "title": "Extend interactive maps and temporal visualizations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-10",
+      "group": "Interactive research workspace",
+      "title": "Build dataset and provenance catalogue",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-11",
+      "group": "Interactive research workspace",
+      "title": "Implement fully sourced research decision tree",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-12",
+      "group": "Interactive research workspace",
+      "title": "Build uncertainty and validation visualizations",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-13",
+      "group": "Interactive research workspace",
+      "title": "Test mobile usability, performance and accessibility",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-E-14",
+      "group": "Interactive research workspace",
+      "title": "Prevent publication of private data and synthetic-result confusion",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-01",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Audit thesis PRs 37, 38 and 39",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-02",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Audit private technical PRs and reconcile overlap",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-03",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Discover overlooked work in every relevant branch",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-04",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Resolve repository inconsistencies and stale documentation",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-05",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Run automated tests and CI checks",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-06",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Verify actual website deployment",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-07",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Reconcile authorized equipment inventories privately",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-08",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Prepare API source-to-destination verification",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-09",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Audit authorized laboratory records privately",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-10",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Audit irrigation mapping and import readiness",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-11",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Finalize gateway diagnostic procedures",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-12",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Verify battery enclosure assembly and installation requirements",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-13",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Review mechanical prototype tolerances",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-14",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Audit phenology and authorized farm boundaries",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-15",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Investigate remaining workflow and historical software issues",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-F-16",
+      "group": "Technical qualifications and engineering assurance",
+      "title": "Review licences, security and reproducibility",
+      "status": "queued",
+      "dependency": "inspect current branch and authorization",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-01",
+      "group": "Professional and scientific deliverables",
+      "title": "Create concise manager-facing research briefing privately",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-02",
+      "group": "Professional and scientific deliverables",
+      "title": "Create detailed scientific literature dossier",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-03",
+      "group": "Professional and scientific deliverables",
+      "title": "Create five separate research programme summaries",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-04",
+      "group": "Professional and scientific deliverables",
+      "title": "Prepare academic discussion materials",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-05",
+      "group": "Professional and scientific deliverables",
+      "title": "Prepare reproducible Linux research package",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-06",
+      "group": "Professional and scientific deliverables",
+      "title": "Prepare research data-access requests",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-07",
+      "group": "Professional and scientific deliverables",
+      "title": "Prepare thesis supervisor update",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-08",
+      "group": "Professional and scientific deliverables",
+      "title": "Create technical project and blocker register privately",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-09",
+      "group": "Professional and scientific deliverables",
+      "title": "Document evidence, decisions and uncertainties",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-10",
+      "group": "Professional and scientific deliverables",
+      "title": "Prepare presentation-ready visuals",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-11",
+      "group": "Professional and scientific deliverables",
+      "title": "Rehearse explaining mathematics and conclusions independently",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    },
+    {
+      "id": "W-G-12",
+      "group": "Professional and scientific deliverables",
+      "title": "Verify deliverables before marking completed",
+      "status": "queued",
+      "dependency": "evidence and appropriate data",
+      "acceptance": "Link reproducible output/source, record method, limits and independent check; mark partial or blocked if missing.",
+      "evidence": [],
+      "next_action": "Investigate current evidence and execute bounded next step.",
+      "owner": "project maintainer"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL01",
+      "paper": "P02",
+      "source": "https://ishs.org/ishs-article/1395_20/",
+      "locator": "Abstract",
+      "claim": "Sentinel-2 retrieved plant traits yielded reported r² 0.79 (2020) and 0.72 (2021).",
+      "limit": "Reported association; not independent replication or direct nitrogen measurement."
+    },
+    {
+      "id": "CL02",
+      "paper": "P03",
+      "source": "https://link.springer.com/article/10.1007/s11119-024-10198-x",
+      "locator": "Abstract, results",
+      "claim": "Reported two-year r² 0.82 and nRMSE 13%; dry matter and chlorophyll contributed.",
+      "limit": "Full method/metric definition and independent local transfer remain to be checked."
+    },
+    {
+      "id": "CL03",
+      "paper": "P04",
+      "source": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1613487/full",
+      "locator": "Abstract, results; reference 28",
+      "claim": "Simulated Sentinel-2 SVM mean validation R² 0.61, RMSE 0.23; mean training R² 0.81, RMSE 0.15.",
+      "limit": "Ground spectra resampled to satellite responses, not actual satellite imagery; crop and protocol differ."
+    }
+  ]
+}
