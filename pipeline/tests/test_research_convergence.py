@@ -19,7 +19,9 @@ def test_research_ledger_and_html_agree():
     task_ids = [item["id"] for item in ledger["tasks"]]
     paper_ids = {item["id"] for item in ledger["papers"]}
     assert len(task_ids) == len(set(task_ids)) == 138
-    assert len(paper_ids) == 18
+    assert len(paper_ids) == 19
+    assert len(ledger["datasets"]) == 18
+    assert len(ledger["claims"]) == 9
     assert all(
         edge["from"] in paper_ids and edge["to"] in paper_ids
         for edge in ledger["edges"]
