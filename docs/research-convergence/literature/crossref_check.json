@@ -2,7 +2,7 @@
  "note": "DOI check for literature.bib. Crossref REST API queried by DOI filter on 2026-12-05 (fetched through a web-scraping relay because the build sandbox blocks api.crossref.org). Re-run locally with: python -I thesis/tools/check_dois.py docs/research-convergence/literature/literature.bib out.json",
  "entries": [
   {
-   "key": "BenDor2009imaging",
+   "bibtex_id": "BenDor2009imaging",
    "programme": "A",
    "doi": "10.1016/j.rse.2008.09.019",
    "year": 2009,
@@ -12,7 +12,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Broeg2024spatiotemporal",
+   "bibtex_id": "Broeg2024spatiotemporal",
    "programme": "A",
    "doi": "10.1111/gcb.17608",
    "year": 2024,
@@ -22,7 +22,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Castaldi2019evaluating",
+   "bibtex_id": "Castaldi2019evaluating",
    "programme": "A",
    "doi": "10.1016/j.isprsjprs.2018.11.026",
    "year": 2019,
@@ -32,7 +32,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Dematte2018geospatial",
+   "bibtex_id": "Dematte2018geospatial",
    "programme": "A",
    "doi": "10.1016/j.rse.2018.04.047",
    "year": 2018,
@@ -42,7 +42,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Diek2017barest",
+   "bibtex_id": "Diek2017barest",
    "programme": "A",
    "doi": "10.3390/rs9121245",
    "year": 2017,
@@ -52,7 +52,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Dvorakova2020soil",
+   "bibtex_id": "Dvorakova2020soil",
    "programme": "A",
    "doi": "10.3390/rs12121913",
    "year": 2020,
@@ -62,7 +62,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Farzamian2025predicting",
+   "bibtex_id": "Farzamian2025predicting",
    "programme": "A",
    "doi": "10.3390/rs17162877",
    "year": 2025,
@@ -72,7 +72,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Gholizadeh2018soil",
+   "bibtex_id": "Gholizadeh2018soil",
    "programme": "A",
    "doi": "10.1016/j.rse.2018.09.015",
    "year": 2018,
@@ -82,7 +82,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Hengl2017soilgrids250m",
+   "bibtex_id": "Hengl2017soilgrids250m",
    "programme": "A",
    "doi": "10.1371/journal.pone.0169748",
    "year": 2017,
@@ -92,7 +92,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Idrees2026comparative",
+   "bibtex_id": "Idrees2026comparative",
    "programme": "A",
    "doi": "10.1111/sum.70310",
    "year": 2026,
@@ -102,7 +102,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Lobell2002moisture",
+   "bibtex_id": "Lobell2002moisture",
    "programme": "A",
    "doi": "10.2136/sssaj2002.7220",
    "year": 2002,
@@ -112,7 +112,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "McBratney2003digital",
+   "bibtex_id": "McBratney2003digital",
    "programme": "A",
    "doi": "10.1016/s0016-7061(03)00223-4",
    "year": 2003,
@@ -122,7 +122,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Meyer2021predicting",
+   "bibtex_id": "Meyer2021predicting",
    "programme": "A",
    "doi": "10.1111/2041-210x.13650",
    "year": 2021,
@@ -132,7 +132,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Moussaid2026artificial",
+   "bibtex_id": "Moussaid2026artificial",
    "programme": "A",
    "doi": "10.1186/s13717-026-00769-3",
    "year": 2026,
@@ -142,7 +142,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Orgiazzi2017lucas",
+   "bibtex_id": "Orgiazzi2017lucas",
    "programme": "A",
    "doi": "10.1111/ejss.12499",
    "year": 2017,
@@ -152,7 +152,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Ploton2020spatial",
+   "bibtex_id": "Ploton2020spatial",
    "programme": "A",
    "doi": "10.1038/s41467-020-18321-y",
    "year": 2020,
@@ -162,7 +162,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Poggio2021soilgrids",
+   "bibtex_id": "Poggio2021soilgrids",
    "programme": "A",
    "doi": "10.5194/soil-7-217-2021",
    "year": 2021,
@@ -172,7 +172,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Roberts2017cross",
+   "bibtex_id": "Roberts2017cross",
    "programme": "A",
    "doi": "10.1111/ecog.02881",
    "year": 2017,
@@ -182,7 +182,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Rogge2018building",
+   "bibtex_id": "Rogge2018building",
    "programme": "A",
    "doi": "10.1016/j.rse.2017.11.004",
    "year": 2018,
@@ -192,7 +192,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Vaudour2019sentinel",
+   "bibtex_id": "Vaudour2019sentinel",
    "programme": "A",
    "doi": "10.1016/j.rse.2019.01.006",
    "year": 2019,
@@ -202,7 +202,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "ViscarraRossel2016global",
+   "bibtex_id": "ViscarraRossel2016global",
    "programme": "A",
    "doi": "10.1016/j.earscirev.2016.01.012",
    "year": 2016,
@@ -212,7 +212,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wadoux2020machine",
+   "bibtex_id": "Wadoux2020machine",
    "programme": "A",
    "doi": "10.1016/j.earscirev.2020.103359",
    "year": 2020,
@@ -222,7 +222,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wadoux2021spatial",
+   "bibtex_id": "Wadoux2021spatial",
    "programme": "A",
    "doi": "10.1016/j.ecolmodel.2021.109692",
    "year": 2021,
@@ -232,7 +232,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wetterlind2025influence",
+   "bibtex_id": "Wetterlind2025influence",
    "programme": "A",
    "doi": "10.1111/ejss.70054",
    "year": 2025,
@@ -242,7 +242,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "vanWesemael2024european",
+   "bibtex_id": "vanWesemael2024european",
    "programme": "A",
    "doi": "10.1016/j.geoderma.2024.117113",
    "year": 2024,
@@ -252,7 +252,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Berger2020crop",
+   "bibtex_id": "Berger2020crop",
    "programme": "B",
    "doi": "10.1016/j.rse.2020.111758",
    "year": 2020,
@@ -262,7 +262,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "BlancoAlvarez2026machine",
+   "bibtex_id": "BlancoAlvarez2026machine",
    "programme": "B",
    "doi": "10.1016/j.eswa.2025.130517",
    "year": 2026,
@@ -272,7 +272,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Camino2018improved",
+   "bibtex_id": "Camino2018improved",
    "programme": "B",
    "doi": "10.1016/j.jag.2018.04.013",
    "year": 2018,
@@ -282,7 +282,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Chakraborty2025integrating",
+   "bibtex_id": "Chakraborty2025integrating",
    "programme": "B",
    "doi": "10.1016/j.compag.2025.110195",
    "year": 2025,
@@ -292,7 +292,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Clevers2013remote",
+   "bibtex_id": "Clevers2013remote",
    "programme": "B",
    "doi": "10.1016/j.jag.2012.10.008",
    "year": 2013,
@@ -302,7 +302,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Feret2017prospect",
+   "bibtex_id": "Feret2017prospect",
    "programme": "B",
    "doi": "10.1016/j.rse.2017.03.004",
    "year": 2017,
@@ -312,7 +312,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Feret2021prospect",
+   "bibtex_id": "Feret2021prospect",
    "programme": "B",
    "doi": "10.1016/j.rse.2020.112173",
    "year": 2021,
@@ -322,7 +322,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Frampton2013evaluating",
+   "bibtex_id": "Frampton2013evaluating",
    "programme": "B",
    "doi": "10.1016/j.isprsjprs.2013.04.007",
    "year": 2013,
@@ -332,7 +332,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Gitelson2003relationships",
+   "bibtex_id": "Gitelson2003relationships",
    "programme": "B",
    "doi": "10.1078/0176-1617-00887",
    "year": 2003,
@@ -342,7 +342,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "GonzalezDugo2012almond",
+   "bibtex_id": "GonzalezDugo2012almond",
    "programme": "B",
    "doi": "10.1016/j.agrformet.2011.11.004",
    "year": 2012,
@@ -352,7 +352,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "GonzalezDugo2019transpiration",
+   "bibtex_id": "GonzalezDugo2019transpiration",
    "programme": "B",
    "doi": "10.1016/j.eja.2019.01.010",
    "year": 2019,
@@ -362,7 +362,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Li2025nitrogen",
+   "bibtex_id": "Li2025nitrogen",
    "programme": "B",
    "doi": "10.3389/fpls.2025.1613487",
    "year": 2025,
@@ -372,7 +372,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Mohammed2019remote",
+   "bibtex_id": "Mohammed2019remote",
    "programme": "B",
    "doi": "10.1016/j.rse.2019.04.030",
    "year": 2019,
@@ -382,7 +382,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Oswald20243d",
+   "bibtex_id": "Oswald20243d",
    "programme": "B",
    "doi": "10.1007/s11119-024-10207-z",
    "year": 2024,
@@ -392,7 +392,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Verrelst2015optical",
+   "bibtex_id": "Verrelst2015optical",
    "programme": "B",
    "doi": "10.1016/j.isprsjprs.2015.05.005",
    "year": 2015,
@@ -402,7 +402,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wang2022evaluating",
+   "bibtex_id": "Wang2022evaluating",
    "programme": "B",
    "doi": "10.1016/j.rse.2022.113141",
    "year": 2022,
@@ -412,7 +412,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wang2024assessing",
+   "bibtex_id": "Wang2024assessing",
    "programme": "B",
    "doi": "10.1007/s11119-024-10198-x",
    "year": 2024,
@@ -422,7 +422,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wang2024monitoring",
+   "bibtex_id": "Wang2024monitoring",
    "programme": "B",
    "doi": "10.17660/actahortic.2024.1395.20",
    "year": 2024,
@@ -432,7 +432,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Weiss2020remote",
+   "bibtex_id": "Weiss2020remote",
    "programme": "B",
    "doi": "10.1016/j.rse.2019.111402",
    "year": 2020,
@@ -442,7 +442,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Woldenberg2025bridging",
+   "bibtex_id": "Woldenberg2025bridging",
    "programme": "B",
    "doi": "10.1016/j.atech.2025.101355",
    "year": 2025,
@@ -452,7 +452,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Aybar2024comprehensive",
+   "bibtex_id": "Aybar2024comprehensive",
    "programme": "C",
    "doi": "10.1109/lgrs.2024.3401394",
    "year": 2024,
@@ -462,7 +462,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Aybar2024sen2naip",
+   "bibtex_id": "Aybar2024sen2naip",
    "programme": "C",
    "doi": "10.1038/s41597-024-04214-y",
    "year": 2024,
@@ -472,7 +472,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Aybar2026radiometrically",
+   "bibtex_id": "Aybar2026radiometrically",
    "programme": "C",
    "doi": "10.1016/j.rse.2025.115222",
    "year": 2026,
@@ -482,7 +482,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Blau2018perception",
+   "bibtex_id": "Blau2018perception",
    "programme": "C",
    "doi": "10.1109/cvpr.2018.00652",
    "year": 2018,
@@ -492,7 +492,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Brodu2017super",
+   "bibtex_id": "Brodu2017super",
    "programme": "C",
    "doi": "10.1109/tgrs.2017.2694881",
    "year": 2017,
@@ -502,7 +502,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Dong2016image",
+   "bibtex_id": "Dong2016image",
    "programme": "C",
    "doi": "10.1109/tpami.2015.2439281",
    "year": 2016,
@@ -512,7 +512,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Drusch2012sentinel",
+   "bibtex_id": "Drusch2012sentinel",
    "programme": "C",
    "doi": "10.1016/j.rse.2011.11.026",
    "year": 2012,
@@ -522,7 +522,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Lanaras2018super",
+   "bibtex_id": "Lanaras2018super",
    "programme": "C",
    "doi": "10.1016/j.isprsjprs.2018.09.018",
    "year": 2018,
@@ -532,7 +532,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Ledig2017photo",
+   "bibtex_id": "Ledig2017photo",
    "programme": "C",
    "doi": "10.1109/cvpr.2017.19",
    "year": 2017,
@@ -542,7 +542,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Liang2021swinir",
+   "bibtex_id": "Liang2021swinir",
    "programme": "C",
    "doi": "10.1109/iccvw54120.2021.00210",
    "year": 2021,
@@ -552,7 +552,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Lim2017enhanced",
+   "bibtex_id": "Lim2017enhanced",
    "programme": "C",
    "doi": "10.1109/cvprw.2017.151",
    "year": 2017,
@@ -562,7 +562,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Muhlhaus2026evaluating",
+   "bibtex_id": "Muhlhaus2026evaluating",
    "programme": "C",
    "doi": "10.5194/isprs-annals-xi-3-2026-215-2026",
    "year": 2026,
@@ -572,7 +572,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Saharia2022image",
+   "bibtex_id": "Saharia2022image",
    "programme": "C",
    "doi": "10.1109/tpami.2022.3204461",
    "year": 2022,
@@ -582,7 +582,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "SalgueiroRomero2020super",
+   "bibtex_id": "SalgueiroRomero2020super",
    "programme": "C",
    "doi": "10.3390/rs12152424",
    "year": 2020,
@@ -592,7 +592,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Sarmad2025difffusr",
+   "bibtex_id": "Sarmad2025difffusr",
    "programme": "C",
    "doi": "10.1109/tgrs.2025.3638896",
    "year": 2025,
@@ -602,7 +602,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Veefkind2012tropomi",
+   "bibtex_id": "Veefkind2012tropomi",
    "programme": "C",
    "doi": "10.1016/j.rse.2011.09.027",
    "year": 2012,
@@ -612,7 +612,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wang2004image",
+   "bibtex_id": "Wang2004image",
    "programme": "C",
    "doi": "10.1109/tip.2003.819861",
    "year": 2004,
@@ -622,7 +622,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wang2019esrgan",
+   "bibtex_id": "Wang2019esrgan",
    "programme": "C",
    "doi": "10.1007/978-3-030-11021-5_5",
    "year": 2019,
@@ -632,7 +632,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Zhang2018unreasonable",
+   "bibtex_id": "Zhang2018unreasonable",
    "programme": "C",
    "doi": "10.1109/cvpr.2018.00068",
    "year": 2018,
@@ -642,7 +642,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Anderson2011mapping",
+   "bibtex_id": "Anderson2011mapping",
    "programme": "D",
    "doi": "10.5194/hess-15-223-2011",
    "year": 2011,
@@ -652,7 +652,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Brown2022dynamic",
+   "bibtex_id": "Brown2022dynamic",
    "programme": "D",
    "doi": "10.1038/s41597-022-01307-4",
    "year": 2022,
@@ -662,7 +662,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Chakhar2024irrigation",
+   "bibtex_id": "Chakhar2024irrigation",
    "programme": "D",
    "doi": "10.3390/rs16030458",
    "year": 2024,
@@ -672,7 +672,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Claverie2018harmonized",
+   "bibtex_id": "Claverie2018harmonized",
    "programme": "D",
    "doi": "10.1016/j.rse.2018.09.002",
    "year": 2018,
@@ -682,7 +682,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Dorigo2021international",
+   "bibtex_id": "Dorigo2021international",
    "programme": "D",
    "doi": "10.5194/hess-25-5749-2021",
    "year": 2021,
@@ -692,7 +692,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Gao2006blending",
+   "bibtex_id": "Gao2006blending",
    "programme": "D",
    "doi": "10.1109/tgrs.2006.872081",
    "year": 2006,
@@ -702,7 +702,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Gebbers2010precision",
+   "bibtex_id": "Gebbers2010precision",
    "programme": "D",
    "doi": "10.1126/science.1183899",
    "year": 2010,
@@ -712,7 +712,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Ghamisi2019multisource",
+   "bibtex_id": "Ghamisi2019multisource",
    "programme": "D",
    "doi": "10.1109/mgrs.2018.2890023",
    "year": 2019,
@@ -722,7 +722,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Gorelick2017google",
+   "bibtex_id": "Gorelick2017google",
    "programme": "D",
    "doi": "10.1016/j.rse.2017.06.031",
    "year": 2017,
@@ -732,7 +732,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "GutierrezCabrera2025machine",
+   "bibtex_id": "GutierrezCabrera2025machine",
    "programme": "D",
    "doi": "10.3390/land14051001",
    "year": 2025,
@@ -742,7 +742,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Hersbach2020era5",
+   "bibtex_id": "Hersbach2020era5",
    "programme": "D",
    "doi": "10.1002/qj.3803",
    "year": 2020,
@@ -752,7 +752,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Inglada2016improved",
+   "bibtex_id": "Inglada2016improved",
    "programme": "D",
    "doi": "10.3390/rs8050362",
    "year": 2016,
@@ -762,7 +762,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Schmitt2016data",
+   "bibtex_id": "Schmitt2016data",
    "programme": "D",
    "doi": "10.1109/mgrs.2016.2561021",
    "year": 2016,
@@ -772,7 +772,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Torres2012gmes",
+   "bibtex_id": "Torres2012gmes",
    "programme": "D",
    "doi": "10.1016/j.rse.2011.05.028",
    "year": 2012,
@@ -782,7 +782,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Veloso2017understanding",
+   "bibtex_id": "Veloso2017understanding",
    "programme": "D",
    "doi": "10.1016/j.rse.2017.07.015",
    "year": 2017,
@@ -792,7 +792,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wilkinson2016fair",
+   "bibtex_id": "Wilkinson2016fair",
    "programme": "D",
    "doi": "10.1038/sdata.2016.18",
    "year": 2016,
@@ -802,7 +802,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wolfert2017big",
+   "bibtex_id": "Wolfert2017big",
    "programme": "D",
    "doi": "10.1016/j.agsy.2017.01.023",
    "year": 2017,
@@ -812,7 +812,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Zhu2010enhanced",
+   "bibtex_id": "Zhu2010enhanced",
    "programme": "D",
    "doi": "10.1016/j.rse.2010.05.032",
    "year": 2010,
@@ -822,7 +822,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Benjamini1995controlling",
+   "bibtex_id": "Benjamini1995controlling",
    "programme": "E",
    "doi": "10.1111/j.2517-6161.1995.tb02031.x",
    "year": 1995,
@@ -832,7 +832,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Chandola2009anomaly",
+   "bibtex_id": "Chandola2009anomaly",
    "programme": "E",
    "doi": "10.1145/1541880.1541882",
    "year": 2009,
@@ -842,7 +842,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Foody2002status",
+   "bibtex_id": "Foody2002status",
    "programme": "E",
    "doi": "10.1016/s0034-4257(01)00295-4",
    "year": 2002,
@@ -852,7 +852,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Hansen2013high",
+   "bibtex_id": "Hansen2013high",
    "programme": "E",
    "doi": "10.1126/science.1244693",
    "year": 2013,
@@ -862,7 +862,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Kennedy2010detecting",
+   "bibtex_id": "Kennedy2010detecting",
    "programme": "E",
    "doi": "10.1016/j.rse.2010.07.008",
    "year": 2010,
@@ -872,7 +872,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Killick2012optimal",
+   "bibtex_id": "Killick2012optimal",
    "programme": "E",
    "doi": "10.1080/01621459.2012.737745",
    "year": 2012,
@@ -882,7 +882,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Liu2008isolation",
+   "bibtex_id": "Liu2008isolation",
    "programme": "E",
    "doi": "10.1109/icdm.2008.17",
    "year": 2008,
@@ -892,7 +892,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Lu2004change",
+   "bibtex_id": "Lu2004change",
    "programme": "E",
    "doi": "10.1080/0143116031000139863",
    "year": 2004,
@@ -902,7 +902,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "MainKnorn2017sen2cor",
+   "bibtex_id": "MainKnorn2017sen2cor",
    "programme": "E",
    "doi": "10.1117/12.2278218",
    "year": 2017,
@@ -912,7 +912,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Maus2020global",
+   "bibtex_id": "Maus2020global",
    "programme": "E",
    "doi": "10.1038/s41597-020-00624-w",
    "year": 2020,
@@ -922,7 +922,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Nogueira2023mapping",
+   "bibtex_id": "Nogueira2023mapping",
    "programme": "E",
    "doi": "10.3390/rs15225295",
    "year": 2023,
@@ -932,7 +932,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Olofsson2014good",
+   "bibtex_id": "Olofsson2014good",
    "programme": "E",
    "doi": "10.1016/j.rse.2014.02.015",
    "year": 2014,
@@ -942,7 +942,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Pekel2016high",
+   "bibtex_id": "Pekel2016high",
    "programme": "E",
    "doi": "10.1038/nature20584",
    "year": 2016,
@@ -952,7 +952,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Quintela2025refining",
+   "bibtex_id": "Quintela2025refining",
    "programme": "E",
    "doi": "10.3390/rs17243979",
    "year": 2025,
@@ -962,7 +962,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Reiche2021forest",
+   "bibtex_id": "Reiche2021forest",
    "programme": "E",
    "doi": "10.1088/1748-9326/abd0a8",
    "year": 2021,
@@ -972,7 +972,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Singh1989digital",
+   "bibtex_id": "Singh1989digital",
    "programme": "E",
    "doi": "10.1080/01431168908903939",
    "year": 1989,
@@ -982,7 +982,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Stehman2019key",
+   "bibtex_id": "Stehman2019key",
    "programme": "E",
    "doi": "10.1016/j.rse.2019.05.018",
    "year": 2019,
@@ -992,7 +992,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Tucker1979red",
+   "bibtex_id": "Tucker1979red",
    "programme": "E",
    "doi": "10.1016/0034-4257(79)90013-0",
    "year": 1979,
@@ -1002,7 +1002,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Verbesselt2010detecting",
+   "bibtex_id": "Verbesselt2010detecting",
    "programme": "E",
    "doi": "10.1016/j.rse.2009.08.014",
    "year": 2010,
@@ -1012,7 +1012,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Woodcock2008free",
+   "bibtex_id": "Woodcock2008free",
    "programme": "E",
    "doi": "10.1126/science.320.5879.1011a",
    "year": 2008,
@@ -1022,7 +1022,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Wulder2019current",
+   "bibtex_id": "Wulder2019current",
    "programme": "E",
    "doi": "10.1016/j.rse.2019.02.015",
    "year": 2019,
@@ -1032,7 +1032,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Zhu2014continuous",
+   "bibtex_id": "Zhu2014continuous",
    "programme": "E",
    "doi": "10.1016/j.rse.2014.01.011",
    "year": 2014,
@@ -1042,7 +1042,7 @@
    "checked_on": "2026-12-05"
   },
   {
-   "key": "Zhu2017change",
+   "bibtex_id": "Zhu2017change",
    "programme": "E",
    "doi": "10.1016/j.isprsjprs.2017.06.013",
    "year": 2017,
