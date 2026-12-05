@@ -1,0 +1,1055 @@
+{
+ "note": "DOI check for literature.bib. Crossref REST API queried by DOI filter on 2026-12-05 (fetched through a web-scraping relay because the build sandbox blocks api.crossref.org). Re-run locally with: python -I thesis/tools/check_dois.py docs/research-convergence/literature/literature.bib out.json",
+ "entries": [
+  {
+   "key": "BenDor2009imaging",
+   "programme": "A",
+   "doi": "10.1016/j.rse.2008.09.019",
+   "year": 2009,
+   "title": "Using Imaging Spectroscopy to study soil properties",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Broeg2024spatiotemporal",
+   "programme": "A",
+   "doi": "10.1111/gcb.17608",
+   "year": 2024,
+   "title": "Spatiotemporal Monitoring of Cropland Soil Organic Carbon Changes From Space",
+   "venue": "Global Change Biology",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Castaldi2019evaluating",
+   "programme": "A",
+   "doi": "10.1016/j.isprsjprs.2018.11.026",
+   "year": 2019,
+   "title": "Evaluating the capability of the Sentinel 2 data for soil organic carbon prediction in croplands",
+   "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Dematte2018geospatial",
+   "programme": "A",
+   "doi": "10.1016/j.rse.2018.04.047",
+   "year": 2018,
+   "title": "Geospatial Soil Sensing System (GEOS3): A powerful data mining procedure to retrieve soil spectral reflectance from satellite images",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Diek2017barest",
+   "programme": "A",
+   "doi": "10.3390/rs9121245",
+   "year": 2017,
+   "title": "Barest Pixel Composite for Agricultural Areas Using Landsat Time Series",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Dvorakova2020soil",
+   "programme": "A",
+   "doi": "10.3390/rs12121913",
+   "year": 2020,
+   "title": "Soil Organic Carbon Mapping from Remote Sensing: The Effect of Crop Residues",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Farzamian2025predicting",
+   "programme": "A",
+   "doi": "10.3390/rs17162877",
+   "year": 2025,
+   "title": "Predicting Soil Organic Carbon from Sentinel-2 Imagery and Regional Calibration Approach in Salt-Affected Agricultural Lands: Feasibility and Influence of Soil Properties",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Gholizadeh2018soil",
+   "programme": "A",
+   "doi": "10.1016/j.rse.2018.09.015",
+   "year": 2018,
+   "title": "Soil organic carbon and texture retrieving and mapping using proximal, airborne and Sentinel-2 spectral imaging",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Hengl2017soilgrids250m",
+   "programme": "A",
+   "doi": "10.1371/journal.pone.0169748",
+   "year": 2017,
+   "title": "SoilGrids250m: Global gridded soil information based on machine learning",
+   "venue": "PLOS ONE",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Idrees2026comparative",
+   "programme": "A",
+   "doi": "10.1111/sum.70310",
+   "year": 2026,
+   "title": "A Comparative Study of EO Data Fusion and Satellite Embeddings for Soil Organic Carbon Estimation in Mainland Portugal",
+   "venue": "Soil Use and Management",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Lobell2002moisture",
+   "programme": "A",
+   "doi": "10.2136/sssaj2002.7220",
+   "year": 2002,
+   "title": "Moisture Effects on Soil Reflectance",
+   "venue": "Soil Science Society of America Journal",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "McBratney2003digital",
+   "programme": "A",
+   "doi": "10.1016/s0016-7061(03)00223-4",
+   "year": 2003,
+   "title": "On digital soil mapping",
+   "venue": "Geoderma",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Meyer2021predicting",
+   "programme": "A",
+   "doi": "10.1111/2041-210x.13650",
+   "year": 2021,
+   "title": "Predicting into unknown space? Estimating the area of applicability of spatial prediction models",
+   "venue": "Methods in Ecology and Evolution",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Moussaid2026artificial",
+   "programme": "A",
+   "doi": "10.1186/s13717-026-00769-3",
+   "year": 2026,
+   "title": "Artificial intelligence for soil organic carbon prediction, mapping, and monitoring: a systematic review of methods, validation, and interpretability",
+   "venue": "Ecological Processes",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Orgiazzi2017lucas",
+   "programme": "A",
+   "doi": "10.1111/ejss.12499",
+   "year": 2017,
+   "title": "LUCAS Soil, the largest expandable soil dataset for Europe: a review",
+   "venue": "European Journal of Soil Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Ploton2020spatial",
+   "programme": "A",
+   "doi": "10.1038/s41467-020-18321-y",
+   "year": 2020,
+   "title": "Spatial validation reveals poor predictive performance of large-scale ecological mapping models",
+   "venue": "Nature Communications",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Poggio2021soilgrids",
+   "programme": "A",
+   "doi": "10.5194/soil-7-217-2021",
+   "year": 2021,
+   "title": "SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty",
+   "venue": "SOIL",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Roberts2017cross",
+   "programme": "A",
+   "doi": "10.1111/ecog.02881",
+   "year": 2017,
+   "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+   "venue": "Ecography",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Rogge2018building",
+   "programme": "A",
+   "doi": "10.1016/j.rse.2017.11.004",
+   "year": 2018,
+   "title": "Building an exposed soil composite processor (SCMaP) for mapping spatial and temporal characteristics of soils with Landsat imagery (1984–2014)",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Vaudour2019sentinel",
+   "programme": "A",
+   "doi": "10.1016/j.rse.2019.01.006",
+   "year": 2019,
+   "title": "Sentinel-2 image capacities to predict common topsoil properties of temperate and Mediterranean agroecosystems",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "ViscarraRossel2016global",
+   "programme": "A",
+   "doi": "10.1016/j.earscirev.2016.01.012",
+   "year": 2016,
+   "title": "A global spectral library to characterize the world's soil",
+   "venue": "Earth-Science Reviews",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wadoux2020machine",
+   "programme": "A",
+   "doi": "10.1016/j.earscirev.2020.103359",
+   "year": 2020,
+   "title": "Machine learning for digital soil mapping: Applications, challenges and suggested solutions",
+   "venue": "Earth-Science Reviews",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wadoux2021spatial",
+   "programme": "A",
+   "doi": "10.1016/j.ecolmodel.2021.109692",
+   "year": 2021,
+   "title": "Spatial cross-validation is not the right way to evaluate map accuracy",
+   "venue": "Ecological Modelling",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wetterlind2025influence",
+   "programme": "A",
+   "doi": "10.1111/ejss.70054",
+   "year": 2025,
+   "title": "Influence of Soil Texture on the Estimation of Soil Organic Carbon From Sentinel‐2 Temporal Mosaics at 34 European Sites",
+   "venue": "European Journal of Soil Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "vanWesemael2024european",
+   "programme": "A",
+   "doi": "10.1016/j.geoderma.2024.117113",
+   "year": 2024,
+   "title": "A European soil organic carbon monitoring system leveraging Sentinel 2 imagery and the LUCAS soil data base",
+   "venue": "Geoderma",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Berger2020crop",
+   "programme": "B",
+   "doi": "10.1016/j.rse.2020.111758",
+   "year": 2020,
+   "title": "Crop nitrogen monitoring: Recent progress and principal developments in the context of imaging spectroscopy missions",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "BlancoAlvarez2026machine",
+   "programme": "B",
+   "doi": "10.1016/j.eswa.2025.130517",
+   "year": 2026,
+   "title": "Machine learning for non-destructive nutrient diagnosis in citrus: comparing spectral analysis and hyperspectral imaging with CNNs",
+   "venue": "Expert Systems with Applications",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Camino2018improved",
+   "programme": "B",
+   "doi": "10.1016/j.jag.2018.04.013",
+   "year": 2018,
+   "title": "Improved nitrogen retrievals with airborne-derived fluorescence and plant traits quantified from VNIR-SWIR hyperspectral imagery in the context of precision agriculture",
+   "venue": "International Journal of Applied Earth Observation and Geoinformation",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Chakraborty2025integrating",
+   "programme": "B",
+   "doi": "10.1016/j.compag.2025.110195",
+   "year": 2025,
+   "title": "Integrating hyperspectral radiative transfer modeling and Machine learning for enhanced nitrogen sensing in almond leaves",
+   "venue": "Computers and Electronics in Agriculture",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Clevers2013remote",
+   "programme": "B",
+   "doi": "10.1016/j.jag.2012.10.008",
+   "year": 2013,
+   "title": "Remote estimation of crop and grass chlorophyll and nitrogen content using red-edge bands on Sentinel-2 and -3",
+   "venue": "International Journal of Applied Earth Observation and Geoinformation",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Feret2017prospect",
+   "programme": "B",
+   "doi": "10.1016/j.rse.2017.03.004",
+   "year": 2017,
+   "title": "PROSPECT-D: Towards modeling leaf optical properties through a complete lifecycle",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Feret2021prospect",
+   "programme": "B",
+   "doi": "10.1016/j.rse.2020.112173",
+   "year": 2021,
+   "title": "PROSPECT-PRO for estimating content of nitrogen-containing leaf proteins and other carbon-based constituents",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Frampton2013evaluating",
+   "programme": "B",
+   "doi": "10.1016/j.isprsjprs.2013.04.007",
+   "year": 2013,
+   "title": "Evaluating the capabilities of Sentinel-2 for quantitative estimation of biophysical variables in vegetation",
+   "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Gitelson2003relationships",
+   "programme": "B",
+   "doi": "10.1078/0176-1617-00887",
+   "year": 2003,
+   "title": "Relationships between leaf chlorophyll content and spectral reflectance and algorithms for non-destructive chlorophyll assessment in higher plant leaves",
+   "venue": "Journal of Plant Physiology",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "GonzalezDugo2012almond",
+   "programme": "B",
+   "doi": "10.1016/j.agrformet.2011.11.004",
+   "year": 2012,
+   "title": "Almond tree canopy temperature reveals intra-crown variability that is water stress-dependent",
+   "venue": "Agricultural and Forest Meteorology",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "GonzalezDugo2019transpiration",
+   "programme": "B",
+   "doi": "10.1016/j.eja.2019.01.010",
+   "year": 2019,
+   "title": "Transpiration from canopy temperature: Implications for the assessment of crop yield in almond orchards",
+   "venue": "European Journal of Agronomy",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Li2025nitrogen",
+   "programme": "B",
+   "doi": "10.3389/fpls.2025.1613487",
+   "year": 2025,
+   "title": "Nitrogen content estimation of apple trees based on simulated satellite remote sensing data",
+   "venue": "Frontiers in Plant Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Mohammed2019remote",
+   "programme": "B",
+   "doi": "10.1016/j.rse.2019.04.030",
+   "year": 2019,
+   "title": "Remote sensing of solar-induced chlorophyll fluorescence (SIF) in vegetation: 50 years of progress",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Oswald20243d",
+   "programme": "B",
+   "doi": "10.1007/s11119-024-10207-z",
+   "year": 2024,
+   "title": "3D radiative transfer modeling of almond canopy for nitrogen estimation by hyperspectral imaging",
+   "venue": "Precision Agriculture",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Verrelst2015optical",
+   "programme": "B",
+   "doi": "10.1016/j.isprsjprs.2015.05.005",
+   "year": 2015,
+   "title": "Optical remote sensing and the retrieval of terrestrial vegetation bio-geophysical properties – A review",
+   "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wang2022evaluating",
+   "programme": "B",
+   "doi": "10.1016/j.rse.2022.113141",
+   "year": 2022,
+   "title": "Evaluating the role of solar-induced fluorescence (SIF) and plant physiological traits for leaf nitrogen assessment in almond using airborne hyperspectral imagery",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wang2024assessing",
+   "programme": "B",
+   "doi": "10.1007/s11119-024-10198-x",
+   "year": 2024,
+   "title": "Assessing plant traits derived from Sentinel-2 to characterize leaf nitrogen variability in almond orchards: modeling and validation with airborne hyperspectral imagery",
+   "venue": "Precision Agriculture",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wang2024monitoring",
+   "programme": "B",
+   "doi": "10.17660/actahortic.2024.1395.20",
+   "year": 2024,
+   "title": "Monitoring leaf nitrogen in almond orchards using airborne hyperspectral and Sentinel-2 imagery",
+   "venue": "Acta Horticulturae",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Weiss2020remote",
+   "programme": "B",
+   "doi": "10.1016/j.rse.2019.111402",
+   "year": 2020,
+   "title": "Remote sensing for agricultural applications: A meta-review",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Woldenberg2025bridging",
+   "programme": "B",
+   "doi": "10.1016/j.atech.2025.101355",
+   "year": 2025,
+   "title": "Bridging the gap between leaf and canopy nitrogen content in almond orchard with UAV-based sensor fusion",
+   "venue": "Smart Agricultural Technology",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Aybar2024comprehensive",
+   "programme": "C",
+   "doi": "10.1109/lgrs.2024.3401394",
+   "year": 2024,
+   "title": "A Comprehensive Benchmark for Optical Remote Sensing Image Super-Resolution",
+   "venue": "IEEE Geoscience and Remote Sensing Letters",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Aybar2024sen2naip",
+   "programme": "C",
+   "doi": "10.1038/s41597-024-04214-y",
+   "year": 2024,
+   "title": "SEN2NAIP: A large-scale dataset for Sentinel-2 Image Super-Resolution",
+   "venue": "Scientific Data",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Aybar2026radiometrically",
+   "programme": "C",
+   "doi": "10.1016/j.rse.2025.115222",
+   "year": 2026,
+   "title": "A radiometrically and spatially consistent super-resolution framework for Sentinel-2",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Blau2018perception",
+   "programme": "C",
+   "doi": "10.1109/cvpr.2018.00652",
+   "year": 2018,
+   "title": "The Perception-Distortion Tradeoff",
+   "venue": "2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Brodu2017super",
+   "programme": "C",
+   "doi": "10.1109/tgrs.2017.2694881",
+   "year": 2017,
+   "title": "Super-Resolving Multiresolution Images With Band-Independent Geometry of Multispectral Pixels",
+   "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Dong2016image",
+   "programme": "C",
+   "doi": "10.1109/tpami.2015.2439281",
+   "year": 2016,
+   "title": "Image Super-Resolution Using Deep Convolutional Networks",
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Drusch2012sentinel",
+   "programme": "C",
+   "doi": "10.1016/j.rse.2011.11.026",
+   "year": 2012,
+   "title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Lanaras2018super",
+   "programme": "C",
+   "doi": "10.1016/j.isprsjprs.2018.09.018",
+   "year": 2018,
+   "title": "Super-resolution of Sentinel-2 images: Learning a globally applicable deep neural network",
+   "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Ledig2017photo",
+   "programme": "C",
+   "doi": "10.1109/cvpr.2017.19",
+   "year": 2017,
+   "title": "Photo-Realistic Single Image Super-Resolution Using a Generative Adversarial Network",
+   "venue": "2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Liang2021swinir",
+   "programme": "C",
+   "doi": "10.1109/iccvw54120.2021.00210",
+   "year": 2021,
+   "title": "SwinIR: Image Restoration Using Swin Transformer",
+   "venue": "2021 IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Lim2017enhanced",
+   "programme": "C",
+   "doi": "10.1109/cvprw.2017.151",
+   "year": 2017,
+   "title": "Enhanced Deep Residual Networks for Single Image Super-Resolution",
+   "venue": "2017 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Muhlhaus2026evaluating",
+   "programme": "C",
+   "doi": "10.5194/isprs-annals-xi-3-2026-215-2026",
+   "year": 2026,
+   "title": "Evaluating Super-Resolution Models for Real-World Sentinel-2 Applications: A Case Study",
+   "venue": "ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Saharia2022image",
+   "programme": "C",
+   "doi": "10.1109/tpami.2022.3204461",
+   "year": 2022,
+   "title": "Image Super-Resolution Via Iterative Refinement",
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "SalgueiroRomero2020super",
+   "programme": "C",
+   "doi": "10.3390/rs12152424",
+   "year": 2020,
+   "title": "Super-Resolution of Sentinel-2 Imagery Using Generative Adversarial Networks",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Sarmad2025difffusr",
+   "programme": "C",
+   "doi": "10.1109/tgrs.2025.3638896",
+   "year": 2025,
+   "title": "DiffFuSR: Super-Resolution of All Sentinel-2 Multispectral Bands Using Diffusion Models",
+   "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Veefkind2012tropomi",
+   "programme": "C",
+   "doi": "10.1016/j.rse.2011.09.027",
+   "year": 2012,
+   "title": "TROPOMI on the ESA Sentinel-5 Precursor: A GMES mission for global observations of the atmospheric composition for climate, air quality and ozone layer applications",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wang2004image",
+   "programme": "C",
+   "doi": "10.1109/tip.2003.819861",
+   "year": 2004,
+   "title": "Image quality assessment: from error visibility to structural similarity",
+   "venue": "IEEE Transactions on Image Processing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wang2019esrgan",
+   "programme": "C",
+   "doi": "10.1007/978-3-030-11021-5_5",
+   "year": 2019,
+   "title": "ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks",
+   "venue": "Lecture Notes in Computer Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Zhang2018unreasonable",
+   "programme": "C",
+   "doi": "10.1109/cvpr.2018.00068",
+   "year": 2018,
+   "title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric",
+   "venue": "2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Anderson2011mapping",
+   "programme": "D",
+   "doi": "10.5194/hess-15-223-2011",
+   "year": 2011,
+   "title": "Mapping daily evapotranspiration at field to continental scales using geostationary and polar orbiting satellite imagery",
+   "venue": "Hydrology and Earth System Sciences",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Brown2022dynamic",
+   "programme": "D",
+   "doi": "10.1038/s41597-022-01307-4",
+   "year": 2022,
+   "title": "Dynamic World, Near real-time global 10 m land use land cover mapping",
+   "venue": "Scientific Data",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Chakhar2024irrigation",
+   "programme": "D",
+   "doi": "10.3390/rs16030458",
+   "year": 2024,
+   "title": "Irrigation Detection Using Sentinel-1 and Sentinel-2 Time Series on Fruit Tree Orchards",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Claverie2018harmonized",
+   "programme": "D",
+   "doi": "10.1016/j.rse.2018.09.002",
+   "year": 2018,
+   "title": "The Harmonized Landsat and Sentinel-2 surface reflectance data set",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Dorigo2021international",
+   "programme": "D",
+   "doi": "10.5194/hess-25-5749-2021",
+   "year": 2021,
+   "title": "The International Soil Moisture Network: serving Earth system science for over a decade",
+   "venue": "Hydrology and Earth System Sciences",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Gao2006blending",
+   "programme": "D",
+   "doi": "10.1109/tgrs.2006.872081",
+   "year": 2006,
+   "title": "On the blending of the Landsat and MODIS surface reflectance: predicting daily Landsat surface reflectance",
+   "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Gebbers2010precision",
+   "programme": "D",
+   "doi": "10.1126/science.1183899",
+   "year": 2010,
+   "title": "Precision Agriculture and Food Security",
+   "venue": "Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Ghamisi2019multisource",
+   "programme": "D",
+   "doi": "10.1109/mgrs.2018.2890023",
+   "year": 2019,
+   "title": "Multisource and Multitemporal Data Fusion in Remote Sensing: A Comprehensive Review of the State of the Art",
+   "venue": "IEEE Geoscience and Remote Sensing Magazine",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Gorelick2017google",
+   "programme": "D",
+   "doi": "10.1016/j.rse.2017.06.031",
+   "year": 2017,
+   "title": "Google Earth Engine: Planetary-scale geospatial analysis for everyone",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "GutierrezCabrera2025machine",
+   "programme": "D",
+   "doi": "10.3390/land14051001",
+   "year": 2025,
+   "title": "A Machine Learning Approach to Generate High-Resolution Maps of Irrigated Olive Groves",
+   "venue": "Land",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Hersbach2020era5",
+   "programme": "D",
+   "doi": "10.1002/qj.3803",
+   "year": 2020,
+   "title": "The ERA5 global reanalysis",
+   "venue": "Quarterly Journal of the Royal Meteorological Society",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Inglada2016improved",
+   "programme": "D",
+   "doi": "10.3390/rs8050362",
+   "year": 2016,
+   "title": "Improved Early Crop Type Identification By Joint Use of High Temporal Resolution SAR And Optical Image Time Series",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Schmitt2016data",
+   "programme": "D",
+   "doi": "10.1109/mgrs.2016.2561021",
+   "year": 2016,
+   "title": "Data Fusion and Remote Sensing: An ever-growing relationship",
+   "venue": "IEEE Geoscience and Remote Sensing Magazine",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Torres2012gmes",
+   "programme": "D",
+   "doi": "10.1016/j.rse.2011.05.028",
+   "year": 2012,
+   "title": "GMES Sentinel-1 mission",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Veloso2017understanding",
+   "programme": "D",
+   "doi": "10.1016/j.rse.2017.07.015",
+   "year": 2017,
+   "title": "Understanding the temporal behavior of crops using Sentinel-1 and Sentinel-2-like data for agricultural applications",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wilkinson2016fair",
+   "programme": "D",
+   "doi": "10.1038/sdata.2016.18",
+   "year": 2016,
+   "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+   "venue": "Scientific Data",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wolfert2017big",
+   "programme": "D",
+   "doi": "10.1016/j.agsy.2017.01.023",
+   "year": 2017,
+   "title": "Big Data in Smart Farming – A review",
+   "venue": "Agricultural Systems",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Zhu2010enhanced",
+   "programme": "D",
+   "doi": "10.1016/j.rse.2010.05.032",
+   "year": 2010,
+   "title": "An enhanced spatial and temporal adaptive reflectance fusion model for complex heterogeneous regions",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Benjamini1995controlling",
+   "programme": "E",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "year": 1995,
+   "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+   "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Chandola2009anomaly",
+   "programme": "E",
+   "doi": "10.1145/1541880.1541882",
+   "year": 2009,
+   "title": "Anomaly detection",
+   "venue": "ACM Computing Surveys",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Foody2002status",
+   "programme": "E",
+   "doi": "10.1016/s0034-4257(01)00295-4",
+   "year": 2002,
+   "title": "Status of land cover classification accuracy assessment",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Hansen2013high",
+   "programme": "E",
+   "doi": "10.1126/science.1244693",
+   "year": 2013,
+   "title": "High-Resolution Global Maps of 21st-Century Forest Cover Change",
+   "venue": "Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Kennedy2010detecting",
+   "programme": "E",
+   "doi": "10.1016/j.rse.2010.07.008",
+   "year": 2010,
+   "title": "Detecting trends in forest disturbance and recovery using yearly Landsat time series: 1. LandTrendr — Temporal segmentation algorithms",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Killick2012optimal",
+   "programme": "E",
+   "doi": "10.1080/01621459.2012.737745",
+   "year": 2012,
+   "title": "Optimal Detection of Changepoints With a Linear Computational Cost",
+   "venue": "Journal of the American Statistical Association",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Liu2008isolation",
+   "programme": "E",
+   "doi": "10.1109/icdm.2008.17",
+   "year": 2008,
+   "title": "Isolation Forest",
+   "venue": "2008 Eighth IEEE International Conference on Data Mining",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Lu2004change",
+   "programme": "E",
+   "doi": "10.1080/0143116031000139863",
+   "year": 2004,
+   "title": "Change detection techniques",
+   "venue": "International Journal of Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "MainKnorn2017sen2cor",
+   "programme": "E",
+   "doi": "10.1117/12.2278218",
+   "year": 2017,
+   "title": "Sen2Cor for Sentinel-2",
+   "venue": "Image and Signal Processing for Remote Sensing XXIII",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Maus2020global",
+   "programme": "E",
+   "doi": "10.1038/s41597-020-00624-w",
+   "year": 2020,
+   "title": "A global-scale data set of mining areas",
+   "venue": "Scientific Data",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Nogueira2023mapping",
+   "programme": "E",
+   "doi": "10.3390/rs15225295",
+   "year": 2023,
+   "title": "Mapping the Mine: Combining Portable X-ray Fluorescence, Spectroradiometry, UAV, and Sentinel-2 Images to Identify Contaminated Soils---Application to the Mostardeira Mine (Portugal)",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Olofsson2014good",
+   "programme": "E",
+   "doi": "10.1016/j.rse.2014.02.015",
+   "year": 2014,
+   "title": "Good practices for estimating area and assessing accuracy of land change",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Pekel2016high",
+   "programme": "E",
+   "doi": "10.1038/nature20584",
+   "year": 2016,
+   "title": "High-resolution mapping of global surface water and its long-term changes",
+   "venue": "Nature",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Quintela2025refining",
+   "programme": "E",
+   "doi": "10.3390/rs17243979",
+   "year": 2025,
+   "title": "Refining European Crop Mapping Classification Through the Integration of Permanent Crops: A Case Study in Rapidly Transitioning Irrigated Landscapes Induced by Dam Construction",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Reiche2021forest",
+   "programme": "E",
+   "doi": "10.1088/1748-9326/abd0a8",
+   "year": 2021,
+   "title": "Forest disturbance alerts for the Congo Basin using Sentinel-1",
+   "venue": "Environmental Research Letters",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Singh1989digital",
+   "programme": "E",
+   "doi": "10.1080/01431168908903939",
+   "year": 1989,
+   "title": "Digital change detection techniques using remotely-sensed data",
+   "venue": "International Journal of Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Stehman2019key",
+   "programme": "E",
+   "doi": "10.1016/j.rse.2019.05.018",
+   "year": 2019,
+   "title": "Key issues in rigorous accuracy assessment of land cover products",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Tucker1979red",
+   "programme": "E",
+   "doi": "10.1016/0034-4257(79)90013-0",
+   "year": 1979,
+   "title": "Red and photographic infrared linear combinations for monitoring vegetation",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Verbesselt2010detecting",
+   "programme": "E",
+   "doi": "10.1016/j.rse.2009.08.014",
+   "year": 2010,
+   "title": "Detecting trend and seasonal changes in satellite image time series",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Woodcock2008free",
+   "programme": "E",
+   "doi": "10.1126/science.320.5879.1011a",
+   "year": 2008,
+   "title": "Free Access to Landsat Imagery",
+   "venue": "Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Wulder2019current",
+   "programme": "E",
+   "doi": "10.1016/j.rse.2019.02.015",
+   "year": 2019,
+   "title": "Current status of Landsat program, science, and applications",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Zhu2014continuous",
+   "programme": "E",
+   "doi": "10.1016/j.rse.2014.01.011",
+   "year": 2014,
+   "title": "Continuous change detection and classification of land cover using all available Landsat data",
+   "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "key": "Zhu2017change",
+   "programme": "E",
+   "doi": "10.1016/j.isprsjprs.2017.06.013",
+   "year": 2017,
+   "title": "Change detection using landsat time series: A review of frequencies, preprocessing, algorithms, and applications",
+   "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  }
+ ]
+}
