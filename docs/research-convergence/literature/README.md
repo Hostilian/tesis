@@ -10,11 +10,13 @@ Started 5 December 2026. This folder is the reading list and annotated bibliogra
 | [B-almond-nitrogen.md](B-almond-nitrogen.md) | B — almond nitrogen | 20 |
 | [C-super-resolution.md](C-super-resolution.md) | C — super-resolution | 19 |
 | [D-multisensor.md](D-multisensor.md) | D — multi-sensor intelligence | 18 |
-| [E-change-detection.md](E-change-detection.md) | E — change detection | 23 |
-| [literature.bib](literature.bib) | all | 105 BibTeX entries |
+| [E-change-detection.md](E-change-detection.md) | E — change detection | 23 (+4 in notes/E) |
+| [literature.bib](literature.bib) | all | 109 BibTeX entries |
+| [notes/](notes/) | A–E | Full-text reading notes, 5 Dec 2026 |
+| [GAP-ANALYSIS.md](GAP-ANALYSIS.md) | all | Where the thesis can still be original |
 | [crossref_check.json](crossref_check.json) | all | DOI check record |
 
-The 105 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 87 are new.
+The 109 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 91 are new. Four (Morgado 2022, Navarro 2022, Murteira 2024, Pereira 2021) were added with the full-text notes.
 
 ## Boundary (CZU Rector's Directive 7/2026, Art. 6(4)–(7))
 
@@ -26,7 +28,7 @@ The 105 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a
 ## How the sources were checked
 
 1. Candidates came from the existing P01–P19 list, the classic papers in each field, and web searches for Portuguese and Iberian studies.
-2. Each DOI was looked up in the Crossref REST API on 5 December 2026. All 105 resolved. Titles, authors, volumes and pages in `literature.bib` are copied from the Crossref record, not typed from memory.
+2. Each DOI was looked up in the Crossref REST API on 5 December 2026. All 109 resolved. Titles, authors, volumes and pages in `literature.bib` are copied from the Crossref record, not typed from memory.
 3. To repeat the check on your own machine:
    `python -I thesis/tools/check_dois.py docs/research-convergence/literature/literature.bib out.json`
 4. `literature.bib` is kept separate from `thesis/latex/references.bib`. Move an entry into the thesis file only after it has been read and is actually cited.
