@@ -6,8 +6,8 @@ Prepared 5 December 2026. Covers every task in [ledger.json](../ledger.json): 45
 
 | Status | Tasks |
 |---|---|
-| Literature part done | 43 |
-| Partly done | 21 |
+| Literature part done | 44 |
+| Partly done | 20 |
 | Literature still to do | 2 |
 | Blocked on data or experiments | 12 |
 | Eren's own task (private, learning or outward action) | 22 |
@@ -75,7 +75,7 @@ Under the CZU rule (Directive 7/2026, Art. 6), only the first three rows are wor
 | W-A-08 | Document researchers' methodological choices; distinguish evidence from inference | Literature part done | Notes A–E record each paper's design choices and stated limits. |
 | W-A-09 | Find negative results and contradictory evidence | Literature part done | Negative results: Broeg decade-scale change; Mühlhaus diffusion worse than bicubic; Chakhar irrigated recall; Quintela 5 % training. |
 | W-A-10 | Build DOI, BibTeX and publication databases | Literature part done | literature.bib (118 entries) and crossref_check.json. |
-| W-A-11 | Create a claim-to-source evidence matrix | Partly done | Claim locators in notes A–E; ledger.json holds 9 claims. A single claim matrix file is not yet built. |
+| W-A-11 | Create a claim-to-source evidence matrix | Literature part done | CLAIM-MATRIX.md: 23 claims with source, locator, basis and limit, plus CL01–CL09 in ledger.json. |
 | W-A-12 | Implement interactive citation network | Not a literature task | Interactive web feature (W-E), not literature. |
 | W-B-01 | Master descriptive statistics and probability | Eren's own task (private, learning or outward action) | Learning task for Eren. Reading: A list §5, E list §2 and §4. |
 | W-B-02 | Understand Pearson r, squared correlation and predictive R² | Eren's own task (private, learning or outward action) | Learning task. Reading: Wadoux2021spatial, Roberts2017cross. |

@@ -14,6 +14,7 @@ Started 5 December 2026. This folder is the reading list and annotated bibliogra
 | [literature.bib](literature.bib) | all | 118 BibTeX entries |
 | [notes/](notes/) | A–E, W | Full-text reading notes, citation network, dataset and group notes |
 | [TASK-STATUS.md](TASK-STATUS.md) | all | Literature status of all 138 research-plan tasks |
+| [CLAIM-MATRIX.md](CLAIM-MATRIX.md) | all | 23 claims with source, page or section, and limit |
 | [GAP-ANALYSIS.md](GAP-ANALYSIS.md) | all | Where the thesis can still be original |
 | [crossref_check.json](crossref_check.json) | all | DOI check record |
 
