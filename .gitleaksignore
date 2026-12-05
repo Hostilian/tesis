@@ -1,0 +1,44 @@
+# Gitleaks false positives (generic-api-key) in commit 9a3d558, PR #65.
+# Each fingerprint is a BibTeX citation id that sat under a JSON field named after the word "key" in crossref_check.json.
+# The field was renamed to bibtex_id in cd74ce0, so new commits do not trigger it.
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:1005
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:1035
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:105
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:135
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:145
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:15
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:195
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:205
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:235
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:245
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:25
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:275
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:285
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:325
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:335
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:345
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:355
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:395
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:445
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:455
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:465
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:485
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:5
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:515
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:565
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:605
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:635
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:665
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:675
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:685
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:695
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:705
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:75
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:755
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:795
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:805
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:875
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:905
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:955
+9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:985
+f9d56ba2d9dea7d933bbe8bdd959b29802f9ac8a:.gitleaksignore:generic-api-key:2
