@@ -2,6 +2,16 @@
  "note": "DOI check for literature.bib. Crossref REST API queried by DOI filter on 2026-12-05 (fetched through a web-scraping relay because the build sandbox blocks api.crossref.org). Re-run locally with: python -I thesis/tools/check_dois.py docs/research-convergence/literature/literature.bib out.json",
  "entries": [
   {
+   "bibtex_id": "Batjes2024providing",
+   "programme": "A",
+   "doi": "10.5194/essd-16-4735-2024",
+   "year": 2024,
+   "title": "Providing quality-assessed and standardised soil data to support global mapping and modelling (WoSIS snapshot 2023)",
+   "venue": "Earth System Science Data",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
    "bibtex_id": "BenDor2009imaging",
    "programme": "A",
    "doi": "10.1016/j.rse.2008.09.019",
@@ -252,6 +262,16 @@
    "checked_on": "2026-12-05"
   },
   {
+   "bibtex_id": "Bellvert2021remote",
+   "programme": "B",
+   "doi": "10.3389/fpls.2021.608967",
+   "year": 2021,
+   "title": "Remote Sensing Energy Balance Model for the Assessment of Crop Evapotranspiration and Water Status in an Almond Rootstock Collection",
+   "venue": "Frontiers in Plant Science",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
    "bibtex_id": "Berger2020crop",
    "programme": "B",
    "doi": "10.1016/j.rse.2020.111758",
@@ -362,6 +382,16 @@
    "checked_on": "2026-12-05"
   },
   {
+   "bibtex_id": "Guimaraes2024remote",
+   "programme": "B",
+   "doi": "10.3390/app14051749",
+   "year": 2024,
+   "title": "Remote Sensing Applications in Almond Orchards: A Comprehensive Systematic Review of Current Insights, Research Gaps, and Future Prospects",
+   "venue": "Applied Sciences",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
    "bibtex_id": "Li2025nitrogen",
    "programme": "B",
    "doi": "10.3389/fpls.2025.1613487",
@@ -392,12 +422,42 @@
    "checked_on": "2026-12-05"
   },
   {
+   "bibtex_id": "SanchezVirosta2025remote",
+   "programme": "B",
+   "doi": "10.1007/s11119-025-10290-w",
+   "year": 2025,
+   "title": "Remote and proximal sensing assessment of water status and its correlation with yield on almond orchards in Southeast Spain",
+   "venue": "Precision Agriculture",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
    "bibtex_id": "Verrelst2015optical",
    "programme": "B",
    "doi": "10.1016/j.isprsjprs.2015.05.005",
    "year": 2015,
    "title": "Optical remote sensing and the retrieval of terrestrial vegetation bio-geophysical properties – A review",
    "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "bibtex_id": "Verrelst2026retrieval",
+   "programme": "B",
+   "doi": "10.3390/rs18183093",
+   "year": 2026,
+   "title": "Retrieval of Vegetation Nitrogen from Hyperspectral Remote Sensing: A Critical Review of Recent Methodological Advances",
+   "venue": "Remote Sensing",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "bibtex_id": "VishwanathHarish2026impact",
+   "programme": "B",
+   "doi": "10.5194/isprs-archives-xlix-b3-2026-1157-2026",
+   "year": 2026,
+   "title": "Impact of Spectral Resolution on SIF Quantification for Explaining Almond Yield Variability",
+   "venue": "The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
    "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
    "checked_on": "2026-12-05"
   },
@@ -447,6 +507,16 @@
    "doi": "10.1016/j.atech.2025.101355",
    "year": 2025,
    "title": "Bridging the gap between leaf and canopy nitrogen content in almond orchard with UAV-based sensor fusion",
+   "venue": "Smart Agricultural Technology",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "bibtex_id": "Yu2025uav",
+   "programme": "B",
+   "doi": "10.1016/j.atech.2025.101507",
+   "year": 2025,
+   "title": "UAV hyperspectral remote sensing for crop nitrogen monitoring: progress, challenges, and perspectives",
    "venue": "Smart Agricultural Technology",
    "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
    "checked_on": "2026-12-05"
@@ -678,6 +748,26 @@
    "year": 2018,
    "title": "The Harmonized Landsat and Sentinel-2 surface reflectance data set",
    "venue": "Remote Sensing of Environment",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "bibtex_id": "Comincioli2025towards",
+   "programme": "D",
+   "doi": "10.1111/apce.70002",
+   "year": 2025,
+   "title": "Towards sustainable climate-smart agriculture: A cost–benefit analysis of a modernized irrigation district in Spain",
+   "venue": "Annals of Public and Cooperative Economics",
+   "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "bibtex_id": "Decorte2024missing",
+   "programme": "D",
+   "doi": "10.3390/s24082416",
+   "year": 2024,
+   "title": "Missing Value Imputation of Wireless Sensor Data for Environmental Monitoring",
+   "venue": "Sensors",
    "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
    "checked_on": "2026-12-05"
   },
