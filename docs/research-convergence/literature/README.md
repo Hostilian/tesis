@@ -10,11 +10,15 @@ Started 5 December 2026. This folder is the reading list and annotated bibliogra
 | [B-almond-nitrogen.md](B-almond-nitrogen.md) | B — almond nitrogen | 20 |
 | [C-super-resolution.md](C-super-resolution.md) | C — super-resolution | 19 |
 | [D-multisensor.md](D-multisensor.md) | D — multi-sensor intelligence | 18 |
-| [E-change-detection.md](E-change-detection.md) | E — change detection | 23 |
-| [literature.bib](literature.bib) | all | 105 BibTeX entries |
+| [E-change-detection.md](E-change-detection.md) | E — change detection | 23 (+4 in notes/E) |
+| [literature.bib](literature.bib) | all | 118 BibTeX entries |
+| [notes/](notes/) | A–E, W | Full-text reading notes, citation network, dataset and group notes |
+| [TASK-STATUS.md](TASK-STATUS.md) | all | Literature status of all 138 research-plan tasks |
+| [CLAIM-MATRIX.md](CLAIM-MATRIX.md) | all | 23 claims with source, page or section, and limit |
+| [GAP-ANALYSIS.md](GAP-ANALYSIS.md) | all | Where the thesis can still be original |
 | [crossref_check.json](crossref_check.json) | all | DOI check record |
 
-The 105 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 87 are new.
+The 118 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 100 are new; 13 of them were added with the full-text notes, the citation network and the task sweep.
 
 ## Boundary (CZU Rector's Directive 7/2026, Art. 6(4)–(7))
 
@@ -26,7 +30,7 @@ The 105 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a
 ## How the sources were checked
 
 1. Candidates came from the existing P01–P19 list, the classic papers in each field, and web searches for Portuguese and Iberian studies.
-2. Each DOI was looked up in the Crossref REST API on 5 December 2026. All 105 resolved. Titles, authors, volumes and pages in `literature.bib` are copied from the Crossref record, not typed from memory.
+2. Each DOI was looked up in the Crossref REST API on 5 December 2026. All 118 resolved. Titles, authors, volumes and pages in `literature.bib` are copied from the Crossref record, not typed from memory.
 3. To repeat the check on your own machine:
    `python -I thesis/tools/check_dois.py docs/research-convergence/literature/literature.bib out.json`
 4. `literature.bib` is kept separate from `thesis/latex/references.bib`. Move an entry into the thesis file only after it has been read and is actually cited.
