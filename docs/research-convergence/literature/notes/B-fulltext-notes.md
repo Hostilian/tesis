@@ -175,3 +175,18 @@ Read 6 Dec 2026 in full text (HTML) through CZU access. Basis: FT. [doi:10.1016/
   - Queirós et al. (2026), *Acta Hort.* 1457, on Soleta and Lauranne at super high density.
   - Arroyo et al. (2022), *Span. J. Agric. Res.* 20, e0901, which has a BBCH phenology record for Lauranne and four other cultivars in the Guadalquivir valley (open access; only the abstract has been read so far).
   - Grower records.
+
+## B10. Arroyo, Herencia & Capote (2022), Span. J. Agric. Res. 20, e0901: almond flowering in the Guadalquivir valley (B-07)
+
+Read 6 Dec 2026 in full text (open-access PDF). Basis: FT. [doi:10.5424/sjar/2022203-18828](https://doi.org/10.5424/sjar/2022203-18828).
+
+- **Site and design:** irrigated almond in the Guadalquivir valley, Andalusia. Five cultivars ('Carreró', 'Marta', 'Lauranne', 'Marcona', 'Guara') under organic and conventional management, observed 2018–2021.
+- **Method:** flowering recorded on the BBCH scale as first open flowers, full flowering (more than 50 % open) and all petals fallen, on two trees per cultivar, replicate and management (Hack et al. 1992; Sakar et al. 2019).
+- **Findings stated in the text:**
+  - The onset of flowering moved earlier by 12 days (conventional) and 13 days (organic) between 2018 and 2021.
+  - Mean temperature from 15 Jan to 15 Mar rose by 2.98 °C over the same years, and chilling hours fell each year.
+  - Flowering lasted on average 19 days under conventional management and 15 days under organic.
+  - 'Carreró' and 'Marcona' flowered earliest.
+- **Figure 2 values (to check against the PDF):** the parsed chart values for 2018 run from about 42 to 69. For 'Lauranne' they read 59.5 → 69. They are probably day of year, which would put Lauranne's 2018 flowering in late February to about 10 March. The axis was not readable in the text extraction, so **check the figure before using any date.**
+- **For B-07:** this is the nearest published BBCH flowering record for cultivars that are also planted in Alentejo. It is southern Spain, not Alentejo, and the dates move by up to two weeks between years. Any Sentinel-2 date choice built on it should allow a window of several weeks.
+- The paper's reference list adds **Sakar et al. (2019)**, a BBCH codification of almond phenology: *Scientia Horticulturae* 247, 224–234, [doi:10.1016/j.scienta.2018.12.024](https://doi.org/10.1016/j.scienta.2018.12.024). It defines the growth stages that a sampling calendar would use.
