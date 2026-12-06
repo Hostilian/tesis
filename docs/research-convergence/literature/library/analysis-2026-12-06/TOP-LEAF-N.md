@@ -8,7 +8,7 @@ Target for the goal: r ≥ 0.8 for almond leaf N with Sentinel-2. Almost all val
 
 | # | Paper (file) | Crop | Sensor / resolution | Target | n | Validation | Metric and value (page) | Caveat |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Wang 2024, almond orchard leaf N (B_Wang2024monitoring) | almond | Sentinel-2 bands resampled to 10 m; airborne hyperspectral at 0.4 m | leaf N concentration (%) | 15 | LOOCV | Sentinel-2 model 2020: r² 0.79, RMSE 0.08% (p5); 2021: r² 0.72, RMSE 0.12% (p5); two-year combined: r² 0.82, RMSE 0.09% (p5); airborne: r² 0.91, RMSE 0.05% (p5) | Small n. LOOCV only. Sentinel-2 values are the closest match to the goal |
+| 1 | Wang 2024, almond orchard leaf N (B_Wang2024monitoring) | almond | Sentinel-2 bands resampled to 10 m; airborne hyperspectral at 0.4 m | leaf N concentration (%) | 15 plots (4 trees, 100 leaves each; one orchard) (p3) | LOOCV (p4) | Sentinel-2 model 2020: r² 0.79, RMSE 0.08% (p5); 2021: r² 0.72, RMSE 0.12% (p5); two-year combined: r² 0.82, RMSE 0.09% (p5); airborne: r² 0.91, RMSE 0.05% (p5) | Small n (15 plots in one orchard). LOOCV only. Sentinel-2 values are the closest match to the goal |
 | 2 | Li 2025, canopy N content, apple (B_Li2025nitrogen) | apple (Red Fuji) | simulated Landsat-8, Sentinel-2 and GF-6 bands from ASD spectra | canopy leaf N content (mg/g) | 100 | random hold-out per phenological period (60/40) | average r² 0.81, RMSE 0.15 for training sets (p1); average r² 0.61, RMSE 0.23 for validation sets (p1) | The 0.81 is a training value. Validation is 0.61. Simulated satellite bands, not real imagery |
 | 3 | Almond canopy N, hyperspectral drone (s11119-024-10207-z) | almond | Pika L hyperspectral camera, drone at 100 m AGL; Planet used only for NDVI stratification | canopy leaf N (%, Kjeldahl) | 107 trees | repeated 20-fold CV (50 repeats) | elastic-net r² 0.250, lasso r² 0.249 (p15) | Best model r² is 0.25. This is the most direct almond evidence and it is weak. Drone, not satellite |
 | 4 | Camino 2018, wheat N from airborne SIF (B_Camino2018improved) | wheat | airborne VNIR-SWIR hyperspectral, 0.2 m | leaf N (Kjeldahl) | see extraction | LOOCV | r² 0.77 with SIF (p8); r² LOOCV 0.92 cited in spot-check (see SPOTCHECK.md) | Airborne, not satellite. Not almond |
@@ -24,6 +24,6 @@ Target for the goal: r ≥ 0.8 for almond leaf N with Sentinel-2. Almost all val
 
 ## Summary for the goal
 
-- Closest to r ≥ 0.8 for almond: Wang 2024 (Sentinel-2, r² 0.79 and 0.82, n = 15, LOOCV only).
+- Closest to r ≥ 0.8 for almond: Wang 2024 (Sentinel-2, r² 0.79 and 0.82, n = 15 plots in one orchard, LOOCV only). DOI 10.17660/ActaHortic.2024.1395.20, checked on PDF p1.
 - Strongest almond evidence in the set: r² 0.25, drone, n = 107 (s11119-024-10207-z). This is well below 0.8.
 - No paper in the set reports an independent-year or spatial validation for almond Sentinel-2 leaf N.
