@@ -49,13 +49,15 @@ SEED_FIELDS = WORK_FIELDS + ",referenced_works,related_works"
 
 # Extra key papers beyond the ledger's P01-P19 (named by the owner on 6 Dec 2026).
 EXTRA_KEY = {"Morgado2022drivers": "Land-use drivers in Alentejo (named 6 Dec)"}
+# Ledger papers whose ledger URL is not a DOI, matched to their bib entry by hand.
+LEDGER_ALIAS = {"Lanaras2018super": "P12", "Aybar2024comprehensive": "P16 (paper; ledger links the code)"}
 # Papers named by the owner that are not yet in literature.bib: looked up by search only.
 UNRESOLVED = [
     {
         "label": "Doll et al. 2021",
-        "search": "almond nitrogen",
+        "search": "almond",
         "author_search": "Doll",
-        "year": "2020-2022",
+        "year": "2019-2023",
     }
 ]
 # Words used only to sort candidate papers for reading; not a relevance judgement.
@@ -154,8 +156,8 @@ def fetch(args, request_log):
                 "wid": wid,
                 "doi": doi,
                 "programme": progs.get(bid, ""),
-                "ledger_id": led.get("ledger_id"),
-                "key_paper": bool(led) or bid in EXTRA_KEY,
+                "ledger_id": led.get("ledger_id") or LEDGER_ALIAS.get(bid),
+                "key_paper": bool(led) or bid in EXTRA_KEY or bid in LEDGER_ALIAS,
                 "references": sorted({i for r in item.get("referenced_works", []) if (i := openalex_id(r))}),
                 "related": [i for r in item.get("related_works", []) if (i := openalex_id(r))],
                 "citing": [],
@@ -180,6 +182,16 @@ def fetch(args, request_log):
                     got.append(wid)
             page += 1
         s["citing"] = got[:cap]
+        # Newest citing papers, asked for separately so heavily cited papers show recent work too.
+        s["citing_newest"] = []
+        if s["key_paper"] and s["citing_total"]:
+            res = get({"filter": "cites:" + s["wid"], "select": WORK_FIELDS, "sort": "publication_date:desc",
+                       "per-page": 50}, key, request_log)
+            for item in (res or {}).get("results", []):
+                wid = openalex_id(item.get("id"))
+                if wid:
+                    works.setdefault(wid, compact(item))
+                    s["citing_newest"].append(wid)
 
     # 3. Resolve titles for referenced and related works not seen yet.
     need = set()
@@ -314,7 +326,7 @@ def render(snap, out_dir):
         lines.append("")
         cit = s["citing"]
         top = sorted(cit, key=lambda c: -(works.get(c, {}).get("cited_by") or 0))[:25]
-        recent = sorted(cit, key=lambda c: -(works.get(c, {}).get("year") or 0))[:15]
+        recent = (s.get("citing_newest") or sorted(cit, key=lambda c: -(works.get(c, {}).get("year") or 0)))[:15]
         lines.append(f"### Forward: most-cited papers that cite it (top {len(top)} of {s['citing_total']})\n")
         lines += table([[i + 1, ("**[bib]** " if c in wid_to_bib else "") + cite(works.get(c), c),
                          works.get(c, {}).get("cited_by", ""), ", ".join(focus_hits(works.get(c, {}).get("title")))]
@@ -457,7 +469,7 @@ def main():
         log = []
         snap = fetch(args, log)
         OUT.mkdir(parents=True, exist_ok=True)
-        SNAPSHOT.write_text(json.dumps(snap, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        SNAPSHOT.write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print(f"snapshot: {len(snap['seeds'])} papers, {len(snap['works'])} works, {len(log)} errors")
     if args.step in ("render", "all"):
         render(json.loads(SNAPSHOT.read_text(encoding="utf-8")), OUT)
