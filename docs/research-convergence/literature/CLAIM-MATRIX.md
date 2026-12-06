@@ -7,10 +7,10 @@ Literature-review support only. Each row is a statement a reader might want to u
 | M01 | Alqueva permanent crops were mapped for 2018 with Sentinel-1/2 and random forest at overall accuracy 0.91. | `Quintela2025refining` | Abstract; §3.2 | FT | Single year; split type not stated. |
 | M02 | In that map, almond F1 was 0.90 and "other permanent crops" F1 was 0.48. | `Quintela2025refining` | Abstract; §3.2 | FT | Test points may sit in the same parcels as training points. |
 | M03 | Quintela et al.'s 2018 reference table is open under CC BY 4.0. | `Quintela2025refining` | Data Availability Statement; Zenodo 10.5281/zenodo.17077905 | FT | Code repository had no licence on 5 Dec 2026. |
-| M04 | Irrigated olive in Alentejo expanded mostly onto rain-fed annual crops (63 %) and traditional olive (21 %), 1990–2017. | `Morgado2022drivers` | ISA news summary | AB | Not read in full; mapping method unknown. |
-| M05 | Wang et al.'s almond nitrogen orchard is about 1,200 ha in the Mallee region, Victoria, Australia, with 15 plots in 2020 and 2021. | `Wang2024monitoring` | p. 150–151 | FT | One orchard. |
+| M04 | Irrigated olive in Alentejo expanded mostly onto rain-fed annual crops (63 %) and traditional olive (21 %), 1990–2017. | `Morgado2022drivers` | Abstract; §3.1 | FT | Land cover from COS 1990 and IACS/LPIS 2017 on a 1 km point grid, not from satellite images. |
+| M05 | Wang et al.'s almond nitrogen orchard is about 1,200 ha in the Mallee region, Victoria, Australia, with 15 plots in 2020 and 2021. | `Wang2024monitoring`; `Wang2022evaluating` | p. 150–151; p. 3 | FT | One orchard. `Wang2024assessing` p. 4 gives 12 plots (2020) and 24 (2021) for the same campaigns. |
 | M06 | Airborne chlorophyll + SIF explained leaf N with r² 0.91 (2020). | `Wang2024monitoring` | p. 153–154 | FT | Leave-one-out over 15 plots; no held-out orchard or year. |
-| M07 | Sentinel-2 traits gave r² 0.79 (2020) and 0.72 (2021); the RMSE values are swapped between pages 153 and 154. | `Wang2024monitoring` | p. 153 vs p. 154 | FT | Do not cite RMSE until resolved. |
+| M07 | Sentinel-2 traits gave r² 0.79 (2020) and 0.72 (2021), RMSE 0.12 and 0.08 % leaf N. | `Wang2024assessing` | p. 16 | FT | Resolves the swapped RMSE in `Wang2024monitoring` pp. 153–154. Trained on airborne-map pixels. |
 | M08 | Satellite soil-carbon *levels* can be mapped at R² about 0.6 under spatial cross-validation (Bavaria). | `Broeg2024spatiotemporal` | Table 2 | FT | One region; 0–15 cm. |
 | M09 | Satellite-predicted soil-carbon *trends* matched measured trends at R² 0.16, and 10-year changes showed no significant correlation. | `Broeg2024spatiotemporal` | Abstract; §3.4 | FT | §3.4 gives 0.17. |
 | M10 | Change exceeded prediction noise only after about 25–30 years of record. | `Broeg2024spatiotemporal` | §2.6.1, §4.3 | FT | Specific to that data and model. |
@@ -27,3 +27,7 @@ Literature-review support only. Each row is a statement a reader might want to u
 | M21 | Change area should be estimated from a probability sample of reference points with confidence intervals, not from pixel counts. | `Olofsson2014good` | Whole paper | AB | Standard practice; read the full text before citing specifics. |
 | M22 | A spatially separated test can show much lower skill than a random split for the same map model. | `Ploton2020spatial` | Abstract | AB | Counter-view in `Wadoux2021spatial`. |
 | M23 | Sentinel-5P/TROPOMI measures atmospheric composition at kilometre scale, not surface reflectance. | `Veefkind2012tropomi` | Abstract | AB | — |
+| M24 | Airborne chlorophyll + SIF explained almond leaf N with r² 0.95 over two years; chlorophyll alone r² 0.49. | `Wang2022evaluating` | p. 1; p. 11 | FT | 15 plots, one orchard; p. 11 also prints 0.96. Airborne only. |
+| M25 | In a 107-tree Californian orchard, the best hyperspectral leaf-N model reached R² 0.25; most single indices did worse than the mean. | `Oswald20243d` | pp. 11–12, 15–16 | FT | One date, narrow high-N range (1.96–3.17 %). |
+| M26 | At leaf level, protein absorption at 2100–2200 nm carries the N signal; a PROSPECT-PRO hybrid reached R² 0.54. | `Chakraborty2025integrating` | §3.1–3.2 | FT | Lab spectra, not images. |
+| M27 | Irrigated almond near the Tejo and Guadiana covered about 6,000 ha bearing plus 6,000 ha young around 2021. | `Doll2021almond` | Abstract | AB | Full text not accessible via CZU. |
