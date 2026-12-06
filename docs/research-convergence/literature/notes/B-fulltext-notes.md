@@ -42,6 +42,121 @@ Literature-review support only. Method of reading as in [E-fulltext-notes.md](E-
 - n = 15 plots per year, one orchard, leave-one-out validation. There is no held-out orchard or year in this paper.
 - Transfer to Portugal would change cultivar, rootstock, irrigation, soil and sun angle at the same time. No paper found so far tests any of these.
 
-## B2. Other B papers
+## B2. Wang et al. (2022), Remote Sensing of Environment 279 (P01)
 
-The 2022 RSE paper (P01), the 2024/2025 Precision Agriculture paper (P03) and the California papers (P17, P18) are behind paywalls. They stay at basis `AB` until read through the CZU library.
+*Evaluating the role of solar-induced fluorescence (SIF) and plant physiological traits for leaf nitrogen assessment in almond using airborne hyperspectral imagery.* [doi:10.1016/j.rse.2022.113141](https://doi.org/10.1016/j.rse.2022.113141). Key `Wang2022evaluating`. Basis: **FT** (publisher PDF via CZU access, read 6 Dec 2026; private copy, not in Git).
+
+**Design**
+- Same orchard as P02/P03: about 1,240 ha near Robinvale, north-west Victoria, Australia; sandy loam; planted 2006–2007; Nonpareil 50 %, Carmel 33 %, Price 17 % (p. 3).
+- Pre-harvest, 2019/20 and 2020/21 seasons. **15 plots**, the same plots in both years; four trees per plot (two Nonpareil, two Carmel) (p. 3).
+- Leaf lab N by Dumas combustion on 20 leaves per plot; also Dualex, FluorPen and PolyPen on the same leaves (p. 3).
+- Fertigation: 326 kg N/ha (2019/20) and 330 kg N/ha (2020/21); irrigation 11,465 and 12,795 m³/ha (p. 3).
+- Airborne only: hyperspectral 400–1000 nm, 371 bands, 40 cm pixels; thermal camera, 60 cm (p. 5). **No Sentinel-2 in this paper.**
+
+**Method**
+- Crown segmentation from the 40 cm image (Niblack and Phansalkar thresholds, NDVI > 0.72), then mean crown spectra per plot (p. 5).
+- SIF by the three-band Fraunhofer line depth method at 762 nm vs 750 and 778 nm (p. 6). Thermal CWSI from crown temperature (p. 6).
+- FluSAIL look-up table of **50,000** simulations, inverted with a neural network (p. 7). P02 and P03 report 500,000 for the same method.
+- Leaf N models: random forest and Gaussian process regression; leave-one-out cross-validation (15-fold per year, 30-fold for both years); VIF > 5 removes collinear inputs (pp. 7–8).
+
+**Reported results**
+
+| Item | Value | Page |
+|---|---|---|
+| Mean lab leaf N | 2.07 % (2020), 2.36 % (2021) | 8 |
+| Cab alone, both years | r² 0.49, RMSE 0.16 % | 1, 11 |
+| Cab + SIF, both years (Gaussian process) | r² 0.95, RMSE 0.05 % | 1, 11 |
+| "Final model … across years" | r² 0.96 | 11 |
+| SIF vs leaf N | r² 0.60 (2020), 0.55 (2021), 0.74 combined | 9 |
+| TCARI/OSAVI vs leaf N | r² 0.57 (2020), 0 (2021) | 9 |
+| Retrieved LAI vs leaf N | not significant | 10 |
+| Thermal CWSI vs leaf N | not consistent, not significant | 11, 13 |
+
+- p. 11 gives both r² 0.96 and r² 0.95 for what reads as the same two-year model; the abstract and conclusion use 0.95. Cite 0.95.
+- Authors' limits: field leaves came from lower crown layers while the image sees the top (p. 15); results are for one well-fertilised orchard with high N.
+
+## B3. Wang et al. (2024; volume 2025), Precision Agriculture 26, 13 (P03)
+
+*Assessing plant traits derived from Sentinel-2 to characterize leaf nitrogen variability in almond orchards: modeling and validation with airborne hyperspectral imagery.* [doi:10.1007/s11119-024-10198-x](https://doi.org/10.1007/s11119-024-10198-x). Key `Wang2024assessing`. Basis: **FT** (publisher PDF, read 6 Dec 2026; private copy). Springer labels the article type "Review", but it is a primary study.
+
+**Design**
+- Same 1,200 ha orchard (Robinvale). Field: **12 plots in 2020, 24 in 2021** (the same 12 plus 12 new) (p. 4). P01 and P02 say 15 plots in both years for the same campaigns.
+- Sentinel-2B 13 Feb 2020 and Sentinel-2A 23 Jan 2021; L1C to L2A with Sen2Cor 2.8.0; 20 m and 60 m bands resampled to 10 m (p. 9).
+- Only Sentinel-2 pixels with NDVI > 0.7 and away from block edges were used (p. 9).
+
+**Method**
+- FluSAIL look-up table, 500,000 simulations, resampled to the Sentinel-2 bands; neural network retrieves Cab, Cw, Cdm, LAI (pp. 8–9).
+- 16 Sentinel-2 vegetation indices compared with the traits (Supp. Table 3).
+- Sentinel-2 model trained on pixels drawn from the **airborne N map** (60 % train, 40 % test), then checked against field N (p. 10). The field plots are therefore not the only reference.
+
+**Reported results**
+
+| Item | Value | Page |
+|---|---|---|
+| Sentinel-2 Cab + Cw + Cdm, 2020 | r² 0.79, RMSE 0.12, nRMSE 24 % | 16 |
+| Same, 2021 | r² 0.72, RMSE 0.08, nRMSE 18 % | 16 |
+| Same, both years | r² 0.82, RMSE 0.09, nRMSE 13 % | 1, 17 |
+| Airborne Cab + SIF | r² 0.91 (2020), 0.86 (2021) | 16 |
+| Airborne vs Sentinel-2 N maps, 2021 | r² 0.82, n = 54,661 pixels | 17 |
+| Blocks within 10 % nRMSE of airborne | 56 of 73 | 17 |
+| Sentinel-2 Cab vs leaf N | r² 0.68 (2020), 0.64 (2021) | 14 |
+| CI red-edge vs leaf N | r² 0.18 n.s. (2020), 0.56 (2021) | Results 3.2 |
+
+- This settles the P02 RMSE question for the Sentinel-2 model: 0.12 in 2020 and 0.08 in 2021.
+- Sentinel-2 fit slope 1.6, intercept −1.36: the model compresses extreme N values (p. 17).
+- Authors' limits: 1-D canopy model (4SAIL) works here because the canopy is dense and uniform; 3-D models are needed where structure varies; soil effects not studied (Discussion).
+
+## B4. W-A-03: the three Wang papers side by side
+
+| | P01 (RSE 2022) | P02 (Acta Hort. 2024) | P03 (Prec. Agric. 2025) |
+|---|---|---|---|
+| Data | Airborne hyperspectral + thermal | Airborne + Sentinel-2 | Airborne + Sentinel-2 |
+| Plots | 15 + 15 | 15 + 15 | 12 + 24 |
+| Look-up table | 50,000 | 500,000 | 500,000 |
+| Best airborne model | Cab + SIF, r² 0.95 (both years) | Cab + SIF, r² 0.91 / 0.86 | Same as P02 |
+| Sentinel-2 model | — | Cab + Cw + Cdm, r² 0.79 / 0.72 / 0.82 | Same r²; RMSE 0.12 / 0.08 |
+| Validation | Leave-one-out on plots | Leave-one-out on plots | Train on airborne map pixels, test on field N |
+
+Facts for B-01 and B-09 (no conclusions):
+- All three use one Australian orchard, one cultivar mix, two seasons, pre-harvest only. None tests another orchard, region or date in the season.
+- Plot counts and look-up-table size differ between papers that describe the same campaigns. When citing a number, name the paper.
+- Sentinel-2 needed SWIR-based traits (Cw, Cdm) to reach r² ≈ 0.8. Single indices changed sign or significance between years in all three papers.
+
+## B5. Oswald et al. (2024; volume 2025), Precision Agriculture 26, 12 (P17)
+
+*3D radiative transfer modeling of almond canopy for nitrogen estimation by hyperspectral imaging.* [doi:10.1007/s11119-024-10207-z](https://doi.org/10.1007/s11119-024-10207-z). Key `Oswald20243d`. Basis: **FT** (open access, CC BY 4.0).
+
+- One 55 ha orchard, Woodland, California; Nonpareil and Monterey, planted 2012; July 2022 only; **107 trees**, one leaf sample each (Kjeldahl) (p. 4).
+- Drone hyperspectral (Pika L, 400–1000 nm, used to 900 nm), 100 m above ground (p. 4).
+- 3-D ray tracing (LESS) with one tree model in a 5 × 5 scene; 16,500-run look-up table (p. 7).
+- 50 × repeated 20-fold cross-validation (p. 10). Measured leaf N 1.96–3.17 % (p. 10).
+- Best results are low: elastic net R² 0.250, lasso 0.249; LESS look-up table 0.116, or 0.235 with interpolation; only two of ten single indices beat the mean (TCARI 0.068, R434 0.198) (pp. 11–12, 15–16).
+- Authors' point: commercial orchards have a narrow, high N range, which lowers R² compared with fertiliser trials (Discussion).
+
+## B6. Chakraborty et al. (2025), Computers and Electronics in Agriculture 234, 110195 (P18)
+
+*Integrating hyperspectral radiative transfer modeling and Machine learning for enhanced nitrogen sensing in almond leaves.* [doi:10.1016/j.compag.2025.110195](https://doi.org/10.1016/j.compag.2025.110195). Key `Chakraborty2025integrating`. Basis: **FT** (publisher HTML and PDF via CZU access, read 6 Dec 2026).
+
+- **Leaf level only** (lab spectroradiometer, 350–2500 nm), not image data. Two Central Valley orchards, July 2022 and June–July 2023; 190 samples (Table 1).
+- PROSPECT-PRO protein retrieval in 2100–2139 and 2160–2179 nm; N = protein / 4.43 (Section 2.3.2).
+- Raw PROSPECT-PRO N vs measured: R² −2.88; after per-year bias factors R² 0.19 (Section 3.1.3).
+- Hybrid (synthetic spectra + multitask Gaussian process): R² 0.54, RMSE 0.03 mg/cm²; PLSR R² 0.75; best index NDNI (uses SWIR) R² 0.49 (Section 3.2).
+- Relevance to the thesis: protein and N signals sit in SWIR at 2100–2200 nm. Sentinel-2 band 12 (about 2190 nm, 20 m) only touches this range. This is a fact about band placement, not a tested result.
+
+## B7. Doll, Serrano & Freire de Andrade (2021), Acta Horticulturae 1327, 253–260
+
+*Almond production in Portugal: planting trends and production challenges within a developing industry.* [doi:10.17660/ActaHortic.2021.1327.33](https://doi.org/10.17660/ActaHortic.2021.1327.33). Key `Doll2021almond`. Basis: **AB only**. The full text needs an ISHS member login; CZU access does not cover it (checked 6 Dec 2026).
+
+- From the abstract: northern rain-fed almond about 20,000 ha at about 650 kg kernel/ha; southern traditional almond about 7,400 ha mixed with olive at about 150 kg/ha.
+- Irrigated plantings near the Tejo and Guadiana: about 6,000 ha bearing plus 6,000 ha young; 1,500–2,500 kg kernel/ha in well-kept orchards; production expected to pass 50,000 t kernel by 2030.
+- No phenology calendar in the abstract, so it does not close B-07.
+
+## B8. What the papers say about sampling dates (B-07, partial)
+
+| Source | Sampling time | Region |
+|---|---|---|
+| P01, P03 | Pre-harvest, mid-February (southern summer) | Victoria, Australia |
+| P17, P18 | July, following the Almond Board of California protocol | California |
+
+- No paper read so far gives an Alentejo almond calendar. Southern-hemisphere February maps roughly to northern-hemisphere August, but that is an inference, not a source.
+- Still needed: an Alentejo or Iberian almond phenology source (INIAV, COTHN or grower records) to pick Sentinel-2 dates.

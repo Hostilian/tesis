@@ -11,14 +11,14 @@ Started 5 December 2026. This folder is the reading list and annotated bibliogra
 | [C-super-resolution.md](C-super-resolution.md) | C — super-resolution | 19 |
 | [D-multisensor.md](D-multisensor.md) | D — multi-sensor intelligence | 18 |
 | [E-change-detection.md](E-change-detection.md) | E — change detection | 23 (+4 in notes/E) |
-| [literature.bib](literature.bib) | all | 118 BibTeX entries |
+| [literature.bib](literature.bib) | all | 119 BibTeX entries |
 | [notes/](notes/) | A–E, W | Full-text reading notes, citation network, dataset and group notes |
 | [TASK-STATUS.md](TASK-STATUS.md) | all | Literature status of all 138 research-plan tasks |
 | [CLAIM-MATRIX.md](CLAIM-MATRIX.md) | all | 23 claims with source, page or section, and limit |
 | [GAP-ANALYSIS.md](GAP-ANALYSIS.md) | all | Where the thesis can still be original |
 | [crossref_check.json](crossref_check.json) | all | DOI check record |
 
-The 118 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 100 are new; 13 of them were added with the full-text notes, the citation network and the task sweep.
+The 119 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 100 are new; 13 of them were added with the full-text notes, the citation network and the task sweep, and 1 (`Doll2021almond`) with the CZU-library reading on 6 December.
 
 ## Boundary (CZU Rector's Directive 7/2026, Art. 6(4)–(7))
 

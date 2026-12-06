@@ -6,9 +6,9 @@ Prepared 5 December 2026. Covers every task in [ledger.json](../ledger.json): 45
 
 | Status | Tasks |
 |---|---|
-| Literature part done | 44 |
-| Partly done | 20 |
-| Literature still to do | 2 |
+| Literature part done | 45 |
+| Partly done | 21 |
+| Literature still to do | 0 |
 | Blocked on data or experiments | 12 |
 | Eren's own task (private, learning or outward action) | 22 |
 | Not a literature task | 38 |
@@ -29,13 +29,13 @@ Under the CZU rule (Directive 7/2026, Art. 6), only the first three rows are wor
 | A-07 | Soil spectroscopy and laboratory measurement methods | Literature part done | A list §4 (Viscarra Rossel, Ben-Dor, Gholizadeh). |
 | A-08 | Terrain, climate and land-management covariates | Literature part done | A list §1 (McBratney scorpan); Broeg covariates in notes A1. |
 | A-09 | Spatial validation, uncertainty and prediction limits | Literature part done | A list §5; notes A1 (25–30-year detection limit); W-D-03 note on SoilGrids validation. |
-| B-01 | Reproduce Wang's published experimental methodology | Partly done | P02 read in full (notes B1). P01 and P03 paywalled: need CZU library. Replication needs data. |
+| B-01 | Reproduce Wang's published experimental methodology | Partly done | P01, P02, P03 read in full (notes B1–B4). Replication needs data. |
 | B-02 | Leaf chlorophyll and nitrogen relationships | Literature part done | B list §2 (PROSPECT-D/PRO, Gitelson, Clevers, Berger); Verrelst2026retrieval. |
 | B-03 | Solar-induced fluorescence and photosynthesis | Literature part done | B list §3 (Mohammed, Camino); VishwanathHarish2026impact. Sentinel-2 cannot measure SIF. |
-| B-04 | Leaf-level versus canopy-level nitrogen | Partly done | Literature: P05, P17, Yu2025uav. P05 full text still to read. |
+| B-04 | Leaf-level versus canopy-level nitrogen | Partly done | Literature: P05, P17 (notes B5), P18 (notes B6), Yu2025uav. P05 full text still to read. |
 | B-05 | Rootstock comparison with permitted data | Literature part done | Bellvert2021remote: 10 rootstocks compared with airborne thermal/multispectral (W note). |
 | B-06 | Irrigation, water stress and seasonal confounders | Literature part done | B list §5 (Gonzalez-Dugo 2012, 2019); SanchezVirosta2025remote. |
-| B-07 | Almond phenology and sampling dates | Literature still to do | No Alentejo almond phenology source found (W note). Next: INIAV reports or grower records. |
+| B-07 | Almond phenology and sampling dates | Partly done | Notes B7–B8: sampling dates in the Wang and California papers; Doll 2021 (abstract) on Portuguese planting. Still no Alentejo calendar. Next: INIAV or COTHN reports. |
 | B-08 | Independent aerial-image comparisons | Partly done | Literature: P02 airborne vs Sentinel-2 comparison (notes B1). Portuguese aerial data: none. |
 | B-09 | Australian-to-Portuguese model transferability | Literature part done | Notes B1: Wang orchard is in Victoria, Australia; no transfer study exists (GAP-ANALYSIS G7). |
 | C-01 | Review Sentinel-5P research direction | Literature part done | C list §1 (Veefkind): Sentinel-5P is atmospheric; no agricultural SR use found. |
@@ -57,7 +57,7 @@ Under the CZU rule (Directive 7/2026, Art. 6), only the first three rows are wor
 | D-08 | Interoperable APIs and data schemas | Literature part done | D list §5 (FAIR, Earth Engine, Dynamic World). |
 | D-09 | Operational value and cost-benefit analysis | Partly done | Comincioli2025towards: sensor-based irrigation CBA in Spain (ratio 2.71). No satellite-monitoring CBA found. |
 | E-01 | Reproduce existing Portuguese case studies | Not a literature task | Case-study reruns are pipeline work, not literature. |
-| E-02 | Alqueva orchard expansion | Literature part done | Notes E1 (Quintela), E4 (Morgado, Murteira); GAP-ANALYSIS G1. |
+| E-02 | Alqueva orchard expansion | Literature part done | Notes E1 (Quintela), E4 (Morgado full text, Murteira); GAP-ANALYSIS G1. |
 | E-03 | Neves-Corvo mining-area changes | Literature part done | Notes E2, E3, E5: no Neves-Corvo remote-sensing study found; GAP-ANALYSIS G2. |
 | E-04 | Sentinel-1 and Sentinel-2 complementary observations | Literature part done | E list §3 (Reiche RADD), D list §2. |
 | E-05 | Landsat historical observations | Literature part done | E list §3 (Woodcock, Wulder), Claverie HLS. |
@@ -67,14 +67,14 @@ Under the CZU rule (Directive 7/2026, Art. 6), only the first three rows are wor
 | E-09 | False positives, uncertainty and model transferability | Literature part done | A list §5 (Roberts, Ploton, Wadoux, Meyer); GAP-ANALYSIS G3–G4. |
 | W-A-01 | Verify all 16 initial reading resources | Literature part done | All P-list DOIs Crossref-checked; corrections table in README. |
 | W-A-02 | Read the original 2024 paper in full | Literature part done | Notes B1: P02 (2024) read in full; RMSE swap confirmed. |
-| W-A-03 | Read and compare both other Wang publications | Literature still to do | P01 and P03 are paywalled. Next: read through the CZU library. |
+| W-A-03 | Read and compare both other Wang publications | Literature part done | P01 and P03 read in full via CZU access, 6 Dec 2026; comparison table in notes B4. |
 | W-A-04 | Audit tables, equations, figures and numerical inconsistencies | Partly done | Inconsistencies logged for P02, Quintela, Chakhar, Navarro, Nogueira, Broeg (notes). P01/P03 tables still to audit. |
 | W-A-05 | Investigate all backward citations | Literature part done | Notes B-citation-network: backward edges P02→P01, P03→P01 via OpenAlex. |
 | W-A-06 | Investigate forward-citing publications | Literature part done | Notes B-citation-network: 42 papers citing P01, 9 citing P03. |
 | W-A-07 | Verify competing papers and methodological alternatives | Literature part done | California almond series (P17, P18), Iberian orchard papers (notes D), A–E lists. |
 | W-A-08 | Document researchers' methodological choices; distinguish evidence from inference | Literature part done | Notes A–E record each paper's design choices and stated limits. |
 | W-A-09 | Find negative results and contradictory evidence | Literature part done | Negative results: Broeg decade-scale change; Mühlhaus diffusion worse than bicubic; Chakhar irrigated recall; Quintela 5 % training. |
-| W-A-10 | Build DOI, BibTeX and publication databases | Literature part done | literature.bib (118 entries) and crossref_check.json. |
+| W-A-10 | Build DOI, BibTeX and publication databases | Literature part done | literature.bib (119 entries) and crossref_check.json. |
 | W-A-11 | Create a claim-to-source evidence matrix | Literature part done | CLAIM-MATRIX.md: 23 claims with source, locator, basis and limit, plus CL01–CL09 in ledger.json. |
 | W-A-12 | Implement interactive citation network | Not a literature task | Interactive web feature (W-E), not literature. |
 | W-B-01 | Master descriptive statistics and probability | Eren's own task (private, learning or outward action) | Learning task for Eren. Reading: A list §5, E list §2 and §4. |
