@@ -108,25 +108,34 @@
 
   // Public entry. Calls onProgress(text) and resolves with { points, failures, scenes, notes }.
   function run(lat, lon, from, to, ctl) {
-    var signal = ctl && ctl.signal;
+    var signal = ctl && ctl.signal; // aborts the catalogue search; scene reads check no signal
     var progress = (ctl && ctl.onProgress) || function () {};
     progress("Searching Sentinel-2 scenes…");
     return searchItems(lon, lat, from, to, signal).then(function (items) {
       var scenes = bestPerMonth(items);
       if (!scenes.length) return { points: [], failures: 0, scenes: 0, notes: "No Sentinel-2 scene under 30 % cloud for this point in " + from.slice(0, 4) + "–" + to.slice(0, 4) + "." };
-      var points = [], failures = 0, idx = 0;
-      function next() {
-        if (idx >= scenes.length) return Promise.resolve();
-        var it = scenes[idx++];
-        progress("Reading " + (idx) + " of " + scenes.length + " months…");
+      var points = new Array(scenes.length), failures = 0, done = 0, idx = 0, WORKERS = 4;
+      function one(i) {
+        var it = scenes[i];
+        var base = { month: it.properties.datetime.slice(0, 7), date: it.properties.datetime.slice(0, 10), cloud: it.properties["eo:cloud_cover"] };
         return monthValue(it, lon, lat).then(function (v) {
-          points.push({ month: it.properties.datetime.slice(0, 7), date: it.properties.datetime.slice(0, 10), cloud: it.properties["eo:cloud_cover"], ndvi: v.ndvi, valid: v.valid, reason: v.reason });
+          points[i] = Object.assign(base, { ndvi: v.ndvi, valid: v.valid, reason: v.reason });
         }, function (e) {
           failures++;
-          points.push({ month: it.properties.datetime.slice(0, 7), date: it.properties.datetime.slice(0, 10), cloud: it.properties["eo:cloud_cover"], ndvi: null, valid: 0, reason: e.message });
-        }).then(next);
+          points[i] = Object.assign(base, { ndvi: null, valid: 0, reason: e.message });
+        }).then(function () {
+          done++;
+          progress("Reading " + done + " of " + scenes.length + " months…");
+        });
       }
-      return next().then(function () {
+      function worker() {
+        if (idx >= scenes.length) return Promise.resolve();
+        var i = idx++;
+        return one(i).then(worker);
+      }
+      var pool = [];
+      for (var w = 0; w < WORKERS; w++) pool.push(worker());
+      return Promise.all(pool).then(function () {
         return { points: points, failures: failures, scenes: scenes.length, notes: "" };
       });
     });

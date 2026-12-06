@@ -75,7 +75,7 @@
 
     <h2>5. Vegetation over time, Sentinel-2 NDVI <span class="tag">observation-derived</span></h2>
     <div class="box">
-      <p class="small">One value per calendar month, 2018–2025. Best scene per month under 30 % cloud. Clouds, shadows and no-data pixels are masked with the Sentinel-2 scene classification layer. NDVI is the median of the valid pixels in a 3 × 3 window (about 30 m) around the point. Reading takes a minute or two, one request per scene.</p>
+      <p class="small">One value per calendar month, 2018–2025. Best scene per month under 30 % cloud. Clouds, shadows and no-data pixels are masked with the Sentinel-2 scene classification layer. NDVI is the median of the valid pixels in a 3 × 3 window (about 30 m) around the point. Reading all months takes several minutes: about 90 scenes, four at a time, each read over the network.</p>
       <p><button type="button" id="ndvi-run" disabled>Read NDVI series</button> <span class="small" id="ndvi-status">Choose a point first.</span></p>
       <div id="ndvi-chart"></div>
       <div id="ndvi-table"></div>
