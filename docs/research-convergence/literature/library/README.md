@@ -81,3 +81,13 @@ The closed papers, and every open-access paper without a working PDF link, have 
 - Several missing open-access papers have been read through their web pages instead. See the notes B9, B10, E7 and C-G6.
 - [LITERATURE_SCAN_2026-12-06.md](LITERATURE_SCAN_2026-12-06.md) holds a separate keyword and citation scan: 44 sources mapped to RQ1–RQ3, all DOIs checked.
 - University library licences usually forbid bulk or scripted downloading. Get paywalled papers through the CZU login one at a time, most important first.
+
+## Access check (6 Dec 2026, CZU and Évora logins in Chrome)
+
+[ACCESS-CHECK-2026-12-06.md](ACCESS-CHECK-2026-12-06.md) sorts the 200 missing papers by route, built by `tools/access_lists.py`:
+
+- 3 are already held as private PDFs.
+- 14 were fetched as PDFs through Eren's Universidade de Évora login: 7 IEEE, 6 Taylor & Francis, 1 Nature. They are in his Downloads folder.
+- 159 can be downloaded now through the CZU login, b-on, or as open access. Elsevier ones wait until ScienceDirect lifts a temporary block on Eren's connection.
+- 10 have a free legal copy elsewhere (CVF, arXiv, the authors' site, NASA, open access on Oxford Academic).
+- 14 stay locked after every route: 4 Acta Horticulturae, 3 Science, 2 Nature subscription journals, 2 Oxford, 1 Cambridge, 1 Springer book chapter, 1 without DOI. They are split into request lists for [Paul](PAYWALLED-FOR-PAUL-2026-12-06.md) (programmes A, B, E: 12) and [Saad](PAYWALLED-FOR-SAAD-2026-12-06.md) (programmes C, D: 2).
