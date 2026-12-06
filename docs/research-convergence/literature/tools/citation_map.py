@@ -376,6 +376,21 @@ def render(snap, out_dir):
         lines.append("")
         (out_dir / f"PROGRAMME-{p}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    # Datasets, data papers and software that bib papers cite (as typed by OpenAlex).
+    data_refs = defaultdict(set)
+    for b, s in seeds.items():
+        for r in s["references"]:
+            if (works.get(r) or {}).get("type") in ("dataset", "data-paper", "software"):
+                data_refs[r].add(b)
+    lines = [f"# Citation map: datasets and data papers the bib papers cite ({date})", "", head,
+             "Works that OpenAlex types as `dataset`, `data-paper` or `software` in the reference lists of bib papers. "
+             "OpenAlex types many data descriptions as ordinary articles, so this list is incomplete; the hand-checked "
+             "data sources of the key papers are in [../notes/DATA-USED.md](../notes/DATA-USED.md).", ""]
+    rows = sorted(data_refs.items(), key=lambda x: (-len(x[1]), (works.get(x[0]) or {}).get("type") or ""))
+    lines += table([[i + 1, cite(works.get(w), w), (works.get(w) or {}).get("type"), ", ".join(f"`{x}`" for x in sorted(bs))]
+                    for i, (w, bs) in enumerate(rows)], ["#", "Work", "Type", "Cited by"])
+    (out_dir / "DATASETS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
     # Cross-programme candidates and the README.
     bridges = [(w, sorted(citing_seeds[w])) for w in citing_seeds if w not in wid_to_bib]
     bridges = [(w, bs, sorted({p for b in bs for p in progs_of(seeds[b])})) for w, bs in bridges]
@@ -386,6 +401,7 @@ def render(snap, out_dir):
              "## Files", "",
              "- [KEY-PAPERS.md](KEY-PAPERS.md): P01–P19 and owner-named papers, with full backward lists, top forward lists and related works.",
              "- `PROGRAMME-A.md` … `PROGRAMME-E.md`: every bib paper per programme, links between bib papers, shared foundations, later papers that build on several.",
+             "- [DATASETS.md](DATASETS.md): datasets, data papers and software cited by bib papers.",
              "- [edges.csv](edges.csv): all edges (OpenAlex work ids), for Gephi or similar tools.",
              "- [openalex_snapshot.json](openalex_snapshot.json): the raw compact snapshot these tables come from.", "",
              "## Coverage", ""]

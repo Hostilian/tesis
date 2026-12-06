@@ -2,6 +2,8 @@
 
 Literature-review support only. Retrieved from the [OpenAlex](https://openalex.org/) index on 5 December 2026. An OpenAlex edge means the index lists the reference; it is **not** a check of the paper's own reference list. Edges confirmed in a publisher's reference list are marked as such in [ledger.json](../../ledger.json).
 
+> **6 December 2026:** the full map for every programme (A–E), with complete backward and forward lists, now lives in [../citation-map/](../citation-map/README.md). This page stays as the 5 December record for programme B.
+
 ## Seed papers
 
 | ID | OpenAlex | Cited by (OpenAlex) |
