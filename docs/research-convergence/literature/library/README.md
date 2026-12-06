@@ -86,4 +86,4 @@ The closed papers, and every open-access paper without a working PDF link, have 
 
 - [RECONCILE-2026-12-06.md](RECONCILE-2026-12-06.md): a read-only laptop check found 108 valid PDFs on disk. 96 of the 267 selection papers are now held (`held-2026-12-06.json`), up from 67. It also explains why the other tool's register showed 301 records.
 - [ACCESS-CHECK-2026-12-06.md](ACCESS-CHECK-2026-12-06.md), built by `tools/access_lists.py`, sorts the papers still missing by route: CZU/b-on/open access, the Universidade de Évora login, a free copy elsewhere, or locked.
-- 11 papers stay locked after every route. They are split into request lists for [Paul](PAYWALLED-FOR-PAUL-2026-12-06.md) (programmes A, B, E: 9) and [Saad](PAYWALLED-FOR-SAAD-2026-12-06.md) (programmes C, D: 2).
+- 8 papers stay locked after every route (3 Acta Horticulturae, 2 Science, Benjamini 1995, Murteira 2024, Baret 2006). Eren decided on 6 Dec to ask Prof. Paulo Quaresma for all of them: [PAYWALLED-FOR-PAUL-2026-12-06.md](PAYWALLED-FOR-PAUL-2026-12-06.md). The separate list for Saad was dropped.

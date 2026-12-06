@@ -5,8 +5,7 @@ library/manifest.json, applies the publisher access check done in Eren's
 Chrome on 6 Dec 2026, and writes:
 
 - library/ACCESS-CHECK-2026-12-06.md  every missing paper with its route
-- library/PAYWALLED-FOR-PAUL-2026-12-06.md  request list, programmes A, B, E
-- library/PAYWALLED-FOR-SAAD-2026-12-06.md  request list, programmes C, D
+- library/PAYWALLED-FOR-PAUL-2026-12-06.md  request list, all programmes (Eren chose to ask Paul only, 6 Dec)
 
 Usage: python access_lists.py
 """
@@ -90,8 +89,8 @@ GOT_EVORA = {
     "10.1038/nature20584",
 }
 
-PAUL = {"A", "B", "E"}
-SAAD = {"C", "D"}
+# Eren decided on 6 Dec to ask Prof. Quaresma for every locked paper (Saad not asked).
+PAUL = {"A", "B", "C", "D", "E"}
 
 
 def publisher(doi):
@@ -121,6 +120,9 @@ def rows():
             route, why = "free", FREE[key]
         elif route == "ask" and entry.get("status") != "no-open-copy":
             why += " OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first."
+        if doi.endswith("tb02031.x") and route == "ask":
+            why = ("Still locked: the Wiley page showed a Download PDF link after the Evora login, "
+                   "but Eren's download was blocked on 6 Dec.")
         out.append(dict(wid=entry["wid"], doi=doi, pub=pub, route=route, why=why,
                         prog=p.get("programme") or "?", role=p.get("role"),
                         year=p.get("year"), author=(p.get("first_author") or "").split()[-1:] or [""],
@@ -189,8 +191,8 @@ left needs someone whose library pays for those journals, or the authors themsel
 - **{len(by['get'])} papers: Eren can download them now** with the CZU login or as open access (Elsevier ones once
   ScienceDirect lifts the temporary block).
 - **{len(by['free'])} papers: a free legal copy exists** elsewhere (CVF, arXiv, authors' site, NASA).
-- **{len(by['ask'])} papers: still locked.** These are the request lists for Paul (programmes A, B, E) and Saad
-  (programmes C, D).
+- **{len(by['ask'])} papers: still locked.** They are all on the request list for Prof. Paulo Quaresma
+  (`PAYWALLED-FOR-PAUL-2026-12-06.md`).
 
 ## By publisher
 
@@ -216,8 +218,7 @@ left needs someone whose library pays for those journals, or the authors themsel
 """
     (LIB / "ACCESS-CHECK-2026-12-06.md").write_text(doc, encoding="utf-8", newline="\n")
     p = request_list(rs, "Prof. Paulo Quaresma", PAUL, "PAYWALLED-FOR-PAUL-2026-12-06.md")
-    s = request_list(rs, "Saad", SAAD, "PAYWALLED-FOR-SAAD-2026-12-06.md")
-    print(f"missing {len(rs)}: get {len(by['get'])}, free {len(by['free'])}, ask {len(by['ask'])} (Paul {len(p)}, Saad {len(s)})")
+    print(f"missing {len(rs)}: get {len(by['get'])}, free {len(by['free'])}, ask {len(by['ask'])} (Paul {len(p)})")
 
 
 if __name__ == "__main__":
