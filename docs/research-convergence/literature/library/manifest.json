@@ -514,7 +514,7 @@
    "doi": "10.1371/journal.pone.0169748",
    "oa_status": "gold",
    "status": "downloaded",
-   "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0169748&type=printable",
+   "source_url": "https://journals.plos.org/plosone/article/file",
    "license": "cc-by",
    "bytes": 6952511,
    "sha256": "4de9170a1e582fdc6145312000f4b3fd1ae373a3745e98e312819a084e939319"
@@ -998,7 +998,7 @@
    "doi": "10.1016/0034-4257(79)90013-0",
    "oa_status": "green",
    "status": "downloaded",
-   "source_url": "https://sti-public.s3.us-gov-west-1.amazonaws.com/19780024582/19780024582.pdf?AWSAccessKeyId=AKIASEVSKC455OUWOA4Z&Expires=1796551441&Signature=YFULfcuIGMTPibFwh%2FZssCLjtD8%3D",
+   "source_url": "https://sti-public.s3.us-gov-west-1.amazonaws.com/19780024582/19780024582.pdf",
    "license": "",
    "bytes": 7002760,
    "sha256": "42b3a67ef73a8760e9e2280cac127d393f970e46498604be0ac5a44a73c815b0"
