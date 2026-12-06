@@ -69,8 +69,15 @@ The closed papers, and every open-access paper without a working PDF link, have 
 | G6 | Ziaja et al. (2026), *ESWA* 135000; Cai et al. (2026), *Eur. J. Remote Sens.*; Sun et al. (2025), *COMPAG* 109897; Chanev et al. (2025), *Remote Sensing* 17, 957 | Super-resolution judged by how well a downstream task works (field boundaries, crop type, yield) rather than by image scores. This is the evaluation question G6 raises. |
 | A | van Wesemael et al. (2023), *Remote Sensing* 15, 3464; Radočaj et al. (2024), *Agriculture* 14, 1005; Khazaei et al. (2025), *Can. J. Remote Sens.* | Recent reviews and an open Earth Engine tool for bare-soil composites. No Portuguese soil-lab study was found in this search either. |
 
-## Status
+## Status (6 Dec 2026, after the laptop run)
 
-- Selection, open-access lookup and the fetch script: done.
-- Downloads: waiting. They run on Eren's laptop because the cloud sandbox cannot reach publisher sites.
-- After the fetch run: list the remaining paywalled papers for the CZU login, then add notes on the full texts to `../notes/`.
+- **67 of 267 PDFs** are in the private library. By group: 39 from the reading list, 26 citation neighbours and 2 gap-targeted papers. See `manifest.json`.
+- **200 are still missing**, listed best first in [STILL-MISSING.md](STILL-MISSING.md):
+  - 76 have no open copy.
+  - 63 were blocked by the publisher for automated download. MDPI, Elsevier and Wiley refuse scripts; a normal browser usually works.
+  - 34 have no PDF link.
+  - 25 links led to a web page instead of a PDF.
+  - 2 failed with network errors.
+- Several missing open-access papers have been read through their web pages instead. See the notes B9, B10, E7 and C-G6.
+- [LITERATURE_SCAN_2026-12-06.md](LITERATURE_SCAN_2026-12-06.md) holds a separate keyword and citation scan: 44 sources mapped to RQ1–RQ3, all DOIs checked.
+- University library licences usually forbid bulk or scripted downloading. Get paywalled papers through the CZU login one at a time, most important first.

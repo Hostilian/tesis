@@ -42,3 +42,6 @@
 9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:955
 9a3d558dc8bcc1ca07b4c96a2363a4b9d67a5fa6:docs/research-convergence/literature/crossref_check.json:generic-api-key:985
 f9d56ba2d9dea7d933bbe8bdd959b29802f9ac8a:.gitleaksignore:generic-api-key:2
+# PR #70: manifest.json in commit 5928e72 recorded a NASA NTRS download URL that was a time-limited S3 presigned link
+# (public report, link already expired). Query strings are stripped from manifest.json and fetch_library.py since 6c5754b's successor.
+5928e72e311e46cd81e312f49bde4d5418b47b8d:docs/research-convergence/literature/library/manifest.json:aws-access-token:1001

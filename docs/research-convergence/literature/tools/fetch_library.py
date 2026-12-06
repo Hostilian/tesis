@@ -109,7 +109,7 @@ def main() -> int:
                     rec["status"] = "not-a-pdf"
                     continue
                 target.write_bytes(data)
-                rec.update(status="downloaded", source_url=final, license=lic,
+                rec.update(status="downloaded", source_url=final.split("?")[0], license=lic,
                            bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
                 break
             if not tried:
