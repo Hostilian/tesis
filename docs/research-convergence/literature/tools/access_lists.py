@@ -64,6 +64,9 @@ FREE = {
     "10.1109/tip.2003.819861": "Free reprint on the authors' NYU site (cns.nyu.edu, wang03-reprint.pdf).",
     "10.1007/978-3-319-10593-2_13": "Extended version free on arXiv (1501.00092).",
     "W2964121744": "Free on arXiv (1412.6980).",
+    "10.1038/s43017-022-00298-5": "Accepted manuscript free on NSF PAR (par.nsf.gov/servlets/purl/10353250) and NASA NTRS (20220014164).",
+    "10.1126/science.1244693": "Free on AAAS Science in the Classroom (scienceintheclassroom.org, science-2013-hansen-850-3.pdf).",
+    "10.1017/s0016756820001284": "Open access in the LNEG repository (hdl.handle.net/10400.9/3586).",
     "10.1093/forestry/cpad024": "Open access on Oxford Academic: click 'PDF' on the article page.",
     "W1662323679": "Free on the NASA Technical Reports Server (NTRS).",
 }
