@@ -30,5 +30,5 @@ The platform's defensibility rests on three compounding advantages:
 
 ## Contact
 
-Eren Ozturk — XOZTE001@studenti.czu.cz
+Eren Ozturk — [student email withheld]
 GitHub: github.com/Hostilian

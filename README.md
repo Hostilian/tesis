@@ -11,9 +11,9 @@
 
 | Field | Value |
 |---|---|
-| **Student** | Eren Ozturk (XOZTE001@studenti.czu.cz) |
+| **Student** | Eren Ozturk ([student email withheld]) |
 | **Institution** | Czech University of Life Sciences Prague (CZU), PEF — Department of Information Engineering (KII) |
-| **Supervisor** | Dr. Jiří Brožek (brozekj@pef.czu.cz) |
+| **Supervisor** | Dr. Jiří Brožek ([supervisor email withheld]) |
 | **Academic Year** | 2025–2026 |
 
 ---

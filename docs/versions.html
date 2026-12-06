@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions | Space-Based Economic Intelligence</title>
+<meta name="description" content="Catalogue of every published version of the thesis site, with a label for what each one shows.">
+<style>
+  :root { color-scheme: light dark; --fg:#1b1f24; --muted:#5a6470; --bg:#fbfbfa; --card:#fff; --line:#d9dee4; --accent:#0b6e7f; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6eaee; --muted:#9aa6b2; --bg:#0f1417; --card:#161d22; --line:#2a343c; --accent:#5fd0e0; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 12px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; max-width: 70ch; }
+  .card-list { display: grid; gap: 14px; }
+  .v { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+  .v.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .v h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .v p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .tag { display:inline-block; font-size:.75rem; letter-spacing:.02em; border:1px solid var(--line); border-radius:999px; padding:2px 9px; margin-right:6px; color:var(--muted); }
+  .tag.cur { border-color: var(--accent); color: var(--accent); }
+  a.btn { display:inline-block; text-decoration:none; color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; font-weight:600; white-space:nowrap; }
+  a.btn:focus-visible, a { outline-offset: 3px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .disabled { opacity: .55; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 640px) { .v { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Versions</h1>
+  <p class="lead">Every published version of this thesis site, newest first. Each entry says what kind of content it shows. Pick a version to open it. Version 6 is the current one.</p>
+
+  <h2>Current</h2>
+  <div class="card-list">
+    <article class="v current">
+      <div>
+        <h3>Version 6: Portugal from orbit, Sentinel-2 change 2018–2025</h3>
+        <p>
+          <span class="tag cur">current</span>
+          <span class="tag">public observation</span>
+          <span class="tag">observation-derived result</span>
+        </p>
+        <p>Globe view of the Alqueva irrigation area and the Neves-Corvo mine, with change flags from Sentinel-2 imagery checked against the official COS land-use map.</p>
+      </div>
+      <a class="btn" href="index6.html">Open version 6</a>
+    </article>
+  </div>
+
+  <h2>Earlier versions</h2>
+  <div class="card-list">
+    <article class="v">
+      <div>
+        <h3>Five-track soil evidence (soil5.html)</h3>
+        <p><span class="tag">unverified interpretation</span> Status of soil-property research tracks. Read the evidence page for what is verified.</p>
+      </div>
+      <a class="btn" href="soil5.html">Open soil evidence</a>
+    </article>
+    <article class="v">
+      <div>
+        <h3>HUD dashboard (index3.html)</h3>
+        <p><span class="tag">public observation</span> <span class="tag">synthetic demonstration</span> An earlier interface. Any panel that shows mock values is labelled as a demonstration.</p>
+      </div>
+      <a class="btn" href="index3.html">Open HUD dashboard</a>
+    </article>
+    <article class="v">
+      <div>
+        <h3>Dashboard (index.html)</h3>
+        <p><span class="tag">synthetic demonstration</span> The first dashboard page, kept for reference.</p>
+      </div>
+      <a class="btn" href="index.html">Open dashboard</a>
+    </article>
+    <article class="v disabled" aria-disabled="true">
+      <div>
+        <h3>Withdrawn mock-up (index4.html)</h3>
+        <p><span class="tag">synthetic demonstration</span> Withdrawn. It was a mock-up and is not evidence for any claim. Kept only so the history is complete.</p>
+      </div>
+      <span class="muted">Withdrawn</span>
+    </article>
+  </div>
+
+  <h2>Related pages</h2>
+  <div class="card-list">
+    <article class="v">
+      <div>
+        <h3>Evidence and validation status</h3>
+        <p>What has been checked, what has not, and which numbers can be traced to data and code.</p>
+      </div>
+      <a class="btn" href="evidence.html">Open evidence</a>
+    </article>
+    <article class="v">
+      <div>
+        <h3>Case study and literature</h3>
+        <p>Case-study outputs with manifests, and the research-convergence literature lists.</p>
+      </div>
+      <a class="btn" href="research-convergence/index.html">Open literature</a>
+    </article>
+  </div>
+
+  <footer>
+    <p>Labels follow the thesis rules: public observation, observation-derived result, unverified interpretation, synthetic demonstration. Mock data is never evidence.</p>
+    <p>AI use: AI tools were used only for literature-review support (finding and checking sources, grammar and structure), as allowed by CZU Rector's Directive 7/2026, Art. 6(4)–(7). They did not write results, discussion or conclusions.</p>
+  </footer>
+</main>
+</body>
+</html>

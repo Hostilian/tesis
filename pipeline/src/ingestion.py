@@ -1,8 +1,8 @@
 # =============================================================================
 # Space-Based Economic Intelligence Pipeline
-# Author: Eren Ozturk <XOZTE001@studenti.czu.cz>
+# Author: Eren Ozturk <[student email withheld]>
 # Institution: Czech University of Life Sciences Prague, PEF KII
-# Supervisor: Dr. Jiri Brozek <brozekj@pef.czu.cz>
+# Supervisor: Dr. Jiri Brozek <[supervisor email withheld]>
 # Version: 2.1.0 | Academic Year: 2025-2026
 # License: MIT (code only - see LICENSE)
 # Thesis: "Space-Based Economic Intelligence: Detecting Hidden Resource
@@ -1426,7 +1426,7 @@ class SatelliteDataIngester:
 
         url = "https://overpass-api.de/api/interpreter"
         headers = {
-            "User-Agent": "SpaceBasedEconomicIntelligence/2.1.0 (XOZTE001@studenti.czu.cz)"
+            "User-Agent": "SpaceBasedEconomicIntelligence/2.1.0 ([student email withheld])"
         }
         tag_queries = "".join(f'["{k}"="{v}"]' for k, v in tags.items())
         query = f"""
