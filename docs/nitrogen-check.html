@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf nitrogen checks: reported correlations | Space-Based Economic Intelligence</title>
+<meta name="description" content="Correlation values from the leaf nitrogen checks, each with its source record and validation split.">
+<style>
+  :root { color-scheme: light dark; --fg:#1b1f24; --muted:#5a6470; --bg:#fbfbfa; --card:#fff; --line:#d9dee4; --accent:#0b6e7f; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6eaee; --muted:#9aa6b2; --bg:#0f1417; --card:#161d22; --line:#2a343c; --accent:#5fd0e0; } }
+  body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  p.lead { color: var(--muted); max-width: 72ch; }
+  table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); font-size:.95rem; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { font-weight:600; color:var(--muted); font-size:.85rem; text-transform: uppercase; letter-spacing:.03em; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display:inline-block; font-size:.75rem; border:1px solid var(--line); border-radius:999px; padding:1px 8px; color:var(--muted); white-space:nowrap; }
+  a { color: var(--accent); }
+  .note { color: var(--muted); font-size: .9rem; max-width: 80ch; }
+  .wrap { overflow-x: auto; }
+  footer { margin-top: 32px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Leaf nitrogen checks: reported correlations</h1>
+  <p class="lead">Every value below is copied from a merged pull request in the public research repository, with the split and sample it came from. Each row is labelled as an observation-derived result. The target from the research plan was r of about 0.8 for the leaf nitrogen comparison. Rows that fall short of it are kept.</p>
+
+  <div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Check</th>
+        <th>Validation split</th>
+        <th>Correlation (r)</th>
+        <th>Label</th>
+        <th>Source record</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Within-orchard ranking, super-resolved 10 m red-edge features</td>
+        <td>Within orchards; 95% CI 0.38 to 0.75</td>
+        <td class="num">0.59</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td><a href="https://github.com/Hostilian/rota-unica-rd/pull/74">rota-unica-rd PR 74</a></td>
+      </tr>
+      <tr>
+        <td>Same ranking, after the multiple-testing correction</td>
+        <td>Within orchards</td>
+        <td class="num">0.59 to 0.60</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td><a href="https://github.com/Hostilian/rota-unica-rd/pull/78">rota-unica-rd PR 78</a></td>
+      </tr>
+      <tr>
+        <td>Between orchards, best of 27 combinations</td>
+        <td>Between orchards</td>
+        <td class="num">0.34</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td><a href="https://github.com/Hostilian/rota-unica-rd/pull/74">rota-unica-rd PR 74</a></td>
+      </tr>
+      <tr>
+        <td>Open wheat data, winter wheat nitrogen %, random 10-fold split</td>
+        <td>Random 10-fold (optimistic)</td>
+        <td class="num">0.81</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td><a href="https://github.com/Hostilian/rota-unica-rd/pull/88">rota-unica-rd PR 88</a></td>
+      </tr>
+      <tr>
+        <td>Open wheat data, winter wheat nitrogen %, leave-site-year-out</td>
+        <td>Leave-site-year-out (strict)</td>
+        <td class="num">0.43</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td><a href="https://github.com/Hostilian/rota-unica-rd/pull/88">rota-unica-rd PR 88</a></td>
+      </tr>
+      <tr>
+        <td>Open wheat data, canopy nitrogen content, strict split</td>
+        <td>Strict (leave-site-year-out)</td>
+        <td class="num">0.77 to 0.78</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td><a href="https://github.com/Hostilian/rota-unica-rd/pull/88">rota-unica-rd PR 88</a></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="note">Reference: the published Wang et al. 2024 almond method, copied and run on the same orchard data, gave r of -0.28 (PROSAIL) and -0.16 (SNAP) in PR 78. The pre-registered second version reported 0.79 with a leak that was later found and disclosed in PR 74; that value is not used here. Corn data with a narrow nitrogen range showed no skill in PR 88.</p>
+
+  <footer>
+    <p>Labels follow the thesis rules: public observation, observation-derived result, unverified interpretation, synthetic demonstration. These rows are observation-derived results with the source linked. No farm locations, boundaries or lab values are shown.</p>
+    <p>AI use: AI tools were used only for literature-review support, as allowed by CZU Rector's Directive 7/2026, Art. 6(4)–(7). They did not write these results, discussion or conclusions.</p>
+    <p><a href="versions.html">Back to all versions</a></p>
+  </footer>
+  </main>
+</body>
+</html>
