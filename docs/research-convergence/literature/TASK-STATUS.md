@@ -35,14 +35,14 @@ Under the CZU rule (Directive 7/2026, Art. 6), only the first three rows are wor
 | B-04 | Leaf-level versus canopy-level nitrogen | Partly done | Literature: P05, P17 (notes B5), P18 (notes B6), Yu2025uav. P05 full text still to read. |
 | B-05 | Rootstock comparison with permitted data | Literature part done | Bellvert2021remote: 10 rootstocks compared with airborne thermal/multispectral (W note). |
 | B-06 | Irrigation, water stress and seasonal confounders | Literature part done | B list §5 (Gonzalez-Dugo 2012, 2019); SanchezVirosta2025remote. |
-| B-07 | Almond phenology and sampling dates | Partly done | Notes B7–B8: sampling dates in the Wang and California papers; Doll 2021 (abstract) on Portuguese planting. Still no Alentejo calendar. Next: INIAV or COTHN reports. |
-| B-08 | Independent aerial-image comparisons | Partly done | Literature: P02 airborne vs Sentinel-2 comparison (notes B1). Portuguese aerial data: none. |
+| B-07 | Almond phenology and sampling dates | Partly done | Notes B7–B8: sampling dates in the Wang and California papers; Doll 2021 (abstract) on Portuguese planting. 6 Dec: INIAV almond manual read (notes NEW-2026-12-06: stage sequence, early- vs late-flowering groups, Alentejo second-largest region), but it has no dated calendar. Still no Alentejo calendar. Next: COTHN reports or Doll 2021 full text (locked, ISHS). |
+| B-08 | Independent aerial-image comparisons | Partly done | Literature: P02 airborne vs Sentinel-2 comparison (notes B1); Wang 2024 Acta Hort. full text (notes NEW-2026-12-06: almond leaf N, 40 cm airborne vs 10 m, r² 0.72–0.79 and 0.50–0.71). Portuguese aerial data: none. |
 | B-09 | Australian-to-Portuguese model transferability | Literature part done | Notes B1: Wang orchard is in Victoria, Australia; no transfer study exists (GAP-ANALYSIS G7). |
 | C-01 | Review Sentinel-5P research direction | Literature part done | C list §1 (Veefkind): Sentinel-5P is atmospheric; no agricultural SR use found. |
 | C-02 | Compare Sentinel-5P and Sentinel-2 instruments | Literature part done | C list §1 (Drusch vs Veefkind). |
 | C-03 | Implement conventional interpolation baselines | Blocked on data or experiments | Literature: Brodu2017super as classical baseline. Implementation is outside this literature task. |
 | C-04 | Investigate DSen2 and SEN2SR | Partly done | DSen2 and SEN2SR annotated; SEN2SR full text not yet found. |
-| C-05 | Evaluate SEN2NAIP and related datasets | Partly done | SEN2NAIP annotated (US only); OpenSR-test datasets noted (notes C2). |
+| C-05 | Evaluate SEN2NAIP and related datasets | Partly done | SEN2NAIP annotated (US only); OpenSR-test datasets noted (notes C2). 6 Dec: SEN2VENµS read (29 sites, 132,955 patches, 5 m targets; notes NEW-2026-12-06); licence still to check. |
 | C-06 | Investigate CNNs, GANs, transformers and diffusion models | Literature part done | C list §3 (SRCNN, EDSR, SRGAN, ESRGAN, SwinIR, SR3); notes C1 compares transformer vs diffusion. |
 | C-07 | Measure spectral fidelity and artificial-detail risks | Literature part done | C list §4, notes C2 (OpenSR-test hallucination metrics), Blau2018perception. |
 | C-08 | Validate against independent high-resolution imagery | Blocked on data or experiments | Needs same-day Portuguese orthophoto pairs; licence check on DGT orthophotos. |
