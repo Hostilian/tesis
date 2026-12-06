@@ -36,6 +36,9 @@
   li { margin:3px 0; }
   .box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
   .legend-note { font-size:12px; color:var(--muted); margin-top:4px; }
+  #ndvi-chart svg { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  #ndvi-table table { margin-top:8px; }
+  button:disabled { background:#9fb5ac; cursor:default; }
   @media (max-width: 860px) { main { grid-template-columns: 1fr; } #map { min-height:420px; } aside { border-left:0; border-top:1px solid var(--line); } }
 </style>
 </head>
@@ -70,7 +73,16 @@
     <div class="box" id="soil-box"><p class="small">Waiting for a point.</p></div>
     <p class="legend-note">Source: ISRIC SoilGrids 2.0 (CC BY 4.0). Predicted from global soil profiles and covariates at about 250 m. The mean is a prediction. Uncertainty ranges are not shown here. No local laboratory check has been done for these values.</p>
 
-    <h2>5. What this page cannot tell you</h2>
+    <h2>5. Vegetation over time, Sentinel-2 NDVI <span class="tag">observation-derived</span></h2>
+    <div class="box">
+      <p class="small">One value per calendar month, 2018–2025. Best scene per month under 30 % cloud. Clouds, shadows and no-data pixels are masked with the Sentinel-2 scene classification layer. NDVI is the median of the valid pixels in a 3 × 3 window (about 30 m) around the point. Reading takes a minute or two, one request per scene.</p>
+      <p><button type="button" id="ndvi-run" disabled>Read NDVI series</button> <span class="small" id="ndvi-status">Choose a point first.</span></p>
+      <div id="ndvi-chart"></div>
+      <div id="ndvi-table"></div>
+    </div>
+    <p class="legend-note">Source: Sentinel-2 L2A from Copernicus, via Element84 Earth Search (open licence). NDVI shows how green the surface is. It does not show why: crop, irrigation, fallow or bare soil all look different. Not checked against field records for this point.</p>
+
+    <h2>6. What this page cannot tell you</h2>
     <ul class="small">
       <li>Yield, past management, irrigation, drainage or water rights.</li>
       <li>Contamination, legal limits or land-register status.</li>
@@ -82,10 +94,15 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous"></script>
+<script src="vendor/proj4-2.23.0.min.js"></script>
+<script src="vendor/geotiff-3.0.5.min.js"></script>
+<script src="ndvi.js"></script>
 <script>
 (function () {
   "use strict";
   var TIMEOUT_MS = 15000;
+  var current = null;     // { lat, lon } of the chosen point
+  var ndviCtl = null;     // AbortController for the running NDVI read
   var PT_BOX = { west: -9.6, south: 36.9, east: -6.2, north: 42.2 }; // mainland Portugal, approximate
   var SOIL = [
     { id: "phh2o", label: "pH in water", unit: "pH", note: "" },
@@ -170,6 +187,8 @@
     var q = "?lat=" + lat.toFixed(5) + "&lon=" + lon.toFixed(5);
     history.replaceState(null, "", q);
     var my = ++token;
+    current = { lat: lat, lon: lon };
+    resetNDVI();
     loadCOS(lat, lon, my);
     loadSoil(lat, lon, my);
   }
@@ -184,7 +203,7 @@
   });
   document.getElementById("clear").addEventListener("click", function () {
     if (marker) map.removeLayer(marker);
-    marker = null; token++;
+    marker = null; token++; current = null; resetNDVI();
     document.getElementById("lat").value = ""; document.getElementById("lon").value = "";
     setStatus("point-status", "Click the map or enter a point to start.", false);
     document.getElementById("cos-box").innerHTML = '<p class="small">Waiting for a point.</p>';
@@ -256,6 +275,74 @@
       box.innerHTML = '<p class="small err">SoilGrids not reachable (' + esc(e.message) + '). Try again later. Source: <a href="https://soilgrids.org" target="_blank" rel="noopener">soilgrids.org</a>.</p>';
     });
   }
+
+  // ---- NDVI series (ndvi.js) ----
+  function setText(id, t) { document.getElementById(id).textContent = t; }
+  function resetNDVI() {
+    if (ndviCtl) { ndviCtl.abort(); ndviCtl = null; }
+    document.getElementById("ndvi-chart").innerHTML = "";
+    document.getElementById("ndvi-table").innerHTML = "";
+    document.getElementById("ndvi-run").disabled = !current;
+    setText("ndvi-status", current ? "Ready. Reads the public Sentinel-2 archive for this point." : "Choose a point first.");
+  }
+  function medianOf(a) {
+    if (!a.length) return null;
+    var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  function renderNDVI(res) {
+    var chart = document.getElementById("ndvi-chart"), table = document.getElementById("ndvi-table");
+    if (!res.points.length) { setText("ndvi-status", res.notes || "No readable values for this point."); return; }
+    var good = res.points.filter(function (p) { return p.ndvi !== null; });
+    setText("ndvi-status", good.length + " of " + res.points.length + " months have a value" + (res.failures ? "; " + res.failures + " scene reads failed" : "") + ".");
+    if (!good.length) { chart.innerHTML = '<p class="small">Every month was masked (cloud, shadow or no data) or failed to read.</p>'; return; }
+    var W = 420, H = 200, L = 36, R = 10, T = 10, B = 26;
+    var t0 = Date.UTC(2018, 0, 1), t1 = Date.UTC(2026, 0, 1);
+    function x(d) { var t = Date.parse(d + "T00:00:00Z"); return L + (t - t0) / (t1 - t0) * (W - L - R); }
+    function y(v) { return T + (1 - (v + 0.2) / 1.2) * (H - T - B); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly NDVI at the point, 2018 to 2025">';
+    [-0.2, 0, 0.5, 1].forEach(function (v) {
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e3e8e5"/>';
+      svg += '<text x="' + (L - 4) + '" y="' + (y(v) + 4) + '" font-size="10" text-anchor="end" fill="#5a625e">' + v + '</text>';
+    });
+    for (var yr = 2018; yr <= 2026; yr++) {
+      var xx = x(yr + "-01-01");
+      svg += '<line x1="' + xx + '" x2="' + xx + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#f0f3f1"/>';
+      if (yr < 2026) svg += '<text x="' + xx + '" y="' + (H - 8) + '" font-size="10" fill="#5a625e">' + yr + '</text>';
+    }
+    good.forEach(function (p) {
+      svg += '<circle cx="' + x(p.date).toFixed(1) + '" cy="' + y(p.ndvi).toFixed(1) + '" r="2.6" fill="#1f6f54"><title>' + esc(p.date) + ': NDVI ' + p.ndvi.toFixed(3) + ' (' + p.valid + ' of 9 pixels valid, cloud cover ' + Number(p.cloud).toFixed(0) + ' %)</title></circle>';
+    });
+    svg += '</svg>';
+    chart.innerHTML = svg;
+
+    var html = '<table><tr><th>Year</th><th>Jun–Sep median NDVI</th><th>Months with a value</th></tr>';
+    for (var year = 2018; year <= 2025; year++) {
+      var vals = good.filter(function (p) { var m = +p.month.slice(5, 7); return p.month.slice(0, 4) == year && m >= 6 && m <= 9; }).map(function (p) { return p.ndvi; });
+      var med = medianOf(vals);
+      html += '<tr><td>' + year + '</td><td>' + (med === null ? '<span class="small">no value</span>' : med.toFixed(2)) + '</td><td>' + vals.length + ' of 4</td></tr>';
+    }
+    html += '</table><p class="small">Summer medians compare the same season across years. One year is not a trend. Values are not checked against field records.</p>';
+    table.innerHTML = html;
+  }
+  document.getElementById("ndvi-run").addEventListener("click", function () {
+    if (!current) return;
+    var btn = this, pt = current, my = token;
+    if (!window.FarmNDVI) { setText("ndvi-status", "The NDVI script did not load. The other panels still work."); return; }
+    if (ndviCtl) ndviCtl.abort();
+    ndviCtl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    btn.disabled = true;
+    setText("ndvi-status", "Starting…");
+    FarmNDVI.run(pt.lat, pt.lon, "2018-01-01", "2025-12-31", {
+      signal: ndviCtl ? ndviCtl.signal : undefined,
+      onProgress: function (t) { if (my === token) setText("ndvi-status", t); }
+    }).then(function (res) {
+      if (my === token) renderNDVI(res);
+    }, function (e) {
+      if (my !== token || (e && e.name === "AbortError")) return;
+      setText("ndvi-status", "Not available (" + (e && e.message ? e.message : "unknown error") + "). Try again later.");
+    }).then(function () { if (my === token) btn.disabled = false; });
+  });
 
   // restore a shared point from the address bar
   var qs = new URLSearchParams(location.search);

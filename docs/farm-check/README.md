@@ -12,6 +12,8 @@ For any point the user picks on a map, the page shows:
 
 Each panel names its source and its status. Each feed fails on its own. A dead feed shows a message, and the other panels keep working.
 
+4. **Vegetation over time (NDVI).** One value per calendar month, 2018–2025, from the best Sentinel-2 L2A scene per month under 30 % cloud (Element84 Earth Search). Clouds, shadows and no-data pixels are masked with the scene classification layer. NDVI is the median of valid pixels in a 3 × 3 window. Method and code: `ndvi.js`. Libraries vendored in `vendor/`: geotiff.js 3.0.5 and proj4js 2.23.0, both MIT.
+
 ## Labels
 
 | Panel | Label | Meaning |
@@ -34,6 +36,13 @@ Each panel names its source and its status. Each feed fails on its own. A dead f
 - COS: DGT, reuse under the provider's terms.
 - The globe ideas (dark console, heads-up readouts, a flying camera) come from God's Eye View (MIT, Bilawal Sidhu). See [`../v6/SOURCES.md`](../v6/SOURCES.md). This page copies no code from it. The DMS formatter is written here.
 
+## NDVI testing (6 Dec 2026)
+
+- Synthetic test only. A local server (range requests) served GeoTIFFs written by the test script, with known reflectance. The catalogue call was mocked.
+- Expected and got: Jun–Sep median for 2019 = 0.48 (hand calculation from the set reflectances: 0.477). A cloud-masked month was dropped; 11 of 12 months had a value.
+- Not checked: live Earth Search and live COG reads. The build sandbox cannot reach them. Their asset names (red, nir, scl) and the STAC fields are assumed from the public v1 catalogue and need one live check.
+- The screenshot of the chart is from this synthetic data. It is not a result for any place.
+
 ## Testing (6 Dec 2026)
 
 Command used: headless Chromium through the pre-installed Playwright, page loaded from `file://`, external feeds mocked, Leaflet served from the npm package `leaflet@1.9.4`.
@@ -49,8 +58,7 @@ Not checked: the live services. The build sandbox has no route to ISRIC, DGT, EO
 
 ## Open decisions for the owner
 
-1. Add a Sentinel-2 point time series (NDVI from a public STAC catalogue, read in the browser). This is a larger build and needs its own check against the pipeline.
-2. Keep or drop the EOX layers, given their non-commercial licence, if the site is ever used commercially.
+1. Keep or drop the EOX layers, given their non-commercial licence, if the site is ever used commercially.
 
 ## Thesis note (fact list, for the author)
 
