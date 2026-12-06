@@ -1,0 +1,45 @@
+name: Literature citation map (OpenAlex)
+
+# Literature-review support. Fetches public OpenAlex metadata for the DOIs in
+# docs/research-convergence/literature/literature.bib and commits the snapshot
+# and generated tables back to the same branch. Runs on manual dispatch, or on a
+# push to a claude/ branch that changes the tool. Never runs on main pushes.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'docs/research-convergence/literature/tools/citation_map.py'
+      - '.github/workflows/citation-map.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: citation-map-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  citation-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Self-test (offline)
+        run: python -I docs/research-convergence/literature/tools/citation_map.py --self-test
+      - name: Fetch from OpenAlex and render tables
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python -I docs/research-convergence/literature/tools/citation_map.py all
+      - name: Commit snapshot back to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/research-convergence/literature/citation-map/
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "research: OpenAlex citation map snapshot (workflow run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}
