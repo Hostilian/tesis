@@ -1,6 +1,7 @@
 /* Sentinel-2 NDVI at one point, one value per calendar month.
  * Public data only: Element84 Earth Search (STAC, Sentinel-2 L2A, Copernicus open licence).
- * Libraries (MIT, vendored in ./vendor): geotiff.js 3.0.5 (EOX IT Services GmbH), proj4js 2.23.0.
+ * Libraries and code (MIT, vendored in ./vendor): geotiff.js 3.0.5 (EOX IT Services GmbH);
+ * UTM projection from God's Eye View (gev-utm.js, Bilawal Sidhu), checked against proj4js to nanometres.
  * Method, stated on the page too:
  *   - per month, keep the scene with the lowest eo:cloud_cover (under 30 %);
  *   - mask pixels with the Scene Classification layer (SCL): no data, saturated, cloud shadow,
@@ -16,16 +17,6 @@
   var STAC = "https://earth-search.aws.element84.com/v1/search";
   var MAX_PAGES = 6;
   var BAD_SCL = [0, 1, 3, 8, 9, 10];
-
-  function ensureUTM(epsg) {
-    var code = "EPSG:" + epsg;
-    if (!proj4.defs(code)) {
-      var zone = epsg % 100;
-      var south = epsg >= 32700;
-      proj4.defs(code, "+proj=utm +zone=" + zone + (south ? " +south" : "") + " +datum=WGS84 +units=m +no_defs");
-    }
-    return code;
-  }
 
   function searchItems(lon, lat, from, to, signal) {
     var body = {
@@ -71,7 +62,7 @@
   // read a 3 x 3 window around (lon, lat) from one COG band; returns flat array or throws
   function window3x3(href, epsg, lon, lat) {
     return GeoTIFF.fromUrl(href).then(function (tiff) { return tiff.getImage(); }).then(function (img) {
-      var xy = proj4("EPSG:4326", ensureUTM(epsg), [lon, lat]);
+      var xy = gevUTM.lonLatToUtm(lon, lat, gevUTM.utmFromEpsg(epsg));
       var o = img.getOrigin(), r = img.getResolution();
       var col = Math.floor((xy[0] - o[0]) / r[0]);
       var row = Math.floor((xy[1] - o[1]) / r[1]);

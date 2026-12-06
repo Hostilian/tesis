@@ -12,7 +12,7 @@ For any point the user picks on a map, the page shows:
 
 Each panel names its source and its status. Each feed fails on its own. A dead feed shows a message, and the other panels keep working.
 
-4. **Vegetation over time (NDVI).** One value per calendar month, 2018–2025, from the best Sentinel-2 L2A scene per month under 30 % cloud (Element84 Earth Search). Clouds, shadows and no-data pixels are masked with the scene classification layer. NDVI is the median of valid pixels in a 3 × 3 window. Method and code: `ndvi.js`. Libraries vendored in `vendor/`: geotiff.js 3.0.5 and proj4js 2.23.0, both MIT.
+4. **Vegetation over time (NDVI).** One value per calendar month, 2018–2025, from the best Sentinel-2 L2A scene per month under 30 % cloud (Element84 Earth Search). Clouds, shadows and no-data pixels are masked with the scene classification layer. NDVI is the median of valid pixels in a 3 × 3 window. Method and code: `ndvi.js`. Libraries vendored in `vendor/`: geotiff.js 3.0.5 (MIT). UTM projection in `vendor/gev-utm.js`, copied from God's Eye View (MIT), checked against proj4js to nanometres on five test points; proj4js is no longer used.
 
 ## Labels
 
@@ -30,6 +30,8 @@ Each panel names its source and its status. Each feed fails on its own. A dead f
 
 ## Reuse and licences
 
+- geotiff.js 3.0.5 (MIT), licence in `vendor/LICENSE-geotiff.txt`.
+- God's Eye View UTM (MIT): `vendor/gev-utm.js`.
 - Leaflet 1.9.4 (BSD-2-Clause), loaded from jsDelivr with the same SRI hashes as `docs/soil5.html`.
 - Sentinel-2 cloudless mosaics: EOX, CC BY-NC-SA 4.0. Non-commercial use only.
 - SoilGrids: ISRIC, CC BY 4.0.
