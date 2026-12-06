@@ -66,8 +66,9 @@ def candidates(w: dict, doi: str | None, email: str | None) -> list[tuple[str, s
             for loc in j.get("oa_locations") or []:
                 if loc.get("url_for_pdf"):
                     urls.append((loc["url_for_pdf"], loc.get("license") or ""))
-        except Exception:
-            pass
+        except Exception as e:  # noqa: BLE001
+            # Unpaywall is only a fallback: on any error keep the OpenAlex links.
+            print(f"  unpaywall lookup failed for {doi}: {type(e).__name__}", file=sys.stderr)
     seen, uniq = set(), []
     for u, lic in urls:
         if u not in seen:
