@@ -8,15 +8,17 @@ A university login opens only the journals that university pays for. Eren's CZU 
 (Elsevier) earlier on 6 Dec, and his Portuguese connection gets Springer journals and Wiley through b-on. CZU does not
 subscribe to IEEE Xplore, Acta Horticulturae (ISHS), Science, Nature's subscription journals, Taylor & Francis,
 Oxford or Cambridge journals as far as this check shows, and no licence covers single Springer book chapters.
-Those papers need someone at a university that pays for them, such as Universidade de Évora.
+Eren's Universidade de Évora login then opened IEEE, Taylor & Francis and Nature (main journal). What is
+left needs someone whose library pays for those journals, or the authors themselves.
 
 ## Summary
 
 - **3 papers: already held** as private PDFs, though the run listed them as missing.
+- **14 papers: fetched through the Universidade de Évora login** (IEEE, Taylor & Francis, Nature).
 - **159 papers: Eren can download them now** with the CZU login or as open access (Elsevier ones once
   ScienceDirect lifts the temporary block).
-- **9 papers: a free legal copy exists** elsewhere (CVF, arXiv, authors' site, NASA).
-- **29 papers: still locked.** These are the request lists for Paul (programmes A, B, E) and Saad
+- **10 papers: a free legal copy exists** elsewhere (CVF, arXiv, authors' site, NASA).
+- **14 papers: still locked.** These are the request lists for Paul (programmes A, B, E) and Saad
   (programmes C, D).
 
 ## By publisher
@@ -30,55 +32,59 @@ Those papers need someone at a university that pays for them, such as Universida
 | Wiley | 8 | get | Open: full text and PDF shown, no purchase prompt. |
 | Taylor & Francis | 6 | ask | No access through CZU or b-on IP: page offers 'Purchase'. |
 | ISHS | 4 | ask | No access: Acta Horticulturae is sold by ISHS; neither CZU nor b-on covers it. |
-| Science | 3 | ask | No access: Science page shows 'NO ACCESS'. |
-| Oxford UP | 3 | ask | No access: page offers 'Purchase' or institutional sign-in. |
-| Nature | 3 | ask | No access: Nature subscription journal page offers 'Purchase'. |
+| Science | 3 | ask | No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution. |
+| Oxford UP | 3 | ask | No access through CZU or b-on; the page still offers 'Purchase' after the Evora login. |
+| Nature | 3 | ask | No access through CZU, b-on or the Evora login: the page still offers 'Buy or subscribe'. |
 | none | 3 | ask | No DOI and no open copy found. |
 | Springer OA | 2 | get | Open access journal: click on the publisher page. |
 | Nature OA | 2 | get | Open access: 'Download PDF' shown. |
-| Springer book | 2 | ask | No access: Springer book chapter offers 'Buy chapter'; book licences are not covered. |
+| Springer book | 2 | ask | No access: 'Buy chapter' through CZU, b-on and the Evora login; this book is not licensed. |
 | SJAR OA | 1 | get | Open access journal: click on the publisher page. |
 | ACM | 1 | get | Open: ACM Digital Library shows 'Download PDF' (ACM is open access). |
-| Cambridge | 1 | ask | No access: page shows 'Get access' / 'Article purchase'. |
+| Cambridge | 1 | ask | No access: still 'Get access' after signing in as Universidade de Evora. |
 | Copernicus OA | 1 | get | Open access journal: click on the publisher page. |
 | Ubiquity OA | 1 | get | Open access journal: click on the publisher page. |
 | Science OA | 1 | get | Open access journal: click on the publisher page. |
 
-## Still locked (29)
+## Still locked (14)
 
 | Prog | Paper | Year | Venue | DOI | Why |
 |---|---|---|---|---|---|
-| A | Khazaei: Satellite Soil Observation (SatSoil): extraction of bare soil reflectance for soil organic carbon mapping on G | 2025 | Canadian Journal of Remote Sensing | [10.1080/07038992.2025.2597003](https://doi.org/10.1080/07038992.2025.2597003) | No access through CZU or b-on IP: page offers 'Purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
 | B | Arquero: Flowering and maturation dates of the main early-blooming almond Spanish varieties | 2011 | Acta Horticulturae 912, 95-97 | [10.17660/actahortic.2011.912.12](https://doi.org/10.17660/actahortic.2011.912.12) | No access: Acta Horticulturae is sold by ISHS; neither CZU nor b-on covers it. |
 | B | Queirós: Training systems for a super high-density almond orchard with 'Soleta' and 'Lauranne' cultivars | 2026 | Acta Horticulturae 1457 | [10.17660/actahortic.2026.1457.11](https://doi.org/10.17660/actahortic.2026.1457.11) | No access: Acta Horticulturae is sold by ISHS; neither CZU nor b-on covers it. |
 | B | Doll: Almond production in Portugal: planting trends and production challenges within a developing industry | 2021 | Acta Horticulturae | [10.17660/actahortic.2021.1327.33](https://doi.org/10.17660/actahortic.2021.1327.33) | No access: Acta Horticulturae is sold by ISHS; neither CZU nor b-on covers it. |
 | B | Wang: Monitoring leaf nitrogen in almond orchards using airborne hyperspectral and Sentinel-2 imagery | 2024 | Acta Horticulturae | [10.17660/actahortic.2024.1395.20](https://doi.org/10.17660/actahortic.2024.1395.20) | No access: Acta Horticulturae is sold by ISHS; neither CZU nor b-on covers it. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| D | Gao: On the blending of the Landsat and MODIS surface reflectance: predicting daily Landsat surface reflectance | 2006 | IEEE Transactions on Geoscience and Remo | [10.1109/tgrs.2006.872081](https://doi.org/10.1109/tgrs.2006.872081) | No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer. |
-| D | Gebbers: Precision Agriculture and Food Security | 2010 | Science | [10.1126/science.1183899](https://doi.org/10.1126/science.1183899) | No access: Science page shows 'NO ACCESS'. |
-| D | Schmitt: Data Fusion and Remote Sensing: An ever-growing relationship | 2016 | IEEE Geoscience and Remote Sensing Magaz | [10.1109/mgrs.2016.2561021](https://doi.org/10.1109/mgrs.2016.2561021) | No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer. |
-| E | Benjamini: Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing | 1995 | Journal of the Royal Statistical Society | [10.1111/j.2517-6161.1995.tb02031.x](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) | No access: page offers 'Purchase' or institutional sign-in. |
-| E | Hansen: High-Resolution Global Maps of 21st-Century Forest Cover Change | 2013 | Science | [10.1126/science.1244693](https://doi.org/10.1126/science.1244693) | No access: Science page shows 'NO ACCESS'. |
-| E | Liu: Isolation Forest | 2008 | Proceedings | [10.1109/icdm.2008.17](https://doi.org/10.1109/icdm.2008.17) | No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer. |
-| E | Lu: Change detection techniques | 2004 | International Journal of Remote Sensing | [10.1080/0143116031000139863](https://doi.org/10.1080/0143116031000139863) | No access through CZU or b-on IP: page offers 'Purchase'. |
-| E | Murteira: Agricultural Intensification in the Alentejo Region: Effects on Water Quality and Water Suitability for Irriga | 2024 | Landscape series | [10.1007/978-3-031-57956-1_32](https://doi.org/10.1007/978-3-031-57956-1_32) | No access: Springer book chapter offers 'Buy chapter'; book licences are not covered. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | Pekel: High-resolution mapping of global surface water and its long-term changes | 2016 | Nature | [10.1038/nature20584](https://doi.org/10.1038/nature20584) | No access: Nature subscription journal page offers 'Purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | Pereira: Geology of the recently discovered massive and stockwork sulphide mineralization at Semblana, Rosa Magra and M | 2021 | Geological Magazine | [10.1017/s0016756820001284](https://doi.org/10.1017/s0016756820001284) | No access: page shows 'Get access' / 'Article purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | Singh: Review Article Digital change detection techniques using remotely-sensed data | 1989 | International Journal of Remote Sensing | [10.1080/01431168908903939](https://doi.org/10.1080/01431168908903939) | No access through CZU or b-on IP: page offers 'Purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | Woodcock: Free Access to Landsat Imagery | 2008 | Science | [10.1126/science.320.5879.1011a](https://doi.org/10.1126/science.320.5879.1011a) | No access: Science page shows 'NO ACCESS'. |
-| B | Baret: Quantification of plant stress using remote sensing observations and crop models: the case of nitrogen managem | 2006 | Journal of Experimental Botany | [10.1093/jxb/erl231](https://doi.org/10.1093/jxb/erl231) | No access: page offers 'Purchase' or institutional sign-in. |
+| D | Gebbers: Precision Agriculture and Food Security | 2010 | Science | [10.1126/science.1183899](https://doi.org/10.1126/science.1183899) | No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution. |
+| E | Benjamini: Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing | 1995 | Journal of the Royal Statistical Society | [10.1111/j.2517-6161.1995.tb02031.x](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) | No access through CZU or b-on; the page still offers 'Purchase' after the Evora login. |
+| E | Hansen: High-Resolution Global Maps of 21st-Century Forest Cover Change | 2013 | Science | [10.1126/science.1244693](https://doi.org/10.1126/science.1244693) | No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution. |
+| E | Murteira: Agricultural Intensification in the Alentejo Region: Effects on Water Quality and Water Suitability for Irriga | 2024 | Landscape series | [10.1007/978-3-031-57956-1_32](https://doi.org/10.1007/978-3-031-57956-1_32) | No access: 'Buy chapter' through CZU, b-on and the Evora login; this book is not licensed. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
+| E | Pereira: Geology of the recently discovered massive and stockwork sulphide mineralization at Semblana, Rosa Magra and M | 2021 | Geological Magazine | [10.1017/s0016756820001284](https://doi.org/10.1017/s0016756820001284) | No access: still 'Get access' after signing in as Universidade de Evora. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
+| E | Woodcock: Free Access to Landsat Imagery | 2008 | Science | [10.1126/science.320.5879.1011a](https://doi.org/10.1126/science.320.5879.1011a) | No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution. |
+| B | Baret: Quantification of plant stress using remote sensing observations and crop models: the case of nitrogen managem | 2006 | Journal of Experimental Botany | [10.1093/jxb/erl231](https://doi.org/10.1093/jxb/erl231) | No access through CZU or b-on; the page still offers 'Purchase' after the Evora login. |
 | B | Barnes: Coincident detection of crop water stress, nitrogen status and canopy density using ground-based multispectral | 2000 |  | no DOI | No DOI and no open copy found. |
-| B | Clevers: Using Hyperspectral Remote Sensing Data for Retrieving Canopy Chlorophyll and Nitrogen Content | 2011 | IEEE Journal of Selected Topics in Appli | [10.1109/jstars.2011.2176468](https://doi.org/10.1109/jstars.2011.2176468) | No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer. |
-| B | Zarco‐Tejada: Previsual symptoms of Xylella fastidiosa infection revealed in spectral plant-trait alterations | 2018 | Nature Plants | [10.1038/s41477-018-0189-7](https://doi.org/10.1038/s41477-018-0189-7) | No access: Nature subscription journal page offers 'Purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| C | Sdraka: Deep Learning for Downscaling Remote Sensing Images: Fusion and super-resolution | 2022 | IEEE Geoscience and Remote Sensing Magaz | [10.1109/mgrs.2022.3171836](https://doi.org/10.1109/mgrs.2022.3171836) | No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer. |
-| D | Gao: Fusing Landsat and MODIS Data for Vegetation Monitoring | 2015 | IEEE Geoscience and Remote Sensing Magaz | [10.1109/mgrs.2015.2434351](https://doi.org/10.1109/mgrs.2015.2434351) | No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer. |
-| D | Masek: A Landsat Surface Reflectance Dataset for North America, 1990–2000 | 2006 | IEEE Geoscience and Remote Sensing Lette | [10.1109/lgrs.2005.857030](https://doi.org/10.1109/lgrs.2005.857030) | No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| D | Zeng: Optical vegetation indices for monitoring terrestrial ecosystems globally | 2022 | Nature Reviews Earth & Environment | [10.1038/s43017-022-00298-5](https://doi.org/10.1038/s43017-022-00298-5) | No access: Nature subscription journal page offers 'Purchase'. |
-| E | Banskota: Forest Monitoring Using Landsat Time Series Data: A Review | 2014 | Canadian Journal of Remote Sensing | [10.1080/07038992.2014.987376](https://doi.org/10.1080/07038992.2014.987376) | No access through CZU or b-on IP: page offers 'Purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | Fassnacht: Remote sensing in forestry: current challenges, considerations and directions | 2023 | Forestry An International Journal of For | [10.1093/forestry/cpad024](https://doi.org/10.1093/forestry/cpad024) | No access: page offers 'Purchase' or institutional sign-in. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | White: Pixel-Based Image Compositing for Large-Area Dense Time Series Applications and Science | 2014 | Canadian Journal of Remote Sensing | [10.1080/07038992.2014.945827](https://doi.org/10.1080/07038992.2014.945827) | No access through CZU or b-on IP: page offers 'Purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | Wulder: Land cover 2.0 | 2018 | International Journal of Remote Sensing | [10.1080/01431161.2018.1452075](https://doi.org/10.1080/01431161.2018.1452075) | No access through CZU or b-on IP: page offers 'Purchase'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
+| B | Zarco‐Tejada: Previsual symptoms of Xylella fastidiosa infection revealed in spectral plant-trait alterations | 2018 | Nature Plants | [10.1038/s41477-018-0189-7](https://doi.org/10.1038/s41477-018-0189-7) | No access through CZU, b-on or the Evora login: the page still offers 'Buy or subscribe'. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
+| D | Zeng: Optical vegetation indices for monitoring terrestrial ecosystems globally | 2022 | Nature Reviews Earth & Environment | [10.1038/s43017-022-00298-5](https://doi.org/10.1038/s43017-022-00298-5) | No access through CZU, b-on or the Evora login: the page still offers 'Buy or subscribe'. |
 
-## Free copy elsewhere (9)
+## Fetched through the Évora login (14)
+
+| Prog | Paper | Year | Venue | DOI | Why |
+|---|---|---|---|---|---|
+| A | Khazaei: Satellite Soil Observation (SatSoil): extraction of bare soil reflectance for soil organic carbon mapping on G | 2025 | Canadian Journal of Remote Sensing | [10.1080/07038992.2025.2597003](https://doi.org/10.1080/07038992.2025.2597003) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| D | Gao: On the blending of the Landsat and MODIS surface reflectance: predicting daily Landsat surface reflectance | 2006 | IEEE Transactions on Geoscience and Remo | [10.1109/tgrs.2006.872081](https://doi.org/10.1109/tgrs.2006.872081) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| D | Schmitt: Data Fusion and Remote Sensing: An ever-growing relationship | 2016 | IEEE Geoscience and Remote Sensing Magaz | [10.1109/mgrs.2016.2561021](https://doi.org/10.1109/mgrs.2016.2561021) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| E | Liu: Isolation Forest | 2008 | Proceedings | [10.1109/icdm.2008.17](https://doi.org/10.1109/icdm.2008.17) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| E | Lu: Change detection techniques | 2004 | International Journal of Remote Sensing | [10.1080/0143116031000139863](https://doi.org/10.1080/0143116031000139863) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| E | Pekel: High-resolution mapping of global surface water and its long-term changes | 2016 | Nature | [10.1038/nature20584](https://doi.org/10.1038/nature20584) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| E | Singh: Review Article Digital change detection techniques using remotely-sensed data | 1989 | International Journal of Remote Sensing | [10.1080/01431168908903939](https://doi.org/10.1080/01431168908903939) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| B | Clevers: Using Hyperspectral Remote Sensing Data for Retrieving Canopy Chlorophyll and Nitrogen Content | 2011 | IEEE Journal of Selected Topics in Appli | [10.1109/jstars.2011.2176468](https://doi.org/10.1109/jstars.2011.2176468) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| C | Sdraka: Deep Learning for Downscaling Remote Sensing Images: Fusion and super-resolution | 2022 | IEEE Geoscience and Remote Sensing Magaz | [10.1109/mgrs.2022.3171836](https://doi.org/10.1109/mgrs.2022.3171836) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| D | Gao: Fusing Landsat and MODIS Data for Vegetation Monitoring | 2015 | IEEE Geoscience and Remote Sensing Magaz | [10.1109/mgrs.2015.2434351](https://doi.org/10.1109/mgrs.2015.2434351) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| D | Masek: A Landsat Surface Reflectance Dataset for North America, 1990–2000 | 2006 | IEEE Geoscience and Remote Sensing Lette | [10.1109/lgrs.2005.857030](https://doi.org/10.1109/lgrs.2005.857030) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| E | Banskota: Forest Monitoring Using Landsat Time Series Data: A Review | 2014 | Canadian Journal of Remote Sensing | [10.1080/07038992.2014.987376](https://doi.org/10.1080/07038992.2014.987376) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| E | White: Pixel-Based Image Compositing for Large-Area Dense Time Series Applications and Science | 2014 | Canadian Journal of Remote Sensing | [10.1080/07038992.2014.945827](https://doi.org/10.1080/07038992.2014.945827) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+| E | Wulder: Land cover 2.0 | 2018 | International Journal of Remote Sensing | [10.1080/01431161.2018.1452075](https://doi.org/10.1080/01431161.2018.1452075) | Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec. |
+
+## Free copy elsewhere (10)
 
 | Prog | Paper | Year | Venue | DOI | Why |
 |---|---|---|---|---|---|
@@ -91,6 +97,7 @@ Those papers need someone at a university that pays for them, such as Universida
 | C | Huang: Single image super-resolution from transformed self-exemplars | 2015 | IEEE Computer Society Conference on Comp | [10.1109/cvpr.2015.7299156](https://doi.org/10.1109/cvpr.2015.7299156) | Free on CVF Open Access (openaccess.thecvf.com). |
 | C | Kingma: Adam: A Method for Stochastic Optimization | 2015 | UvA-DARE (University of Amsterdam) | no DOI | Free on arXiv (1412.6980). |
 | C | Michel: Revisiting Remote Sensing Cross-Sensor Single Image Super-Resolution: The Overlooked Impact of Geometric and R | 2025 | IEEE Transactions on Geoscience and Remo | [10.1109/tgrs.2025.3572548](https://doi.org/10.1109/tgrs.2025.3572548) | OpenAlex lists an open copy; also on arXiv. |
+| E | Fassnacht: Remote sensing in forestry: current challenges, considerations and directions | 2023 | Forestry An International Journal of For | [10.1093/forestry/cpad024](https://doi.org/10.1093/forestry/cpad024) | Open access on Oxford Academic: click 'PDF' on the article page. |
 
 ## Download now with CZU or as open access (159)
 

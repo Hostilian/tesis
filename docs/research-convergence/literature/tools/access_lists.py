@@ -45,12 +45,12 @@ ACCESS = {
     "SJAR OA": ("get", "Open access journal: click on the publisher page."),
     "IEEE": ("ask", "No access: CZU is not an IEEE Xplore customer ('Sign in to Continue Reading'). Universidade de Evora is an IEEE customer."),
     "Taylor & Francis": ("ask", "No access through CZU or b-on IP: page offers 'Purchase'."),
-    "Nature": ("ask", "No access: Nature subscription journal page offers 'Purchase'."),
-    "Science": ("ask", "No access: Science page shows 'NO ACCESS'."),
-    "Oxford UP": ("ask", "No access: page offers 'Purchase' or institutional sign-in."),
-    "Cambridge": ("ask", "No access: page shows 'Get access' / 'Article purchase'."),
+    "Nature": ("ask", "No access through CZU, b-on or the Evora login: the page still offers 'Buy or subscribe'."),
+    "Science": ("ask", "No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution."),
+    "Oxford UP": ("ask", "No access through CZU or b-on; the page still offers 'Purchase' after the Evora login."),
+    "Cambridge": ("ask", "No access: still 'Get access' after signing in as Universidade de Evora."),
     "ISHS": ("ask", "No access: Acta Horticulturae is sold by ISHS; neither CZU nor b-on covers it."),
-    "Springer book": ("ask", "No access: Springer book chapter offers 'Buy chapter'; book licences are not covered."),
+    "Springer book": ("ask", "No access: 'Buy chapter' through CZU, b-on and the Evora login; this book is not licensed."),
     "none": ("ask", "No DOI and no open copy found."),
 }
 
@@ -64,11 +64,24 @@ FREE = {
     "10.1109/tip.2003.819861": "Free reprint on the authors' NYU site (cns.nyu.edu, wang03-reprint.pdf).",
     "10.1007/978-3-319-10593-2_13": "Extended version free on arXiv (1501.00092).",
     "W2964121744": "Free on arXiv (1412.6980).",
+    "10.1093/forestry/cpad024": "Open access on Oxford Academic: click 'PDF' on the article page.",
     "W1662323679": "Free on the NASA Technical Reports Server (NTRS).",
 }
 
 # Already held as private PDFs (project files thesis-literature/fulltext-private).
 HELD = {"W4283693967", "W4405526915", "W4405399379"}
+
+# Fetched as PDFs on 6 Dec 2026 in Eren's Chrome after he signed in to
+# Universidade de Evora (IEEE institutional login). Saved to his Downloads folder.
+GOT_EVORA = {
+    "10.1109/tgrs.2006.872081", "10.1109/mgrs.2016.2561021", "10.1109/icdm.2008.17",
+    "10.1109/jstars.2011.2176468", "10.1109/mgrs.2022.3171836", "10.1109/mgrs.2015.2434351",
+    "10.1109/lgrs.2005.857030",
+    # Taylor & Francis and Nature, through b-on for Universidade de Evora (OpenAthens).
+    "10.1080/0143116031000139863", "10.1080/01431168908903939", "10.1080/07038992.2025.2597003",
+    "10.1080/07038992.2014.987376", "10.1080/07038992.2014.945827", "10.1080/01431161.2018.1452075",
+    "10.1038/nature20584",
+}
 
 PAUL = {"A", "B", "E"}
 SAAD = {"C", "D"}
@@ -95,6 +108,8 @@ def rows():
         key = doi or entry["wid"]
         if entry["wid"] in HELD:
             route, why = "held", "Already held as a private PDF."
+        elif key in GOT_EVORA:
+            route, why = "evora", "Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec."
         elif key in FREE:
             route, why = "free", FREE[key]
         elif route == "ask" and entry.get("status") != "no-open-copy":
@@ -130,7 +145,8 @@ Private. Literature-review support only. Built by `tools/access_lists.py` on 6 D
 
 These {len(mine)} papers (programmes {', '.join(sorted(progs))}) could not be got after every route was tried:
 the open-access run (OpenAlex, Unpaywall, publisher links), Eren's CZU login in Chrome, the b-on Portugal
-access on his connection, and a search for free author or repository copies. The last column says why
+access on his connection, his Universidade de Évora login (institutional and OpenAthens), and a search for
+free author or repository copies. The last column says why
 each one stays locked. The full check of all {len(rs)} missing papers is in `ACCESS-CHECK-2026-12-06.md`.
 
 """
@@ -140,7 +156,7 @@ each one stays locked. The full check of all {len(rs)} missing papers is in `ACC
 
 def main():
     rs = rows()
-    by = {k: [r for r in rs if r["route"] == k] for k in ("held", "get", "free", "ask")}
+    by = {k: [r for r in rs if r["route"] == k] for k in ("held", "evora", "get", "free", "ask")}
     counts = {}
     for r in rs:
         counts[r["pub"]] = counts.get(r["pub"], 0) + 1
@@ -156,11 +172,13 @@ A university login opens only the journals that university pays for. Eren's CZU 
 (Elsevier) earlier on 6 Dec, and his Portuguese connection gets Springer journals and Wiley through b-on. CZU does not
 subscribe to IEEE Xplore, Acta Horticulturae (ISHS), Science, Nature's subscription journals, Taylor & Francis,
 Oxford or Cambridge journals as far as this check shows, and no licence covers single Springer book chapters.
-Those papers need someone at a university that pays for them, such as Universidade de Évora.
+Eren's Universidade de Évora login then opened IEEE, Taylor & Francis and Nature (main journal). What is
+left needs someone whose library pays for those journals, or the authors themselves.
 
 ## Summary
 
 - **{len(by['held'])} papers: already held** as private PDFs, though the run listed them as missing.
+- **{len(by['evora'])} papers: fetched through the Universidade de Évora login** (IEEE, Taylor & Francis, Nature).
 - **{len(by['get'])} papers: Eren can download them now** with the CZU login or as open access (Elsevier ones once
   ScienceDirect lifts the temporary block).
 - **{len(by['free'])} papers: a free legal copy exists** elsewhere (CVF, arXiv, authors' site, NASA).
@@ -176,6 +194,10 @@ Those papers need someone at a university that pays for them, such as Universida
 ## Still locked ({len(by['ask'])})
 
 {table(by['ask'])}
+
+## Fetched through the Évora login ({len(by['evora'])})
+
+{table(by['evora'])}
 
 ## Free copy elsewhere ({len(by['free'])})
 
