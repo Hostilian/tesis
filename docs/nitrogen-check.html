@@ -86,6 +86,31 @@
   </table>
   </div>
 
+  <h2 style="font-size:1.2rem;margin:36px 0 12px">Related check: satellite against an aerial survey</h2>
+  <p class="lead">A different target from leaf nitrogen: green cover, not nitrogen. Pre-registered before the data were opened.</p>
+  <div class="wrap">
+  <table>
+    <thead><tr><th>Check</th><th>Validation split</th><th>Correlation (r)</th><th>Label</th><th>Source record</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Sentinel-2 green cover against the 2025 national 25 cm aerial survey</td>
+        <td>Unseen blocks</td>
+        <td class="num">0.95</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td>research repository, PR 90 (private source, available on request)</td>
+      </tr>
+      <tr>
+        <td>Same comparison, 100 m zones of unseen blocks</td>
+        <td>Unseen blocks, zone level</td>
+        <td class="num">0.96</td>
+        <td><span class="tag">observation-derived result</span></td>
+        <td>research repository, PR 90 (private source, available on request)</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Limits: "green cover" includes grass between tree rows. The check does not test thermal stress or single trees. A post-hoc run without three bare blocks gave 0.87 (blocks) and 0.92 (zones); that run was not the pre-registered test and is shown for transparency only.</p>
+
   <p class="note">Reference: the published Wang et al. 2024 almond method, copied and run on the same orchard data, gave r of -0.28 (PROSAIL) and -0.16 (SNAP) in PR 78. The best of 27 to 33 between-orchard combinations (r 0.34) is excluded as cherry-picked. The pre-registered second version reported 0.79 with a leak that was later found and disclosed in PR 74; that value is not used here. Corn data with a narrow nitrogen range showed no skill in PR 88.</p>
 
   <footer>
