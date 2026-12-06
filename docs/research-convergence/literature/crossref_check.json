@@ -1190,6 +1190,256 @@
    "venue": "Acta Horticulturae",
    "check": "Crossref /works record found for this DOI; title and authors in literature.bib copied from it",
    "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Li2017global",
+   "programme": "D",
+   "doi": "10.3390/rs9090902",
+   "year": 2017,
+   "title": "A Global Analysis of Sentinel-2A, Sentinel-2B and Landsat-8 Data Revisit Intervals and Implications for Terrestrial Monitoring",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Queiros2026training",
+   "programme": "B",
+   "doi": "10.17660/actahortic.2026.1457.11",
+   "year": 2026,
+   "title": "Training systems for a super high-density almond orchard with ‘Soleta’ and ‘Lauranne’ cultivars",
+   "venue": "Acta Horticulturae",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Riaza2011monitoring",
+   "programme": "E",
+   "doi": "10.3390/rs3102166",
+   "year": 2011,
+   "title": "Monitoring the Extent of Contamination from Acid Mine Drainage in the Iberian Pyrite Belt (SW Spain) Using Hyperspectral Imagery",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Arquero2011flowering",
+   "programme": "B",
+   "doi": "10.17660/actahortic.2011.912.12",
+   "year": 2011,
+   "title": "FLOWERING AND MATURATION DATES OF THE MAIN EARLY-BLOOMING ALMOND SPANISH VARIETIES",
+   "venue": "Acta Horticulturae",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Sun2025sidest",
+   "programme": "C",
+   "doi": "10.1016/j.compag.2025.109897",
+   "year": 2025,
+   "title": "SIDEST: A sample-free framework for crop field boundary delineation by integrating super-resolution image reconstruction and dual edge-corrected Segment Anything model",
+   "venue": "Computers and Electronics in Agriculture",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Isgro2021unmanned",
+   "programme": "E",
+   "doi": "10.1007/s10230-021-00837-4",
+   "year": 2021,
+   "title": "Unmanned Aerial System-Based Multispectral Water Quality Monitoring in the Iberian Pyrite Belt (SW Spain)",
+   "venue": "Mine Water and the Environment",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Ziaja2027task",
+   "programme": "C",
+   "doi": "10.1016/j.eswa.2026.135000",
+   "year": 2027,
+   "title": "Task-driven real-world super-resolution of Sentinel-2 images",
+   "venue": "Expert Systems with Applications",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Isgro2026predicting",
+   "programme": "E",
+   "doi": "10.1016/j.srs.2026.100516",
+   "year": 2026,
+   "title": "Predicting water quality in mine-affected environments: A hyperspectral remote sensing study in the Iberian pyrite Belt",
+   "venue": "Science of Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Oliveira2024modern",
+   "programme": "B",
+   "doi": "10.1016/j.scienta.2024.113151",
+   "year": 2024,
+   "title": "Modern almond production in Portugal: Cultivar selection, orchards evolution, and flowering dynamics",
+   "venue": "Scientia Horticulturae",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Freitas2023evaluation",
+   "programme": "B",
+   "doi": "10.1007/s10584-023-03569-2",
+   "year": 2023,
+   "title": "Evaluation of historical and future thermal conditions for almond trees in north-eastern Portugal",
+   "venue": "Climatic Change",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Khazaei2025satellite",
+   "programme": "A",
+   "doi": "10.1080/07038992.2025.2597003",
+   "year": 2025,
+   "title": "Satellite Soil Observation (SatSoil): extraction of bare soil reflectance for soil organic carbon mapping on Google Earth Engine",
+   "venue": "Canadian Journal of Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Prudencio2018evaluation",
+   "programme": "B",
+   "doi": "10.1016/j.scienta.2018.02.073",
+   "year": 2018,
+   "title": "Evaluation of breaking dormancy, flowering and productivity of extra-late and ultra-late flowering almond cultivars during cold and warm seasons in South-East of Spain",
+   "venue": "Scientia Horticulturae",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Sakar2019codification",
+   "programme": "B",
+   "doi": "10.1016/j.scienta.2018.12.024",
+   "year": 2019,
+   "title": "Codification and description of almond (Prunus dulcis) vegetative and reproductive phenology according to the extended BBCH scale",
+   "venue": "Scientia Horticulturae",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Farahnakian2024machine",
+   "programme": "E",
+   "doi": "10.3390/rs16244680",
+   "year": 2024,
+   "title": "Machine Learning Algorithms for Acid Mine Drainage Mapping Using Sentinel-2 and Worldview-3",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Khadka2021detection",
+   "programme": "E",
+   "doi": "10.3390/rs13112079",
+   "year": 2021,
+   "title": "Detection of Change Points in Pseudo-Invariant Calibration Sites Time Series Using Multi-Sensor Satellite Imagery",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Maldera2021two",
+   "programme": "B",
+   "doi": "10.3390/agronomy11071406",
+   "year": 2021,
+   "title": "Two Almond Cultivars Trained in a Super-High Density Orchard Show Different Growth, Yield Efficiencies and Damages by Mechanical Harvesting",
+   "venue": "Agronomy",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "vanWesemael2023remote",
+   "programme": "A",
+   "doi": "10.3390/rs15143464",
+   "year": 2023,
+   "title": "Remote Sensing for Soil Organic Carbon Mapping and Monitoring",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Cai2026rnfi",
+   "programme": "C",
+   "doi": "10.1080/22797254.2026.2767342",
+   "year": 2026,
+   "title": "RNFI, RNSI and ISPS: a complementary evaluation system for super-resolution of remote sensing imagery with downstream task relevance",
+   "venue": "European Journal of Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Salgueiro2021single",
+   "programme": "C",
+   "doi": "10.3390/rs13245007",
+   "year": 2021,
+   "title": "Single-Image Super-Resolution of Sentinel-2 Low Resolution Bands with Residual Dense Convolutional Neural Networks",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Radocaj2024open",
+   "programme": "A",
+   "doi": "10.3390/agriculture14071005",
+   "year": 2024,
+   "title": "Open Remote Sensing Data in Digital Soil Organic Carbon Mapping: A Review",
+   "venue": "Agriculture",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Chanev2025evaluation",
+   "programme": "C",
+   "doi": "10.3390/rs17060957",
+   "year": 2025,
+   "title": "Evaluation of Sentinel-2 Deep Resolution 3.0 Data for Winter Crop Identification and Organic Barley Yield Prediction",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Zabalza2022super",
+   "programme": "C",
+   "doi": "10.3390/rs14122890",
+   "year": 2022,
+   "title": "Super-Resolution of Sentinel-2 Images Using a Spectral Attention Mechanism",
+   "venue": "Remote Sensing",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "doNascimento2024impacts",
+   "programme": "E",
+   "doi": "10.1016/j.scitotenv.2023.168151",
+   "year": 2024,
+   "title": "Impacts of large-scale irrigation and climate change on groundwater quality and the hydrological cycle: A case study of the Alqueva irrigation scheme and the Gabros de Beja aquifer system",
+   "venue": "Science of The Total Environment",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Arroyo2022phenology",
+   "programme": "B",
+   "doi": "10.5424/sjar/2022203-18828",
+   "year": 2022,
+   "title": "Phenology, growth, and yield of almond cultivars under organic and conventional management in southwestern Spain",
+   "venue": "Spanish Journal of Agricultural Research",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
+  },
+  {
+   "bibtex_id": "Maldera2023available",
+   "programme": "B",
+   "doi": "10.3390/agronomy13030874",
+   "year": 2023,
+   "title": "Available PAR, Growth and Yield of a Super High-Density Almond Orchard Are Influenced by Different Row Orientations",
+   "venue": "Agronomy",
+   "check": "crossref-record",
+   "checked_on": "2026-12-06"
   }
  ]
 }
