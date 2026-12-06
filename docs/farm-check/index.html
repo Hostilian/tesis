@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm check: satellite view and modelled soil at any point | Eren Ozturk</title>
+<meta name="description" content="Pick any point and see public satellite imagery, official land use, and modelled soil properties. Public data only. Not a valuation and not a soil test.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==" crossorigin="anonymous">
+<style>
+  :root { --ink:#1b1f1d; --muted:#5a625e; --line:#d7ddd9; --paper:#f6f8f7; --accent:#1f6f54; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fff; }
+  header { padding:18px 24px 10px; border-bottom:1px solid var(--line); }
+  h1 { font-size:22px; margin:0 0 4px; }
+  header p { margin:0; color:var(--muted); max-width:820px; }
+  main { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(300px,1fr); gap:0; min-height:calc(100vh - 110px); }
+  #map { min-height:520px; height:100%; }
+  aside { padding:18px 20px 40px; overflow:auto; background:var(--paper); border-left:1px solid var(--line); }
+  h2 { font-size:16px; margin:22px 0 6px; }
+  h2:first-child { margin-top:0; }
+  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:10px; background:#e3ece8; color:#124a38; margin-left:6px; vertical-align:middle; }
+  .tag.model { background:#f3ead6; color:var(--warn); }
+  form.pick { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
+  label { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:2px; }
+  input[type=text], select { font:inherit; padding:6px 8px; border:1px solid #b9c3be; border-radius:6px; background:#fff; min-width:0; }
+  input.coord { width:150px; }
+  button { font:inherit; padding:7px 14px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  .status { font-size:13px; color:var(--muted); margin:6px 0 0; min-height:1.2em; }
+  .err { color:#9b2222; }
+  table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
+  th, td { text-align:left; padding:5px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .small { font-size:13px; color:var(--muted); }
+  ul { padding-left:18px; margin:6px 0; }
+  li { margin:3px 0; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .legend-note { font-size:12px; color:var(--muted); margin-top:4px; }
+  #ndvi-chart svg { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  #ndvi-table table { margin-top:8px; }
+  button:disabled { background:#9fb5ac; cursor:default; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } #map { min-height:420px; } aside { border-left:0; border-top:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Farm check: satellite view and modelled soil at a point</h1>
+  <p>Click the map or type coordinates. The page reads public data only. Soil values are model predictions, not measurements. This is not a valuation and not a soil test.</p>
+</header>
+<main>
+  <div id="map" role="region" aria-label="Map. Click to choose a point."></div>
+  <aside>
+    <h2>1. Point</h2>
+    <form class="pick" id="pick">
+      <label>Latitude (WGS84)<input class="coord" type="text" id="lat" inputmode="decimal" placeholder="e.g. 38.5000" required></label>
+      <label>Longitude (WGS84)<input class="coord" type="text" id="lon" inputmode="decimal" placeholder="e.g. -8.0000" required></label>
+      <button type="submit">Check point</button>
+      <button type="button" class="ghost" id="clear">Clear</button>
+    </form>
+    <p class="status" id="point-status">Click the map or enter a point to start.</p>
+
+    <h2>2. Satellite view <span class="tag">public observation</span></h2>
+    <div class="box">
+      <p class="small">Imagery layers on the map (top right). Use them to look at the surface. This page does not score change from them. Sentinel-2 cloudless mosaics are EOX products (CC BY-NC-SA 4.0), so use them for non-commercial work only.</p>
+      <p class="small" id="sat-note">Basemap: Esri World Imagery (current, mixed sources and dates).</p>
+    </div>
+
+    <h2>3. Official land use <span class="tag">official reference map</span></h2>
+    <div class="box" id="cos-box"><p class="small">Waiting for a point.</p></div>
+    <p class="legend-note">Source: Direção-Geral do Território (DGT), COS Série 2, 2018 and 2025. Photo-interpreted classes for Portugal. Not field truth.</p>
+
+    <h2>4. Soil properties, 0–5 cm <span class="tag model">modelled (third party)</span></h2>
+    <div class="box" id="soil-box"><p class="small">Waiting for a point.</p></div>
+    <p class="legend-note">Source: ISRIC SoilGrids 2.0 (CC BY 4.0). Predicted from global soil profiles and covariates at about 250 m. The mean is a prediction. Uncertainty ranges are not shown here. No local laboratory check has been done for these values.</p>
+
+    <h2>5. Vegetation over time, Sentinel-2 NDVI <span class="tag">observation-derived</span></h2>
+    <div class="box">
+      <p class="small">One value per calendar month, 2018–2025. Best scene per month under 30 % cloud. Clouds, shadows and no-data pixels are masked with the Sentinel-2 scene classification layer. NDVI is the median of the valid pixels in a 3 × 3 window (about 30 m) around the point. Reading takes a minute or two, one request per scene.</p>
+      <p><button type="button" id="ndvi-run" disabled>Read NDVI series</button> <span class="small" id="ndvi-status">Choose a point first.</span></p>
+      <div id="ndvi-chart"></div>
+      <div id="ndvi-table"></div>
+    </div>
+    <p class="legend-note">Source: Sentinel-2 L2A from Copernicus, via Element84 Earth Search (open licence). NDVI shows how green the surface is. It does not show why: crop, irrigation, fallow or bare soil all look different. Not checked against field records for this point.</p>
+
+    <h2>6. What this page cannot tell you</h2>
+    <ul class="small">
+      <li>Yield, past management, irrigation, drainage or water rights.</li>
+      <li>Contamination, legal limits or land-register status.</li>
+      <li>Soil at the true field scale. A 250 m model cell covers many fields.</li>
+      <li>Whether the land is worth buying. Ask a soil laboratory and a field agronomist.</li>
+    </ul>
+    <p class="small">Thesis context: the satellite change method is tested on Portuguese study areas (see the case study). Nothing here is validated for other farms.</p>
+  </aside>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous"></script>
+<script src="vendor/proj4-2.23.0.min.js"></script>
+<script src="vendor/geotiff-3.0.5.min.js"></script>
+<script src="ndvi.js"></script>
+<script>
+(function () {
+  "use strict";
+  var TIMEOUT_MS = 15000;
+  var current = null;     // { lat, lon } of the chosen point
+  var ndviCtl = null;     // AbortController for the running NDVI read
+  var PT_BOX = { west: -9.6, south: 36.9, east: -6.2, north: 42.2 }; // mainland Portugal, approximate
+  var SOIL = [
+    { id: "phh2o", label: "pH in water", unit: "pH", note: "" },
+    { id: "soc", label: "Soil organic carbon", unit: "g/kg", note: "" },
+    { id: "nitrogen", label: "Total nitrogen", unit: "g/kg", note: "" },
+    { id: "clay", label: "Clay", unit: "%", note: "" },
+    { id: "sand", label: "Sand", unit: "%", note: "" },
+    { id: "silt", label: "Silt", unit: "%", note: "" },
+    { id: "bdod", label: "Bulk density", unit: "kg/dm³", note: "" },
+    { id: "cec", label: "Cation exchange capacity", unit: "cmol(c)/kg", note: "" }
+  ];
+  var COS = [
+    { layer: "cos2018v4-s2", year: "2018" },
+    { layer: "cos2025v1-s2", year: "2025" }
+  ];
+
+  function fetchJSON(url) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
+    return fetch(url, { signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function fetchText(url) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
+    return fetch(url, { signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function dms(v, pos, neg) {
+    var h = v >= 0 ? pos : neg, a = Math.abs(v), d = Math.floor(a), m = (a - d) * 60;
+    return d + "° " + m.toFixed(3) + "′ " + h;
+  }
+  function inPortugal(lat, lon) {
+    return lon >= PT_BOX.west && lon <= PT_BOX.east && lat >= PT_BOX.south && lat <= PT_BOX.north;
+  }
+
+  // ---- map ----
+  var map = L.map("map", { zoomControl: true }).setView([39.5, -8.0], 6);
+  var esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Tiles &copy; Esri and imagery contributors" });
+  var eox18 = L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2018_3857/default/g/{z}/{y}/{x}.jpg", { maxZoom: 15, attribution: "Sentinel-2 cloudless 2018 &copy; EOX (CC BY-NC-SA 4.0)" });
+  var eox24 = L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg", { maxZoom: 15, attribution: "Sentinel-2 cloudless 2024 &copy; EOX (CC BY-NC-SA 4.0)" });
+  var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap contributors" });
+  esri.addTo(map);
+  L.control.layers({ "Esri World Imagery (current)": esri, "Sentinel-2 cloudless 2018": eox18, "Sentinel-2 cloudless 2024": eox24, "Streets": osm }, null, { position: "topright" }).addTo(map);
+  map.on("baselayerchange", function (e) {
+    var notes = { "Esri World Imagery (current)": "Basemap: Esri World Imagery (current, mixed sources and dates).", "Sentinel-2 cloudless 2018": "Basemap: Sentinel-2 cloudless mosaic, 2018 (EOX).", "Sentinel-2 cloudless 2024": "Basemap: Sentinel-2 cloudless mosaic, 2024 (EOX).", "Streets": "Basemap: OpenStreetMap streets, for orientation only." };
+    document.getElementById("sat-note").textContent = notes[e.name] || "";
+  });
+  map.on("tileerror", function () {
+    document.getElementById("sat-note").textContent = "Some map tiles failed to load. The data panels still work.";
+  });
+
+  var marker = null;
+  var token = 0;
+
+  function setStatus(id, text, isErr) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = isErr ? "status err" : "status";
+  }
+
+  function setPoint(lat, lon, fromInput) {
+    if (!isFinite(lat) || !isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      setStatus("point-status", "Enter a latitude between -90 and 90 and a longitude between -180 and 180.", true);
+      return;
+    }
+    if (marker) map.removeLayer(marker);
+    marker = L.marker([lat, lon]).addTo(map);
+    if (!fromInput) { /* keep map view */ } else { map.setView([lat, lon], Math.max(map.getZoom(), 12)); }
+    document.getElementById("lat").value = lat.toFixed(5);
+    document.getElementById("lon").value = lon.toFixed(5);
+    var pt = "Point: " + lat.toFixed(5) + ", " + lon.toFixed(5) + " (decimal). " + dms(lat, "N", "S") + " / " + dms(lon, "E", "W") + ". ";
+    pt += inPortugal(lat, lon) ? "Inside the Portugal land-use coverage box." : "Outside mainland Portugal: the DGT land-use layer does not apply.";
+    setStatus("point-status", pt, false);
+    var q = "?lat=" + lat.toFixed(5) + "&lon=" + lon.toFixed(5);
+    history.replaceState(null, "", q);
+    var my = ++token;
+    current = { lat: lat, lon: lon };
+    resetNDVI();
+    loadCOS(lat, lon, my);
+    loadSoil(lat, lon, my);
+  }
+
+  map.on("click", function (e) { setPoint(e.latlng.lat, e.latlng.lng, false); });
+
+  document.getElementById("pick").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var lat = parseFloat(document.getElementById("lat").value.replace(",", "."));
+    var lon = parseFloat(document.getElementById("lon").value.replace(",", "."));
+    setPoint(lat, lon, true);
+  });
+  document.getElementById("clear").addEventListener("click", function () {
+    if (marker) map.removeLayer(marker);
+    marker = null; token++; current = null; resetNDVI();
+    document.getElementById("lat").value = ""; document.getElementById("lon").value = "";
+    setStatus("point-status", "Click the map or enter a point to start.", false);
+    document.getElementById("cos-box").innerHTML = '<p class="small">Waiting for a point.</p>';
+    document.getElementById("soil-box").innerHTML = '<p class="small">Waiting for a point.</p>';
+    history.replaceState(null, "", location.pathname);
+  });
+
+  // ---- land use (DGT COS via WMS GetFeatureInfo, EPSG:4326 lon/lat for WMS 1.1.1) ----
+  function loadCOS(lat, lon, my) {
+    var box = document.getElementById("cos-box");
+    if (!inPortugal(lat, lon)) {
+      box.innerHTML = '<p class="small">Not covered: the DGT COS map covers Portugal only.</p>';
+      return;
+    }
+    box.innerHTML = '<p class="small">Reading DGT COS…</p>';
+    var d = 0.0005;
+    var bbox = (lon - d) + "," + (lat - d) + "," + (lon + d) + "," + (lat + d);
+    var endpoint = "https://geo2.dgterritorio.gov.pt/geoserver/COS-S2/wms";
+    Promise.all(COS.map(function (c) {
+      var url = endpoint + "?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=" + c.layer + "&QUERY_LAYERS=" + c.layer +
+        "&STYLES=&SRS=EPSG:4326&BBOX=" + bbox + "&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=application/json";
+      return fetchJSON(url).then(function (j) {
+        var f = j && j.features && j.features[0];
+        return { year: c.year, props: f ? f.properties : null, err: null };
+      }, function (e) { return { year: c.year, props: null, err: e.message }; });
+    })).then(function (rows) {
+      if (my !== token) return;
+      var html = '<table><tr><th>Year</th><th>Class and attributes (as the service returns them)</th></tr>';
+      rows.forEach(function (r) {
+        var body;
+        if (r.err) body = '<span class="err">Not reachable (' + esc(r.err) + ').</span>';
+        else if (!r.props) body = "No polygon at this point in this year.";
+        else body = Object.keys(r.props).filter(function (k) { return r.props[k] !== null && r.props[k] !== ""; })
+          .map(function (k) { return esc(k) + ": " + esc(r.props[k]); }).join("<br>") || "Polygon found, no attributes.";
+        html += "<tr><td>" + r.year + "</td><td>" + body + "</td></tr>";
+      });
+      html += "</table>";
+      box.innerHTML = html;
+    });
+  }
+
+  // ---- soil (ISRIC SoilGrids 2.0 REST, 0-5 cm mean; value = mean / d_factor) ----
+  function loadSoil(lat, lon, my) {
+    var box = document.getElementById("soil-box");
+    box.innerHTML = '<p class="small">Reading SoilGrids 2.0…</p>';
+    var props = SOIL.map(function (p) { return "property=" + p.id; }).join("&");
+    var url = "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=" + lon.toFixed(5) + "&lat=" + lat.toFixed(5) + "&" + props + "&depth=0-5cm&value=mean";
+    fetchJSON(url).then(function (j) {
+      if (my !== token) return;
+      var layers = (j && j.properties && j.properties.layers) || [];
+      var byId = {};
+      layers.forEach(function (l) { byId[l.name] = l; });
+      var html = '<table><tr><th>Property</th><th>Modelled mean, 0–5 cm</th></tr>';
+      var any = false;
+      SOIL.forEach(function (p) {
+        var l = byId[p.id], v = null, unit = p.unit;
+        if (l && l.depths && l.depths[0] && l.depths[0].values) {
+          var raw = l.depths[0].values.mean, df = (l.unit_measure && l.unit_measure.d_factor) || 1;
+          if (raw !== null && raw !== undefined && isFinite(raw)) { v = raw / df; any = true; }
+          if (l.unit_measure && l.unit_measure.target_units) unit = l.unit_measure.target_units;
+        }
+        html += "<tr><td>" + esc(p.label) + "</td><td>" + (v === null ? '<span class="small">no value</span>' : v.toFixed(v < 10 ? 2 : 1) + " " + esc(unit)) + "</td></tr>";
+      });
+      html += "</table>";
+      html += '<p class="small">' + (any ? "Model prediction at this point. Treat as a rough guide to the region, not the field." : "The service returned no values for this point.") + "</p>";
+      box.innerHTML = html;
+    }).catch(function (e) {
+      if (my !== token) return;
+      box.innerHTML = '<p class="small err">SoilGrids not reachable (' + esc(e.message) + '). Try again later. Source: <a href="https://soilgrids.org" target="_blank" rel="noopener">soilgrids.org</a>.</p>';
+    });
+  }
+
+  // ---- NDVI series (ndvi.js) ----
+  function setText(id, t) { document.getElementById(id).textContent = t; }
+  function resetNDVI() {
+    if (ndviCtl) { ndviCtl.abort(); ndviCtl = null; }
+    document.getElementById("ndvi-chart").innerHTML = "";
+    document.getElementById("ndvi-table").innerHTML = "";
+    document.getElementById("ndvi-run").disabled = !current;
+    setText("ndvi-status", current ? "Ready. Reads the public Sentinel-2 archive for this point." : "Choose a point first.");
+  }
+  function medianOf(a) {
+    if (!a.length) return null;
+    var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  function renderNDVI(res) {
+    var chart = document.getElementById("ndvi-chart"), table = document.getElementById("ndvi-table");
+    if (!res.points.length) { setText("ndvi-status", res.notes || "No readable values for this point."); return; }
+    var good = res.points.filter(function (p) { return p.ndvi !== null; });
+    setText("ndvi-status", good.length + " of " + res.points.length + " months have a value" + (res.failures ? "; " + res.failures + " scene reads failed" : "") + ".");
+    if (!good.length) { chart.innerHTML = '<p class="small">Every month was masked (cloud, shadow or no data) or failed to read.</p>'; return; }
+    var W = 420, H = 200, L = 36, R = 10, T = 10, B = 26;
+    var t0 = Date.UTC(2018, 0, 1), t1 = Date.UTC(2026, 0, 1);
+    function x(d) { var t = Date.parse(d + "T00:00:00Z"); return L + (t - t0) / (t1 - t0) * (W - L - R); }
+    function y(v) { return T + (1 - (v + 0.2) / 1.2) * (H - T - B); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly NDVI at the point, 2018 to 2025">';
+    [-0.2, 0, 0.5, 1].forEach(function (v) {
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e3e8e5"/>';
+      svg += '<text x="' + (L - 4) + '" y="' + (y(v) + 4) + '" font-size="10" text-anchor="end" fill="#5a625e">' + v + '</text>';
+    });
+    for (var yr = 2018; yr <= 2026; yr++) {
+      var xx = x(yr + "-01-01");
+      svg += '<line x1="' + xx + '" x2="' + xx + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#f0f3f1"/>';
+      if (yr < 2026) svg += '<text x="' + xx + '" y="' + (H - 8) + '" font-size="10" fill="#5a625e">' + yr + '</text>';
+    }
+    good.forEach(function (p) {
+      svg += '<circle cx="' + x(p.date).toFixed(1) + '" cy="' + y(p.ndvi).toFixed(1) + '" r="2.6" fill="#1f6f54"><title>' + esc(p.date) + ': NDVI ' + p.ndvi.toFixed(3) + ' (' + p.valid + ' of 9 pixels valid, cloud cover ' + Number(p.cloud).toFixed(0) + ' %)</title></circle>';
+    });
+    svg += '</svg>';
+    chart.innerHTML = svg;
+
+    var html = '<table><tr><th>Year</th><th>Jun–Sep median NDVI</th><th>Months with a value</th></tr>';
+    for (var year = 2018; year <= 2025; year++) {
+      var vals = good.filter(function (p) { var m = +p.month.slice(5, 7); return p.month.slice(0, 4) == year && m >= 6 && m <= 9; }).map(function (p) { return p.ndvi; });
+      var med = medianOf(vals);
+      html += '<tr><td>' + year + '</td><td>' + (med === null ? '<span class="small">no value</span>' : med.toFixed(2)) + '</td><td>' + vals.length + ' of 4</td></tr>';
+    }
+    html += '</table><p class="small">Summer medians compare the same season across years. One year is not a trend. Values are not checked against field records.</p>';
+    table.innerHTML = html;
+  }
+  document.getElementById("ndvi-run").addEventListener("click", function () {
+    if (!current) return;
+    var btn = this, pt = current, my = token;
+    if (!window.FarmNDVI) { setText("ndvi-status", "The NDVI script did not load. The other panels still work."); return; }
+    if (ndviCtl) ndviCtl.abort();
+    ndviCtl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    btn.disabled = true;
+    setText("ndvi-status", "Starting…");
+    FarmNDVI.run(pt.lat, pt.lon, "2018-01-01", "2025-12-31", {
+      signal: ndviCtl ? ndviCtl.signal : undefined,
+      onProgress: function (t) { if (my === token) setText("ndvi-status", t); }
+    }).then(function (res) {
+      if (my === token) renderNDVI(res);
+    }, function (e) {
+      if (my !== token || (e && e.name === "AbortError")) return;
+      setText("ndvi-status", "Not available (" + (e && e.message ? e.message : "unknown error") + "). Try again later.");
+    }).then(function () { if (my === token) btn.disabled = false; });
+  });
+
+  // restore a shared point from the address bar
+  var qs = new URLSearchParams(location.search);
+  var qlat = parseFloat(qs.get("lat")), qlon = parseFloat(qs.get("lon"));
+  if (isFinite(qlat) && isFinite(qlon)) setPoint(qlat, qlon, true);
+})();
+</script>
+</body>
+</html>
