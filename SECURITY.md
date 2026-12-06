@@ -50,7 +50,7 @@ Retention: All derived anomaly data (`anomalies.json`, `regions.geojson`) is ret
 ## Reporting a Vulnerability
 
 If you identify a security issue, please do not open a public issue. Instead, report it via email to:
-*   **Student:** Eren Ozturk (XOZTE001@studenti.czu.cz)
-*   **Supervisor:** Dr. Jiří Brožek (brozekj@pef.czu.cz)
+*   **Student:** Eren Ozturk ([student email withheld])
+*   **Supervisor:** Dr. Jiří Brožek ([supervisor email withheld])
 
 All reports will be acknowledged within 48 hours.

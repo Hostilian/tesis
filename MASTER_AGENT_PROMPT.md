@@ -25,7 +25,7 @@ machine-learning models to reliably detect localized economic anomalies — lith
 intensity in the Atacama, illegal gold mining in Madre de Dios, and industrial NTL shifts
 in Czech industry — before ground-based economic data sources confirm them.
 
-**Author:** Eren Ozturk (`XOZTE001@studenti.czu.cz`)
+**Author:** Eren Ozturk (`[student email withheld]`)
 **Supervisor:** Dr. Jiří Brožek, Dept. of Informatics, PEF CZU Prague
 **Academic Year:** 2025–2026
 
@@ -1218,7 +1218,7 @@ The platform's defensibility rests on three compounding advantages:
 
 ## Contact
 
-Eren Ozturk — XOZTE001@studenti.czu.cz
+Eren Ozturk — [student email withheld]
 GitHub: github.com/Hostilian
 ```
 
@@ -1256,9 +1256,9 @@ Every `.py` file in `pipeline/src/` must begin with:
 ```python
 # =============================================================================
 # Space-Based Economic Intelligence Pipeline
-# Author: Eren Ozturk <XOZTE001@studenti.czu.cz>
+# Author: Eren Ozturk <[student email withheld]>
 # Institution: Czech University of Life Sciences Prague, PEF KII
-# Supervisor: Dr. Jiří Brožek <brozekj@pef.czu.cz>
+# Supervisor: Dr. Jiří Brožek <[supervisor email withheld]>
 # Version: 2.1.0 | Academic Year: 2025–2026
 # License: MIT (code only — see LICENSE)
 # Thesis: "Space-Based Economic Intelligence: Detecting Hidden Resource

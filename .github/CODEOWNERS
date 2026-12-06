@@ -2,13 +2,13 @@
 # Assigns automatic PR review requests based on academic supervisors and authors.
 
 # Author is the default owner for all files
-*                       XOZTE001@studenti.czu.cz
+*                       @Hostilian
 
 # Core pipelines and algorithms require supervisorial review
-/pipeline/              brozekj@pef.czu.cz XOZTE001@studenti.czu.cz
+/pipeline/              @Hostilian @Hostilian
 
 # Academic chapters require supervisorial review
-/thesis/                brozekj@pef.czu.cz XOZTE001@studenti.czu.cz
+/thesis/                @Hostilian @Hostilian
 
 # Dashboard code is maintained by the author
-/docs/                  XOZTE001@studenti.czu.cz
+/docs/                  @Hostilian
