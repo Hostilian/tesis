@@ -17,8 +17,8 @@ left needs someone whose library pays for those journals, or the authors themsel
 - **11 papers: open through the Universidade de Évora login** (IEEE, Taylor & Francis). The PDFs were fetched, but Chrome blocked saving them; download by hand.
 - **139 papers: Eren can download them now** with the CZU login or as open access (Elsevier ones once
   ScienceDirect lifts the temporary block).
-- **7 papers: a free legal copy exists** elsewhere (CVF, arXiv, authors' site, NASA).
-- **11 papers: still locked.** These are the request lists for Paul (programmes A, B, E) and Saad
+- **10 papers: a free legal copy exists** elsewhere (CVF, arXiv, authors' site, NASA).
+- **8 papers: still locked.** These are the request lists for Paul (programmes A, B, E) and Saad
   (programmes C, D).
 
 ## By publisher
@@ -46,7 +46,7 @@ left needs someone whose library pays for those journals, or the authors themsel
 | Ubiquity OA | 1 | get | Open access journal: click on the publisher page. |
 | Science OA | 1 | get | Open access journal: click on the publisher page. |
 
-## Still locked (11)
+## Still locked (8)
 
 | Prog | Paper | Year | Venue | DOI | Why |
 |---|---|---|---|---|---|
@@ -55,12 +55,9 @@ left needs someone whose library pays for those journals, or the authors themsel
 | B | Doll: Almond production in Portugal: planting trends and production challenges within a developing industry | 2021 | Acta Horticulturae | [10.17660/actahortic.2021.1327.33](https://doi.org/10.17660/actahortic.2021.1327.33) | No access: Acta Horticulturae is sold by ISHS; neither CZU nor b-on covers it. |
 | D | Gebbers: Precision Agriculture and Food Security | 2010 | Science | [10.1126/science.1183899](https://doi.org/10.1126/science.1183899) | No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution. |
 | E | Benjamini: Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing | 1995 | Journal of the Royal Statistical Society | [10.1111/j.2517-6161.1995.tb02031.x](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) | No access through CZU or b-on; the page still offers 'Purchase' after the Evora login. |
-| E | Hansen: High-Resolution Global Maps of 21st-Century Forest Cover Change | 2013 | Science | [10.1126/science.1244693](https://doi.org/10.1126/science.1244693) | No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution. |
 | E | Murteira: Agricultural Intensification in the Alentejo Region: Effects on Water Quality and Water Suitability for Irriga | 2024 | Landscape series | [10.1007/978-3-031-57956-1_32](https://doi.org/10.1007/978-3-031-57956-1_32) | No access: 'Buy chapter' through CZU, b-on and the Evora login; this book is not licensed. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
-| E | Pereira: Geology of the recently discovered massive and stockwork sulphide mineralization at Semblana, Rosa Magra and M | 2021 | Geological Magazine | [10.1017/s0016756820001284](https://doi.org/10.1017/s0016756820001284) | No access: still 'Get access' after signing in as Universidade de Evora. OpenAlex lists a possible free copy, but the automated run could not fetch it: check the DOI page first. |
 | E | Woodcock: Free Access to Landsat Imagery | 2008 | Science | [10.1126/science.320.5879.1011a](https://doi.org/10.1126/science.320.5879.1011a) | No access: Science shows 'NO ACCESS'; neither CZU nor Evora is listed as a Science institution. |
 | B | Baret: Quantification of plant stress using remote sensing observations and crop models: the case of nitrogen managem | 2006 | Journal of Experimental Botany | [10.1093/jxb/erl231](https://doi.org/10.1093/jxb/erl231) | No access through CZU or b-on; the page still offers 'Purchase' after the Evora login. |
-| D | Zeng: Optical vegetation indices for monitoring terrestrial ecosystems globally | 2022 | Nature Reviews Earth & Environment | [10.1038/s43017-022-00298-5](https://doi.org/10.1038/s43017-022-00298-5) | No access through CZU, b-on or the Evora login: the page still offers 'Buy or subscribe'. |
 
 ## Open through the Évora login (11)
 
@@ -78,16 +75,19 @@ left needs someone whose library pays for those journals, or the authors themsel
 | E | White: Pixel-Based Image Compositing for Large-Area Dense Time Series Applications and Science | 2014 | Canadian Journal of Remote Sensing | [10.1080/07038992.2014.945827](https://doi.org/10.1080/07038992.2014.945827) | Opens through Eren's Universidade de Evora login (PDF fetched on 6 Dec, but Chrome blocked the save as a multiple download): download it by hand. |
 | E | Wulder: Land cover 2.0 | 2018 | International Journal of Remote Sensing | [10.1080/01431161.2018.1452075](https://doi.org/10.1080/01431161.2018.1452075) | Opens through Eren's Universidade de Evora login (PDF fetched on 6 Dec, but Chrome blocked the save as a multiple download): download it by hand. |
 
-## Free copy elsewhere (7)
+## Free copy elsewhere (10)
 
 | Prog | Paper | Year | Venue | DOI | Why |
 |---|---|---|---|---|---|
 | C | Wang: Image quality assessment: from error visibility to structural similarity | 2004 | IEEE Transactions on Image Processing | [10.1109/tip.2003.819861](https://doi.org/10.1109/tip.2003.819861) | Free reprint on the authors' NYU site (cns.nyu.edu, wang03-reprint.pdf). |
+| E | Hansen: High-Resolution Global Maps of 21st-Century Forest Cover Change | 2013 | Science | [10.1126/science.1244693](https://doi.org/10.1126/science.1244693) | Free on AAAS Science in the Classroom (scienceintheclassroom.org, science-2013-hansen-850-3.pdf). |
+| E | Pereira: Geology of the recently discovered massive and stockwork sulphide mineralization at Semblana, Rosa Magra and M | 2021 | Geological Magazine | [10.1017/s0016756820001284](https://doi.org/10.1017/s0016756820001284) | Open access in the LNEG repository (hdl.handle.net/10400.9/3586). |
 | C | Agustsson: NTIRE 2017 Challenge on Single Image Super-Resolution: Dataset and Study | 2017 | IEEE/CVF Conference on Computer Vision a | [10.1109/cvprw.2017.150](https://doi.org/10.1109/cvprw.2017.150) | Free on CVF Open Access (openaccess.thecvf.com). |
 | C | Dong: Learning a Deep Convolutional Network for Image Super-Resolution | 2014 | Lecture notes in computer science | [10.1007/978-3-319-10593-2_13](https://doi.org/10.1007/978-3-319-10593-2_13) | Extended version free on arXiv (1501.00092). |
 | C | He: Deep Residual Learning for Image Recognition | 2016 | IEEE Computer Society Conference on Comp | [10.1109/cvpr.2016.90](https://doi.org/10.1109/cvpr.2016.90) | Free on CVF Open Access (openaccess.thecvf.com), the conference's own copy. |
 | C | Huang: Single image super-resolution from transformed self-exemplars | 2015 | IEEE Computer Society Conference on Comp | [10.1109/cvpr.2015.7299156](https://doi.org/10.1109/cvpr.2015.7299156) | Free on CVF Open Access (openaccess.thecvf.com). |
 | C | Michel: Revisiting Remote Sensing Cross-Sensor Single Image Super-Resolution: The Overlooked Impact of Geometric and R | 2025 | IEEE Transactions on Geoscience and Remo | [10.1109/tgrs.2025.3572548](https://doi.org/10.1109/tgrs.2025.3572548) | OpenAlex lists an open copy; also on arXiv. |
+| D | Zeng: Optical vegetation indices for monitoring terrestrial ecosystems globally | 2022 | Nature Reviews Earth & Environment | [10.1038/s43017-022-00298-5](https://doi.org/10.1038/s43017-022-00298-5) | Accepted manuscript free on NSF PAR (par.nsf.gov/servlets/purl/10353250) and NASA NTRS (20220014164). |
 | E | Fassnacht: Remote sensing in forestry: current challenges, considerations and directions | 2023 | Forestry An International Journal of For | [10.1093/forestry/cpad024](https://doi.org/10.1093/forestry/cpad024) | Open access on Oxford Academic: click 'PDF' on the article page. |
 
 ## Download now with CZU or as open access (139)
