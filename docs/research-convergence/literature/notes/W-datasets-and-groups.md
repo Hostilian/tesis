@@ -45,7 +45,7 @@ Public pages: [Soil Chair](https://med.uevora.pt/med-collaborations/45-soil-chai
 | University of Évora (Jamal, P19 author) | Sentinel and embedding-based soil carbon mapping in mainland Portugal | `Idrees2026comparative` |
 | LNEG (Matos, Batista and colleagues) | Neves-Corvo and Pyrite Belt geology and geochemistry | `Pereira2021geology` |
 
-Any contact with these groups needs Eren's explicit OK, and drafts stay private (rota-unica-rd no-send rule and AGENTS.md).
+Any contact with these groups needs Eren's explicit OK, and drafts stay private (the research repository no-send rule and AGENTS.md).
 
 ---
 
