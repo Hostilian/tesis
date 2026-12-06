@@ -48,18 +48,14 @@ WORK_FIELDS = "id,doi,title,publication_year,type,cited_by_count,primary_locatio
 SEED_FIELDS = WORK_FIELDS + ",referenced_works,related_works"
 
 # Extra key papers beyond the ledger's P01-P19 (named by the owner on 6 Dec 2026).
-EXTRA_KEY = {"Morgado2022drivers": "Land-use drivers in Alentejo (named 6 Dec)"}
+EXTRA_KEY = {
+    "Morgado2022drivers": "Land-use drivers in Alentejo (named 6 Dec)",
+    "Doll2021almond": "Almond production in Portugal (named 6 Dec; added to the bib that day)",
+}
 # Ledger papers whose ledger URL is not a DOI, matched to their bib entry by hand.
 LEDGER_ALIAS = {"Lanaras2018super": "P12", "Aybar2024comprehensive": "P16 (paper; ledger links the code)"}
 # Papers named by the owner that are not yet in literature.bib: looked up by search only.
-UNRESOLVED = [
-    {
-        "label": "Doll et al. 2021",
-        "search": "almond",
-        "author_search": "Doll",
-        "year": "2019-2023",
-    }
-]
+UNRESOLVED = []  # Doll et al. 2021 was found by an OpenAlex author search on 6 Dec and is now Doll2021almond.
 # Words used only to sort candidate papers for reading; not a relevance judgement.
 FOCUS_WORDS = [
     "almond", "orchard", "tree crop", "nitrogen", "portugal", "portuguese", "alentejo",
