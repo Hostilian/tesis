@@ -160,3 +160,18 @@ Facts for B-01 and B-09 (no conclusions):
 
 - No paper read so far gives an Alentejo almond calendar. Southern-hemisphere February maps roughly to northern-hemisphere August, but that is an inference, not a source.
 - Still needed: an Alentejo or Iberian almond phenology source (INIAV, COTHN or grower records) to pick Sentinel-2 dates.
+
+## B9. Oliveira (2024), Scientia Horticulturae 331, 113151: Portuguese almond flowering (B-07)
+
+Read 6 Dec 2026 in full text (HTML) through CZU access. Basis: FT. [doi:10.1016/j.scienta.2024.113151](https://doi.org/10.1016/j.scienta.2024.113151). Review article.
+
+- Alentejo holds the modern, irrigated, intensive almond plantings. Algarve and Trás-os-Montes are the traditional regions. The paper cites Doll et al. (2021) for this.
+- National figures: 58,404 ha and 41,452 t in 2021, with a mean yield of 710 kg/ha against a world mean of 1915 kg/ha. Source cited: FAOStat 2023.
+- Growers seek late-blooming cultivars to avoid frost at full flowering. The paper cites Queirós (2020) and Doll et al. (2021).
+- The only dated flowering figures are for Trás-os-Montes. There, Portuguese cultivars bloom on average in the second week of February and foreign cultivars about three weeks later (Cordeiro & Monteiro 2002). 'Pegarinhos' and 'Molar' can flower in mid-January.
+- A table of traditional Portuguese cultivars rates each one's flowering season qualitatively (very early to late), with no dates.
+- **For B-07:** the paper gives **no Alentejo-specific flowering calendar and no BBCH dates.** The nearest published dates are for Trás-os-Montes cultivars, which are not the foreign late-flowering cultivars planted in Alentejo. Leads still open:
+  - Queirós (2020), cited here.
+  - Queirós et al. (2026), *Acta Hort.* 1457, on Soleta and Lauranne at super high density.
+  - Arroyo et al. (2022), *Span. J. Agric. Res.* 20, e0901, which has a BBCH phenology record for Lauranne and four other cultivars in the Guadalquivir valley (open access; only the abstract has been read so far).
+  - Grower records.
