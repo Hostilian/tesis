@@ -16,11 +16,13 @@ The citation links for the same papers are in [../citation-map/KEY-PAPERS.md](..
 | Models | FluSAIL radiative transfer model; chlorophyll (Cab) and solar-induced fluorescence (SIF) | FluSAIL inversion for Cab, leaf water (Cw) and dry matter (Cdm); 16 vegetation indices | PROSPECT-PRO / PROSPECT-D at leaf level; 3D ray tracing at canopy level; PLS, Cubist and XGBoost in R |
 | Management facts given | N fertiliser 326 kg/ha (2019/20) and 330 kg/ha (2020/21); irrigation 11,465 and 12,795 m³/ha | Per-variety fertigation in 2020/21: Nonpareil 318.7 kg N/ha, Carmel and Price 340.7 kg N/ha | Not stated in the sections read |
 
-## Not read in full yet
+## Other key papers
 
-| Paper | What is known now | Where |
+Read on 6 December 2026 by another session; the data each one used is in the full-text notes:
+
+| Paper | Data used, in short | Notes |
 |---|---|---|
-| P02 `Wang2024monitoring` (Acta Hort. 1395) | Abstract only: Sentinel-2 traits against airborne N estimates, same group | rota-unica-rd `docs/execution/results/david-nitrogen-questions-evidence-2026-12-05.md` |
-| P18 `Chakraborty2025integrating` | Same California group as P17 (Pourreza, Brown, Khalsa are co-authors of both); leaf-level hyperspectral radiative transfer plus machine learning, per the title. Not read | [../B-almond-nitrogen.md](../B-almond-nitrogen.md) item 15 |
-| `Morgado2022drivers` | Irrigated olive expansion in Alentejo 1990–2017; summary page only, so the land-cover data source is still unknown | [E-fulltext-notes.md](E-fulltext-notes.md) |
-| `Doll2021almond` (Acta Hort. 1327) | Almond planting trends and production challenges in Portugal; found 6 Dec, not read | Crossref record in [../crossref_check.json](../crossref_check.json) |
+| P02 `Wang2024monitoring` | Sentinel-2 traits against airborne N estimates, same orchard group as P01 | [B-fulltext-notes.md §B1](B-fulltext-notes.md) |
+| P18 `Chakraborty2025integrating` | Leaf-level lab spectroradiometer (350–2500 nm), two Central Valley orchards, 2022–2023, 190 samples; no image data | [B-fulltext-notes.md §B6](B-fulltext-notes.md) |
+| `Doll2021almond` | Abstract only (ISHS login needed): Portuguese almond areas and yields by region | [B-fulltext-notes.md §B7](B-fulltext-notes.md) |
+| `Morgado2022drivers` | Land cover per point on a 1 km grid from COS 1990 (CORINE 1990 for gaps), IACS/LPIS 2017 and COS 2015 | [E-fulltext-notes.md](E-fulltext-notes.md), row `Morgado2022drivers` |

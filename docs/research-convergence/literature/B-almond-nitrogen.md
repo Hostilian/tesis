@@ -63,5 +63,5 @@ All three are from the same group (Wang, Suarez, Poblete, Hornero, Gonzalez-Dugo
 ## Gaps found in this pass
 
 - B-05 (rootstock): no remote-sensing study comparing almond rootstocks was found. Search again with agronomy databases.
-- B-07 (phenology and sampling dates): no paper here gives an almond phenology calendar for Alentejo. A national agronomy source (for example INIAV) is needed.
+- B-07 (phenology and sampling dates): no paper here gives an almond phenology calendar for Alentejo. A national agronomy source (for example INIAV) is needed. Sampling dates used by the papers read so far, and Doll et al. (2021) on Portuguese planting trends (`Doll2021almond`), are in [notes/B-fulltext-notes.md](notes/B-fulltext-notes.md) §B7–B8.
 - No study of almond leaf nitrogen from Sentinel-2 in Portugal was found.

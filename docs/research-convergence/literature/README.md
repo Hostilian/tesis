@@ -20,7 +20,7 @@ Started 5 December 2026. This folder is the reading list and annotated bibliogra
 | [GAP-ANALYSIS.md](GAP-ANALYSIS.md) | all | Where the thesis can still be original |
 | [crossref_check.json](crossref_check.json) | all | DOI check record |
 
-The 119 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 101 are new; 13 of them were added with the full-text notes, the citation network and the task sweep.
+The 119 entries include the 18 DOI-bearing papers already in P01–P19 (P16 is a code repository and has no DOI). The other 100 are new; 13 of them were added with the full-text notes, the citation network and the task sweep, and 1 (`Doll2021almond`) with the CZU-library reading on 6 December.
 
 ## Boundary (CZU Rector's Directive 7/2026, Art. 6(4)–(7))
 
