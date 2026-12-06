@@ -34,7 +34,7 @@ Each panel names its source and its status. Each feed fails on its own. A dead f
 - Sentinel-2 cloudless mosaics: EOX, CC BY-NC-SA 4.0. Non-commercial use only.
 - SoilGrids: ISRIC, CC BY 4.0.
 - COS: DGT, reuse under the provider's terms.
-- The globe ideas (dark console, heads-up readouts, a flying camera) come from God's Eye View (MIT, Bilawal Sidhu). See [`../v6/SOURCES.md`](../v6/SOURCES.md). This page copies no code from it. The DMS formatter is written here.
+- Code copied from God's Eye View (MIT, Bilawal Sidhu): the degrees-minutes-seconds formatter in `vendor/gev-dms.js`, copied with the upstream commit and blob recorded in that file. See [`../v6/SOURCES.md`](../v6/SOURCES.md). The globe ideas (dark console, heads-up readouts, flying camera) are also from that project; no other code is copied from it.
 
 ## NDVI testing (6 Dec 2026)
 

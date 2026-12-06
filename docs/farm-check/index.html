@@ -94,6 +94,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous"></script>
+<script src="vendor/gev-dms.js"></script>
 <script src="vendor/proj4-2.23.0.min.js"></script>
 <script src="vendor/geotiff-3.0.5.min.js"></script>
 <script src="ndvi.js"></script>
@@ -138,10 +139,6 @@
     }, function (e) { clearTimeout(timer); throw e; });
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function dms(v, pos, neg) {
-    var h = v >= 0 ? pos : neg, a = Math.abs(v), d = Math.floor(a), m = (a - d) * 60;
-    return d + "° " + m.toFixed(3) + "′ " + h;
-  }
   function inPortugal(lat, lon) {
     return lon >= PT_BOX.west && lon <= PT_BOX.east && lat >= PT_BOX.south && lat <= PT_BOX.north;
   }
@@ -181,7 +178,7 @@
     if (!fromInput) { /* keep map view */ } else { map.setView([lat, lon], Math.max(map.getZoom(), 12)); }
     document.getElementById("lat").value = lat.toFixed(5);
     document.getElementById("lon").value = lon.toFixed(5);
-    var pt = "Point: " + lat.toFixed(5) + ", " + lon.toFixed(5) + " (decimal). " + dms(lat, "N", "S") + " / " + dms(lon, "E", "W") + ". ";
+    var pt = "Point: " + lat.toFixed(5) + ", " + lon.toFixed(5) + " (decimal). " + gevToDMS(lat, "lat") + " / " + gevToDMS(lon, "lon") + ". ";
     pt += inPortugal(lat, lon) ? "Inside the Portugal land-use coverage box." : "Outside mainland Portugal: the DGT land-use layer does not apply.";
     setStatus("point-status", pt, false);
     var q = "?lat=" + lat.toFixed(5) + "&lon=" + lon.toFixed(5);
