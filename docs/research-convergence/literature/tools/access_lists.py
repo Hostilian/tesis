@@ -70,6 +70,10 @@ FREE = {
 
 # Already held as private PDFs (project files thesis-literature/fulltext-private).
 HELD = {"W4283693967", "W4405526915", "W4405399379"}
+# Verified PDFs on Eren's laptop (read-only check, 6 Dec 15:15 UTC).
+_held_file = LIB / "held-2026-12-06.json"
+if _held_file.exists():
+    HELD |= set(json.loads(_held_file.read_text())["held"])
 
 # Fetched as PDFs on 6 Dec 2026 in Eren's Chrome after he signed in to
 # Universidade de Evora (IEEE institutional login). Saved to his Downloads folder.
@@ -107,9 +111,9 @@ def rows():
         route, why = ACCESS[pub]
         key = doi or entry["wid"]
         if entry["wid"] in HELD:
-            route, why = "held", "Already held as a private PDF."
+            route, why = "held", "Already held as a verified private PDF."
         elif key in GOT_EVORA:
-            route, why = "evora", "Fetched as a PDF through Eren's Universidade de Evora login on 6 Dec."
+            route, why = "evora", "Opens through Eren's Universidade de Evora login (PDF fetched on 6 Dec, but Chrome blocked the save as a multiple download): download it by hand."
         elif key in FREE:
             route, why = "free", FREE[key]
         elif route == "ask" and entry.get("status") != "no-open-copy":
@@ -177,8 +181,8 @@ left needs someone whose library pays for those journals, or the authors themsel
 
 ## Summary
 
-- **{len(by['held'])} papers: already held** as private PDFs, though the run listed them as missing.
-- **{len(by['evora'])} papers: fetched through the Universidade de Évora login** (IEEE, Taylor & Francis, Nature).
+- **{len(by['held'])} papers: already held** as verified private PDFs (laptop check at 15:15 UTC, see `RECONCILE-2026-12-06.md`).
+- **{len(by['evora'])} papers: open through the Universidade de Évora login** (IEEE, Taylor & Francis). The PDFs were fetched, but Chrome blocked saving them; download by hand.
 - **{len(by['get'])} papers: Eren can download them now** with the CZU login or as open access (Elsevier ones once
   ScienceDirect lifts the temporary block).
 - **{len(by['free'])} papers: a free legal copy exists** elsewhere (CVF, arXiv, authors' site, NASA).
@@ -195,7 +199,7 @@ left needs someone whose library pays for those journals, or the authors themsel
 
 {table(by['ask'])}
 
-## Fetched through the Évora login ({len(by['evora'])})
+## Open through the Évora login ({len(by['evora'])})
 
 {table(by['evora'])}
 
