@@ -518,11 +518,15 @@
         <!-- SPECTRAL INDICES EXPLORER -->
         <section id="radar" class="hud-panel rounded-xl p-6 space-y-4">
             <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Observed window: spectral indices</h2>
-            <p class="text-xs text-slate-400">Sentinel-2 L2A, 27 Jun 2025, generic public test window (not a farm). Medians of the 96 by 96 analysis grid. Observation-derived. NDWI, BSI and SWIR1 are being computed and will be added.</p>
+            <p class="text-xs text-slate-400">Sentinel-2 L2A, 27 Jun 2025, generic public test window (not a farm). Medians of the 96 by 96 analysis grid, resampled from 20 m bands. Observation-derived. No chlorophyll or nitrogen was measured, and no accuracy check was run.</p>
             <div class="relative w-full max-w-md h-72 mx-auto"><canvas id="radar-chart"></canvas></div>
             <ul class="font-code text-xs text-slate-300 space-y-1">
                 <li>NDVI: min 0.096, median 0.262, max 0.632</li>
                 <li>NDRE: min 0.085, median 0.213, max 0.469</li>
+                <li>NDWI: min -0.590, median -0.348, max -0.142</li>
+                <li>BSI: min -0.205, median 0.100, max 0.205</li>
+                <li>SWIR1 (B11 reflectance): min 0.291, median 0.463, max 0.593</li>
+                <li class="text-slate-500">Script run 7 Dec, array_sha256 7e8cbd1d…2185c</li>
             </ul>
         </section>
 
