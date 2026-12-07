@@ -516,6 +516,16 @@
         </section>
 
         <!-- SPECTRAL INDICES EXPLORER -->
+        <section id="radar" class="hud-panel rounded-xl p-6 space-y-4">
+            <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Observed window: spectral indices</h2>
+            <p class="text-xs text-slate-400">Sentinel-2 L2A, 27 Jun 2025, generic public test window (not a farm). Medians of the 96 by 96 analysis grid. Observation-derived. NDWI, BSI and SWIR1 are being computed and will be added.</p>
+            <div class="relative w-full max-w-md h-72 mx-auto"><canvas id="radar-chart"></canvas></div>
+            <ul class="font-code text-xs text-slate-300 space-y-1">
+                <li>NDVI: min 0.096, median 0.262, max 0.632</li>
+                <li>NDRE: min 0.085, median 0.213, max 0.469</li>
+            </ul>
+        </section>
+
         <section id="programmes" class="hud-panel rounded-xl p-6 space-y-4">
             <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Research programmes A–E</h2>
             <ul class="font-code text-sm text-slate-200 space-y-2 list-none">
@@ -558,7 +568,7 @@
         <span id="hero-btn-explore"></span><span id="hero-btn-thesis"></span>
         <span id="hero-subtitle"></span><span id="hero-title-prefix"></span>
         <span id="lang-label"></span><button id="lang-toggle"></button>
-        <canvas id="ntl-chart"></canvas><canvas id="radar-chart"></canvas>
+        <canvas id="ntl-chart"></canvas>
         <span id="stat-chart-desc"></span><span id="stat-chart-title"></span>
         <span id="stat-header-badge"></span><span id="stat-header-desc"></span>
         <span id="stat-header-title"></span><span id="stat-label-n"></span>
