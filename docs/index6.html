@@ -140,6 +140,9 @@
 </head>
 <body class="bg-void text-slate-200 font-body min-h-screen overflow-x-hidden relative hud-grid-bg">
 
+    <!-- Parallax starfield (as in version 3) -->
+    <canvas id="stars-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
     <nav class="sticky top-0 z-50 backdrop-blur-md bg-void/70 border-b border-neoncyan/20 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <h1 class="font-display font-black tracking-widest text-neoncyan text-base sm:text-lg">SBEI · VERSION 6</h1>
         <div class="flex items-center gap-4 text-xs font-code">
@@ -159,18 +162,57 @@
             <a href="versions.html" class="text-slate-400 hover:text-neoncyan uppercase">All versions</a>
         </div>
     </nav>
+    <aside role="note" aria-label="Research data provenance" class="relative z-40 px-4 py-2 text-center text-[11px] font-code border-b border-amber-500/20 bg-amber-950/30 text-amber-200">
+        <strong class="uppercase tracking-widest">Research demonstrator · Demonstration data</strong>
+        <span class="ml-1">The markers on the map are illustrative. Observed results are labelled as such.</span>
+        <a class="ml-2 underline underline-offset-2 hover:text-white" href="evidence.html">Evidence status</a>
+    </aside>
+
+    <!-- LIVE STATUS TICKER BAR (version 6: only checked facts) -->
+    <div class="relative z-10 w-full bg-spacemid/35 border-b border-neoncyan/10 py-2.5 px-6 overflow-hidden flex items-center whitespace-nowrap">
+        <div class="flex space-x-12 animate-ticker text-xs font-code text-slate-400">
+            <span>🛰️ SENTINEL-2 L2A: 10 m to 20 m optical bands</span>
+            <span class="text-neoncyan font-bold">● OBSERVED WINDOW: Sentinel-2, 27 Jun 2025</span>
+            <span>🌿 LEAF N WITHIN-ORCHARD r: 0.59 (pre-registered round 2)</span>
+            <span class="text-safe font-bold">● AERIAL GREEN COVER r: 0.95 (unseen blocks)</span>
+            <span class="text-warning font-bold">● MAP MARKERS: DEMONSTRATION DATA, NOT RESULTS</span>
+        </div>
+    </div>
+
 
     <main class="max-w-6xl mx-auto px-6 py-12 space-y-16 relative z-10">
 
-        <section id="hero" class="space-y-4">
-            <p class="font-code text-xs text-neoncyan uppercase tracking-widest">Thesis · CZU Prague · KII</p>
-            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight">Space-Based Economic Intelligence</h1>
-            <p class="text-slate-300 max-w-3xl">Can free satellite data and open tools find surface change in a way anyone can repeat? Each number on this page is linked to its source, and the uncertainty is shown.</p>
-            <div class="flex flex-wrap gap-3 text-[11px] font-code">
-                <span class="hud-panel rounded px-2 py-1">public observation</span>
-                <span class="hud-panel rounded px-2 py-1">observation-derived result</span>
-                <span class="hud-panel rounded px-2 py-1">unverified interpretation</span>
-                <span class="hud-panel rounded px-2 py-1">synthetic demonstration</span>
+        <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[60vh] py-8">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="font-code text-xs text-neoncyan flex items-center space-x-2 border border-neoncyan/10 bg-neoncyan/5 px-3 py-1.5 rounded-lg w-max">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Bachelor thesis · CZU Prague · KII · Version 6</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-none text-white">
+                    Space-Based <span class="text-neoncyan">Economic Intelligence</span>
+                </h1>
+                <p class="text-slate-300 max-w-2xl">Can free satellite data and open tools find surface change in a way anyone can repeat? Each number on this page is linked to its source, and the uncertainty is shown.</p>
+                <div class="flex flex-wrap gap-2 text-[11px] font-code">
+                    <span class="hud-panel rounded px-2 py-1">public observation</span>
+                    <span class="hud-panel rounded px-2 py-1">observation-derived result</span>
+                    <span class="hud-panel rounded px-2 py-1">unverified interpretation</span>
+                    <span class="hud-panel rounded px-2 py-1">synthetic demonstration</span>
+                </div>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#results" class="bg-gradient-to-r from-neoncyan to-neonblue text-void font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">See the results</a>
+                    <a href="#programmes" class="border border-slate-700 hover:border-neoncyan text-slate-300 hover:text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">Research programmes</a>
+                </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center relative">
+                <!-- Three.js 3D Globe Container (as in version 3) -->
+                <div class="w-full max-w-[420px] aspect-square relative border border-neoncyan/10 rounded-full p-2 bg-spacemid/5">
+                    <div id="globe-container" class="w-full h-full flex items-center justify-center relative rounded-full overflow-hidden">
+                        <div class="scanner-sweep"></div>
+                        <div id="globe-fallback" class="absolute inset-0 flex items-center justify-center border border-neoncyan/20 rounded-full animate-pulse bg-spacemid/10">
+                            <i class="fa-solid fa-earth-americas text-6xl text-neoncyan/30"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -504,6 +546,25 @@
         <p class="mt-2">AI tools were used for translation, checks and related support.</p>
     </footer>
 
+
+
+    <!-- Hidden compatibility stubs: ids the version 3 script expects. Not shown on version 6. -->
+    <div hidden aria-hidden="true" id="compat-stubs">
+        <span id="btn-copy-citation"></span><span id="chapter-viewer"></span>
+        <span id="constellation-desc"></span><span id="constellation-title"></span>
+        <div id="constellation-hover-panel"></div><svg id="constellation-svg"></svg>
+        <span id="flight-tracker-label"></span><span id="flight-tracker-suffix"></span>
+        <span id="live-satellite-counter"></span><span id="hero-badge-label"></span>
+        <span id="hero-btn-explore"></span><span id="hero-btn-thesis"></span>
+        <span id="hero-subtitle"></span><span id="hero-title-prefix"></span>
+        <span id="lang-label"></span><button id="lang-toggle"></button>
+        <canvas id="ntl-chart"></canvas><canvas id="radar-chart"></canvas>
+        <span id="stat-chart-desc"></span><span id="stat-chart-title"></span>
+        <span id="stat-header-badge"></span><span id="stat-header-desc"></span>
+        <span id="stat-header-title"></span><span id="stat-label-n"></span>
+        <span id="stat-label-tiles"></span><span id="stat-metrics-title"></span>
+        <div id="statistical-results-section"></div><span id="typewriter-headline"></span>
+    </div>
 
     <!-- JS dependencies (as in version 3) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
