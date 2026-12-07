@@ -909,6 +909,28 @@ function initRadarChart() {
     radarChartInstance = new Chart(ctx, config);
 }
 
+// 4.0 OBSERVED PUBLIC WINDOW (Sentinel-2 L2A, observation-derived, not a farm)
+function loadObservedWindow() {
+    fetch('data/observed_alentejo_rededge_20261123.json')
+        .then(r => { if (!r.ok) throw new Error('observed window file missing'); return r.json(); })
+        .then(d => {
+            if (!map) { setTimeout(() => loadObservedWindow(), 500); return; }
+            if (!d.bbox) return;
+            const b = d.bbox; // [west, south, east, north]
+            const n = (d.index && d.index.ndvi) || {};
+            const rect = L.rectangle([[b[1], b[0]], [b[3], b[2]]], { color: '#00d4ff', weight: 2, fillOpacity: 0.15 });
+            rect.bindPopup(
+                '<b>Observed window (observation-derived result)</b><br>' +
+                'Sentinel-2 L2A, ' + String(d.acquired_utc || '').slice(0, 10) + '<br>' +
+                'NDVI min ' + Number(n.min).toFixed(2) + ' · median ' + Number(n.median).toFixed(2) + ' · max ' + Number(n.max).toFixed(2) + '<br>' +
+                'Valid pixels: ' + d.valid_grid_pixels + '<br>' +
+                'Generic public test window, not a farm.'
+            );
+            rect.addTo(map);
+        })
+        .catch(err => console.warn('observed window not loaded', err));
+}
+
 // 4. DATA LOADER ENGINE (JSON/GeoJSON FETCH)
 function loadDashboardData() {
     // Fetch anomalies list
@@ -926,6 +948,9 @@ function loadDashboardData() {
             loadSampleBackupAnomalies();
         });
         
+    // Observed public window (Sentinel-2, observation-derived)
+    loadObservedWindow();
+
     // Fetch regions geometry
     fetch('data/regions.geojson')
         .then(response => {
