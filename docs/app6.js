@@ -844,14 +844,18 @@ function initMinimap() {
 
 // 3. RADAR CHART (CHART.JS) SYSTEM
 function initRadarChart() {
-    const ctx = document.getElementById('radar-chart').getContext('2d');
-    
+    // Observed Sentinel-2 window (observation-derived): medians only, NDVI and NDRE.
+    // Source: docs/data/observed_alentejo_rededge_20261123.json (NDVI) and the 7 Dec laptop read of research/prototypes/rededge_real_pixel_preview.py (commit 53eb955): NDRE, NDWI, BSI, SWIR1.
+    const canvas = document.getElementById('radar-chart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
     const data = {
-        labels: ['NDVI (Forest)', 'NDWI (Water)', 'BSI (Bare Soil)', 'SWIR1 (Rock)'],
+        labels: ['NDVI (median)', 'NDRE (median)', 'NDWI (median)', 'BSI (median)', 'SWIR1 B11 (median)'],
         datasets: [
             {
-                label: 'Selected Anomaly',
-                data: [0, 0, 0, 0],
+                label: 'Observed window, median',
+                data: [0.2621, 0.2127, -0.3479, 0.0998, 0.4629],
                 fill: true,
                 backgroundColor: 'rgba(0, 212, 255, 0.25)',
                 borderColor: '#00d4ff',
@@ -859,21 +863,10 @@ function initRadarChart() {
                 pointBorderColor: '#fff',
                 pointHoverBackgroundColor: '#fff',
                 pointHoverBorderColor: '#00d4ff'
-            },
-            {
-                label: 'Baseline Mean',
-                data: [0.5, -0.2, 0.3, 0.2],
-                fill: true,
-                backgroundColor: 'rgba(67, 97, 238, 0.1)',
-                borderColor: '#4361ee',
-                pointBackgroundColor: '#4361ee',
-                pointBorderColor: '#fff',
-                pointHoverBackgroundColor: '#fff',
-                pointHoverBorderColor: '#4361ee'
             }
         ]
     };
-    
+
     const config = {
         type: 'radar',
         data: data,
