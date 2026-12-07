@@ -30,7 +30,7 @@ from pipeline.planetary_observation import PUBLIC_STAC_URL, RASTER_GRID_PIXELS
 # The publicly inspectable demonstration scene is fixed intentionally.
 PUBLIC_SCENE = "S2B_MSIL2A_20250627T112119_R037_T29SNC_20250627T133415"
 PUBLIC_BBOX = (-8.01, 38.59, -8.00, 38.60)
-BANDS = ("B04", "B05", "B06", "B07", "B08", "B8A", "SCL")
+BANDS = ("B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B11", "SCL")
 REFLECTANCE = BANDS[:-1]
 EXCLUDED_SCL = (0, 1, 3, 8, 9, 10, 11)
 
@@ -70,7 +70,10 @@ def observe_public_rededge() -> dict[str, Any]:
         # Both B8A and B05 have 20 m native support; no false 10 m precision.
         ndre = (refl["B8A"] - refl["B05"]) / (refl["B8A"] + refl["B05"])
         ndvi = (refl["B08"] - refl["B04"]) / (refl["B08"] + refl["B04"])
-    usable &= np.isfinite(ndre) & np.isfinite(ndvi)
+        # NDWI (McFeeters 1996): green vs NIR. BSI (Rikimaru et al. 2002): SWIR + red vs NIR + blue.
+        ndwi = (refl["B03"] - refl["B08"]) / (refl["B03"] + refl["B08"])
+        bsi = ((refl["B11"] + refl["B04"]) - (refl["B08"] + refl["B02"])) / ((refl["B11"] + refl["B04"]) + (refl["B08"] + refl["B02"]))
+    usable &= np.isfinite(ndre) & np.isfinite(ndvi) & np.isfinite(ndwi) & np.isfinite(bsi)
     count = int(np.count_nonzero(usable))
     if count < 20:
         raise ValueError("Too few quality-masked observed pixels")
@@ -101,6 +104,9 @@ def observe_public_rededge() -> dict[str, Any]:
         "valid_grid_pixels": count,
         "ndre": summary(ndre),
         "ndvi": summary(ndvi),
+        "ndwi": summary(ndwi),
+        "bsi": summary(bsi),
+        "swir1_b11_reflectance": summary(refl["B11"]),
         "array_sha256": checksum,
         "native_red_edge_resolution_m": 20,
         "grid_resampling_not_native_resolution": True,
