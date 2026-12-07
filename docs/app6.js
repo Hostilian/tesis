@@ -704,22 +704,11 @@ const uiTranslations = {
         heatmapHudLabel: "Heatmap Overlay:",
         btnExportViewport: "Export Viewport",
         timelineTitleLabel: "Temporal Navigation Timeline",
-        selectedHudLabel: "Anomaly Selected",
         confidenceLabel: "Detection Confidence",
         beforeAfterLabel: "Before / After Imagery Comparison",
-        spectralBandModeLabel: "Spectral Band Rendering Mode",
-        groundTruthHudLabel: "Reference status (demo)",
         btnExportReport: "Export Report",
         constellationTitle: "APIs Constellation Network",
-        constellationDesc: "Mapping relationships between orbital sensors, public finance overlays, and processed outputs.",
-        statHeaderBadge: "Hypothesis Verification Engine",
-        statHeaderTitle: "STATISTICAL EVIDENCE & ANALYSIS",
-        statHeaderDesc: "Cross-analyzing space-based indicators against regional macroeconomics and ground-truth registries.",
-        statChartTitle: "VIIRS Night-time Lights vs GDP Correlation",
-        statChartDesc: "Red shaded region indicates the 2023 industrial energy crisis; blue shaded region indicates the 2025 automotive sector recovery.",
-        statMetricsTitle: "Old Draft Metrics (Withdrawn)",
-        statLabelN: "Sample Size",
-        statLabelTiles: "Sensing Quota"
+        constellationDesc: "Mapping relationships between orbital sensors, public finance overlays, and processed outputs."
     },
     CS: {
         heroBadge: "Bakalářská práce - Artefakt",
@@ -733,22 +722,11 @@ const uiTranslations = {
         heatmapHudLabel: "Teplotní mapa:",
         btnExportViewport: "Exportovat výřez",
         timelineTitleLabel: "Časová osa navigace",
-        selectedHudLabel: "Vybraná anomálie",
         confidenceLabel: "Důvěryhodnost detekce",
         beforeAfterLabel: "Srovnání snímků Před / Po",
-        spectralBandModeLabel: "Režim spektrálních pásem",
-        groundTruthHudLabel: "Stav ověření (demo)",
         btnExportReport: "Exportovat zprávu",
         constellationTitle: "Konstelace satelitních API",
-        constellationDesc: "Mapování vztahů mezi orbitálními senzory, veřejnými rozpočty a výstupními daty.",
-        statHeaderBadge: "Engine pro ověřování hypotéz",
-        statHeaderTitle: "STATISTICKÉ DŮKAZY A ANALÝZA",
-        statHeaderDesc: "Křížová analýza vesmírných indikátorů proti regionální makroekonomice a registrům ground-truth.",
-        statChartTitle: "Korelace nočního osvětlení VIIRS a HDP",
-        statChartDesc: "Červená oblast označuje průmyslovou energetickou krizi v roce 2023; modrá oblast značí oživení automobilového sektoru v roce 2025.",
-        statMetricsTitle: "Staré metriky z konceptu (staženo)",
-        statLabelN: "Velikost Vzorku",
-        statLabelTiles: "Objem Snímání"
+        constellationDesc: "Mapování vztahů mezi orbitálními senzory, veřejnými rozpočty a výstupními daty."
     }
 };
 
@@ -1673,237 +1651,6 @@ function renderChapterText(chapNum) {
 }
 
 // ============================================================
-// 9. NTL TIME-SERIES CORRELATION CHART (Chart.js)
-// ============================================================
-
-let ntlChartInstance = null;
-
-const ntlTimeSeriesData = {
-    labels: [
-        'Q1 2021','Q2 2021','Q3 2021','Q4 2021',
-        'Q1 2022','Q2 2022','Q3 2022','Q4 2022',
-        'Q1 2023','Q2 2023','Q3 2023','Q4 2023',
-        'Q1 2024','Q2 2024','Q3 2024','Q4 2024',
-        'Q1 2025','Q2 2025','Q3 2025','Q4 2025',
-        'Q1 2026'
-    ],
-    radiance: [
-        24.85, 25.10, 25.40, 25.82,
-        26.15, 25.90, 24.95, 23.10,
-        20.40, 21.15, 22.02, 23.40,
-        24.85, 25.30, 25.92, 26.40,
-        27.10, 29.80, 29.40, 28.92,
-        28.50
-    ],
-    gdpGrowth: [
-        -2.1, 8.2, 4.5, 3.8,
-         4.2, 3.5, 1.8,-0.8,
-        -1.5,-0.9,-0.6, 0.2,
-         0.8, 1.2, 1.4, 1.8,
-         2.1, 3.8, 3.2, 2.8,
-         2.5
-    ],
-    zScores: [
-        -0.24,-0.10, 0.08, 0.32,
-         0.51, 0.36,-0.18,-1.24,
-        -2.85,-2.41,-1.90,-1.10,
-        -0.24, 0.02, 0.38, 0.65,
-         1.05, 2.61, 2.38, 2.10,
-         1.85
-    ]
-};
-
-function initNTLCorrelationChart() {
-    const canvas = document.getElementById('ntl-chart');
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-
-    const anomalyZonePlugin = {
-        id: 'anomalyZones',
-        beforeDraw(chart) {
-            const { ctx: c, chartArea, scales } = chart;
-            if (!chartArea) return;
-
-            // Crisis zone: Q1 2023 → Q4 2023 (indices 8–11)
-            const x1 = scales.x.getPixelForValue(8);
-            const x2 = scales.x.getPixelForValue(11);
-            c.save();
-            c.fillStyle = 'rgba(255, 71, 87, 0.08)';
-            c.fillRect(x1, chartArea.top, x2 - x1, chartArea.bottom - chartArea.top);
-            c.restore();
-
-            // Recovery zone: Q2 2025 → Q3 2025 (indices 17–18)
-            const x3 = scales.x.getPixelForValue(17);
-            const x4 = scales.x.getPixelForValue(18);
-            c.save();
-            c.fillStyle = 'rgba(0, 212, 255, 0.08)';
-            c.fillRect(x3, chartArea.top, x4 - x3, chartArea.bottom - chartArea.top);
-            c.restore();
-        }
-    };
-
-    ntlChartInstance = new Chart(ctx, {
-        type: 'line',
-        plugins: [anomalyZonePlugin],
-        data: {
-            labels: ntlTimeSeriesData.labels,
-            datasets: [
-                {
-                    label: 'VIIRS Radiance (nW·cm⁻²·sr⁻¹)',
-                    data: ntlTimeSeriesData.radiance,
-                    yAxisID: 'y',
-                    borderColor: '#00d4ff',
-                    backgroundColor: 'rgba(0, 212, 255, 0.08)',
-                    borderWidth: 2,
-                    fill: true,
-                    tension: 0.3,
-                    pointRadius: 3,
-                    pointHoverRadius: 6,
-                    pointBackgroundColor: '#00d4ff',
-                },
-                {
-                    label: 'Z-Score Anomaly',
-                    data: ntlTimeSeriesData.zScores,
-                    yAxisID: 'y2',
-                    borderColor: '#ffa502',
-                    backgroundColor: 'transparent',
-                    borderWidth: 1.5,
-                    borderDash: [4, 3],
-                    fill: false,
-                    tension: 0.2,
-                    pointRadius: 2,
-                    pointHoverRadius: 5,
-                    pointBackgroundColor: '#ffa502',
-                },
-                {
-                    label: 'GDP Growth (%)',
-                    data: ntlTimeSeriesData.gdpGrowth,
-                    yAxisID: 'y3',
-                    borderColor: '#4361ee',
-                    backgroundColor: 'transparent',
-                    borderWidth: 1.5,
-                    fill: false,
-                    tension: 0.3,
-                    pointRadius: 2,
-                    pointHoverRadius: 5,
-                    pointBackgroundColor: '#4361ee',
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-                legend: {
-                    labels: {
-                        color: '#8899bb',
-                        font: { family: 'Orbitron', size: 8 },
-                        boxWidth: 12
-                    }
-                },
-                tooltip: {
-                    backgroundColor: 'rgba(7, 13, 26, 0.95)',
-                    borderColor: 'rgba(0, 212, 255, 0.3)',
-                    borderWidth: 1,
-                    titleColor: '#00d4ff',
-                    titleFont: { family: 'Orbitron', size: 10 },
-                    bodyColor: '#8899bb',
-                    bodyFont: { family: 'Inter', size: 11 },
-                    callbacks: {
-                        afterBody(items) {
-                            const i = items[0].dataIndex;
-                            const z = ntlTimeSeriesData.zScores[i];
-                            const flag = Math.abs(z) > 2.5 ? (z > 0 ? '⬆ POSITIVE ANOMALY' : '⬇ NEGATIVE ANOMALY') : '';
-                            return flag ? [`\n${flag} (Z=${z.toFixed(2)})`] : [];
-                        }
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    ticks: {
-                        color: '#556677',
-                        font: { size: 8 },
-                        maxRotation: 45
-                    },
-                    grid: { color: 'rgba(255,255,255,0.02)' }
-                },
-                y: {
-                    position: 'left',
-                    title: { display: true, text: 'Radiance', color: '#00d4ff', font: { size: 8 } },
-                    ticks: { color: '#556677', font: { size: 8 } },
-                    grid: { color: 'rgba(255,255,255,0.03)' }
-                },
-                y2: {
-                    position: 'right',
-                    title: { display: true, text: 'Z-Score', color: '#ffa502', font: { size: 8 } },
-                    ticks: { color: '#556677', font: { size: 8 } },
-                    grid: { display: false },
-                    afterDataLimits(axis) {
-                        axis.min = Math.min(axis.min, -3.5);
-                        axis.max = Math.max(axis.max, 3.5);
-                    }
-                },
-                y3: {
-                    display: false   
-                }
-            }
-        }
-    });
-}
-
-// ============================================================
-// 10. STATISTICAL SUMMARY CARD COUNTER ANIMATIONS
-// ============================================================
-
-// The old F1, Pearson r, p-value, Moran's I, precision, recall, sample-size and
-// tile figures were untraceable demo values. They are withdrawn, so no counters run.
-const statisticalTargets = {};
-
-function initStatisticalCounters() {
-    const duration = 1800; // ms
-    const steps = 60;
-    const stepMs = duration / steps;
-
-    Object.entries(statisticalTargets).forEach(([id, cfg]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-
-        let currentStep = 0;
-        const interval = setInterval(() => {
-            currentStep++;
-            const progress = currentStep / steps;
-            const eased = 1 - (1 - progress) * (1 - progress);
-            const currentVal = eased * cfg.value;
-            el.textContent = `${cfg.prefix}${currentVal.toFixed(cfg.decimals)}${cfg.suffix}`;
-            if (currentStep >= steps) {
-                clearInterval(interval);
-                el.textContent = `${cfg.prefix}${cfg.value.toFixed(cfg.decimals)}${cfg.suffix}`;
-            }
-        }, stepMs);
-    });
-}
-
-function setupStatCounterObserver() {
-    const statsSection = document.getElementById('statistical-results-section');
-    if (!statsSection) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                initStatisticalCounters();
-                try { initNTLCorrelationChart(); } catch(e) { console.error('NTL chart init failed:', e); }
-                observer.disconnect();
-            }
-        });
-    }, { threshold: 0.2 });
-
-    observer.observe(statsSection);
-}
-
-// ============================================================
 // 11. CONFIDENCE INTERVAL DISPLAY UPDATER
 // ============================================================
 
@@ -1951,7 +1698,4 @@ selectAnomaly = function(anom) {
     try { updateConfidenceIntervalBar(anom); } catch(e) { console.warn('CI bar update error:', e); }
 };
 
-// Initialize observation on load
-document.addEventListener('DOMContentLoaded', () => {
-    setupStatCounterObserver();
-});
+
