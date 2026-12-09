@@ -1,0 +1,64 @@
+/* V7: observation workspace. Scope all changes to the new page. */
+body[data-version="7"] { --space-void:#111a20; --glass-border:#34454c; --neon-primary:#78dfca; background:#111a20; color:#e7eeed; font-family:Inter,system-ui,sans-serif; background-image:none; }
+body[data-version="7"]::after, [data-version="7"] #stars-canvas, [data-version="7"] .scanner-sweep, [data-version="7"] .hud-panel::before, [data-version="7"] .hud-panel::after {display:none!important}
+[data-version="7"] .font-display {font-family:Inter,system-ui,sans-serif; letter-spacing:-.025em}
+[data-version="7"] .font-code {font-family:ui-monospace,Consolas,monospace}
+[data-version="7"] .text-neoncyan {color:#78dfca}
+[data-version="7"] .bg-neoncyan {background:#78dfca}
+[data-version="7"] .text-void {color:#10221f}
+[data-version="7"] .text-slate-400 {color:#b4c3c6}
+[data-version="7"] .text-slate-500 {color:#a7b9be}
+[data-version="7"] .hud-panel,[data-version="7"] .glass-panel {background:#18252b; border:1px solid #34454c; box-shadow:none; backdrop-filter:none; border-radius:8px; transition:border-color .15s ease}
+[data-version="7"] .hud-panel:hover {box-shadow:none;border-color:#53696f}
+[data-version="7"] nav {background:#101a20; padding:12px clamp(16px,3vw,40px); border-bottom:1px solid #34454c}
+[data-version="7"] nav > div {flex-wrap:wrap; gap:12px}
+[data-version="7"] nav a {text-transform:none; font-family:Inter,system-ui,sans-serif; font-size:13px}
+[data-version="7"] main {max-width:1500px; padding:24px clamp(16px,3vw,40px) 56px}
+[data-version="7"] main > section + section {margin-top:32px}
+[data-version="7"] section {scroll-margin-top:100px}
+[data-version="7"] #hero {min-height:0; display:block; padding:4px 0 0}
+[data-version="7"] #hero > div:nth-child(2) {display:none}
+[data-version="7"] #hero h1 {font-size:clamp(28px,4vw,48px); line-height:1.13; max-width:1100px; font-weight:650}
+[data-version="7"] #hero > div > * + * {margin-top:12px}
+[data-version="7"] #hero a {background:#22373a; color:#e7eeed; border:1px solid #486368; font-size:13px; text-transform:none; letter-spacing:0}
+[data-version="7"] h2 {text-transform:none!important; font-size:clamp(20px,2.4vw,28px)!important; letter-spacing:-.025em!important}
+[data-version="7"] .animate-ticker {animation:none; white-space:normal; flex-wrap:wrap; gap:8px 20px}
+[data-version="7"] .animate-ticker > * {margin-left:0!important}
+[data-version="7"] .animate-ping,[data-version="7"] .animate-pulse {animation:none}
+[data-version="7"] #explorer > div:nth-child(2) > div:last-child {flex-wrap:wrap;gap:4px}
+[data-version="7"] #explorer > div:nth-child(2) button {margin:0;min-height:36px}
+[data-version="7"] #explorer .lg\:col-span-8 {min-height:620px}
+[data-version="7"] #explorer .lg\:col-span-8 .glass-panel {background:#142126ed}
+[data-version="7"] button {min-height:32px}
+[data-version="7"] a:focus-visible,[data-version="7"] button:focus-visible,[data-version="7"] input:focus-visible {outline:3px solid #f1ce7b;outline-offset:3px}
+[data-version="7"] .v7-skip {position:absolute;left:12px;top:-100px;z-index:10000;background:#f1ce7b;color:#111a20;padding:10px 16px}
+[data-version="7"] .v7-skip:focus {top:8px}
+[data-version="7"] .v7-links {display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 0}
+[data-version="7"] .v7-links a {color:#78dfca;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+[data-version="7"] .v7-tile-status {font-size:12px;color:#edce8b;margin-top:8px}
+[data-version="7"] table {font-variant-numeric:tabular-nums}
+@media(max-width:640px) {
+ [data-version="7"] nav {position:relative}
+ [data-version="7"] #explorer .lg\:col-span-8 {min-height:500px}
+ [data-version="7"] #hero h1 {overflow-wrap:anywhere}
+ [data-version="7"] #hero .w-max {max-width:100%;width:auto;flex-wrap:wrap}
+ [data-version="7"] #explorer .absolute.bottom-4.right-4 {bottom:34px}
+ [data-version="7"] section {scroll-margin-top:16px}
+ [data-version="7"] main > section {min-width:0}
+}
+@media(prefers-reduced-motion:reduce) { [data-version="7"] *,[data-version="7"] *::before,[data-version="7"] *::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important} }
+/* Isolate Leaflet panes so controls remain above tiles and heatmap canvas. */
+[data-version="7"] #map {z-index:0;isolation:isolate}
+[data-version="7"] #map .leaflet-heatmap-layer {pointer-events:none}
+[data-version="7"] #explorer .glass-panel {scroll-margin-top:110px}
+[data-version="7"] #explorer .v7-links {background:transparent;padding:4px 0;border:0}
+/* Keep the map attribution readable on narrow screens. */
+@media(max-width:640px) {
+ [data-version="7"] #explorer .absolute.bottom-4.right-4,
+ [data-version="7"] #explorer .absolute.bottom-4.left-4 {bottom:72px}
+ [data-version="7"] #map .leaflet-control-attribution {font-size:10px;line-height:1.35;max-width:100%;white-space:normal}
+ [data-version="7"] #explorer .font-code {letter-spacing:0}
+}
+[data-version="7"] #explorer [id="anomaly-title"] {font-size:22px}
+[data-version="7"] #explorer button {font-size:12px}
+[data-version="7"] #explorer .v7-links a {min-height:32px;display:inline-flex;align-items:center}
