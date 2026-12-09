@@ -185,7 +185,7 @@
         <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[60vh] py-8">
             <div class="lg:col-span-7 space-y-6">
                 <div class="font-code text-xs text-neoncyan flex items-center space-x-2 border border-neoncyan/10 bg-neoncyan/5 px-3 py-1.5 rounded-lg w-max">
-                    <i class="fa-solid fa-graduation-cap"></i>
+                    <i aria-hidden="true" class="fa-solid fa-graduation-cap"></i>
                     <span>Bachelor thesis, CZU Prague</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-none text-white">
@@ -210,7 +210,7 @@
                     <div id="globe-container" class="w-full h-full flex items-center justify-center relative rounded-full overflow-hidden">
                         <div class="scanner-sweep"></div>
                         <div id="globe-fallback" class="absolute inset-0 flex items-center justify-center border border-neoncyan/20 rounded-full animate-pulse bg-spacemid/10">
-                            <i class="fa-solid fa-earth-americas text-6xl text-neoncyan/30"></i>
+                            <i aria-hidden="true" class="fa-solid fa-earth-americas text-6xl text-neoncyan/30"></i>
                         </div>
                     </div>
                 </div>
@@ -257,7 +257,7 @@
                             <!-- Heatmap toggle -->
                             <div class="glass-panel px-3 py-2 rounded-lg text-xs font-code flex items-center justify-between text-white border border-neoncyan/30">
                                 <span id="heatmap-hud-label">Demo heatmap:</span>
-                                <button id="btn-toggle-heatmap" class="ml-2 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 hover:border-neoncyan transition-colors">OFF</button>
+                                <button id="btn-toggle-heatmap" aria-label="Demo heatmap" aria-pressed="false" class="ml-2 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 hover:border-neoncyan transition-colors">OFF</button>
                             </div>
                         </div>
 
@@ -271,7 +271,7 @@
 
                         <!-- Export Viewport HUD (Bottom Right) -->
                         <button id="btn-export-viewport" class="absolute bottom-4 right-4 z-20 glass-panel px-3 py-2 rounded-lg text-xs font-code text-neoncyan border border-neoncyan/30 hover:bg-neoncyan hover:text-void hover:border-neoncyan transition-colors flex items-center space-x-1.5">
-                            <i class="fa-solid fa-file-export"></i>
+                            <i aria-hidden="true" class="fa-solid fa-file-export"></i>
                             <span id="btn-export-viewport-label">Export Viewport</span>
                         </button>
                     </div>
@@ -279,7 +279,7 @@
                     <!-- Timeline Slider Control (Docked below map) -->
                     <div class="bg-spacemid/60 border-t border-slate-800 p-4 font-code z-10 relative">
                         <div class="flex items-center justify-between text-xs mb-2">
-                            <span class="text-slate-400"><i class="fa-solid fa-clock text-neoncyan mr-1.5 animate-pulse"></i><span id="timeline-title-label">Demonstration timeline</span></span>
+                            <span class="text-slate-400"><i aria-hidden="true" class="fa-solid fa-clock text-neoncyan mr-1.5 animate-pulse"></i><span id="timeline-title-label">Demonstration timeline</span></span>
                             <span id="timeline-date-label" class="text-neoncyan font-bold border border-neoncyan/20 px-2 py-0.5 bg-void/60 rounded">All Time</span>
                         </div>
                         <input id="timeline-slider" aria-label="Demonstration timeline" type="range" min="0" max="4" value="4" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-neoncyan">
@@ -306,7 +306,7 @@
 
                         <div>
                             <h3 id="anomaly-title" class="font-display text-xl font-bold text-white">Choose a region</h3>
-                            <p id="anomaly-region" class="text-xs text-slate-400 font-code mt-1"><i class="fa-solid fa-location-dot text-neoncyan mr-1"></i> Coordinates Pending</p>
+                            <p id="anomaly-region" class="text-xs text-slate-400 font-code mt-1"><i aria-hidden="true" class="fa-solid fa-location-dot text-neoncyan mr-1"></i> Coordinates Pending</p>
                         </div>
 
                         <!-- Confidence Score Bar -->
@@ -352,7 +352,7 @@
 
                         <!-- BEFORE / AFTER IMAGERY SPLIT SLIDER -->
                         <div class="space-y-2">
-                            <span id="before-after-label" class="text-[9px] font-code text-slate-400 block"><i class="fa-solid fa-crop-simple text-neoncyan mr-1"></i>Synthetic before / after illustration</span>
+                            <span id="before-after-label" class="text-[9px] font-code text-slate-400 block"><i aria-hidden="true" class="fa-solid fa-crop-simple text-neoncyan mr-1"></i>Synthetic before / after illustration</span>
                             <div id="slider-container" class="relative w-full h-44 rounded-lg overflow-hidden border border-slate-800 bg-void/50 cursor-ew-resize">
                                 <div class="absolute inset-0 pointer-events-none border-2 border-neoncyan/10 z-10 rounded-lg"></div>
                                 <!-- Baseline canvas -->
@@ -363,7 +363,7 @@
                                 <!-- Sliding Divider Handle -->
                                 <div id="slider-handle" class="absolute top-0 bottom-0 w-0.5 bg-neoncyan z-20" style="left: 50%;">
                                     <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-neoncyan bg-void/90 flex items-center justify-center text-[10px] text-neoncyan shadow-lg z-30">
-                                        <i class="fa-solid fa-right-left"></i>
+                                        <i aria-hidden="true" class="fa-solid fa-right-left"></i>
                                     </div>
                                 </div>
                             </div>
@@ -399,7 +399,7 @@
                             <span id="verification-status" class="text-xs font-bold text-white">None</span>
                         </div>
                         <button id="btn-export-report" disabled class="bg-neoncyan/10 border border-neoncyan/30 text-neoncyan text-[10px] font-display px-3 py-2 rounded hover:bg-neoncyan hover:text-void transition-colors">
-                            <i class="fa-solid fa-download mr-1"></i> <span id="btn-export-report-label">Export demo report</span>
+                            <i aria-hidden="true" class="fa-solid fa-download mr-1"></i> <span id="btn-export-report-label">Export demo report</span>
                         </button>
                     </div>
                 </div>

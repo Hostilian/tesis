@@ -44,3 +44,10 @@ Tool pins, execution receipts and remaining gates: [DESIGN-STACK-20261209.md](DE
 - [ ] T29 Retest full CI after restoring the required research demonstrator notice (PR98 previous matrix failed one evidence test).
 
 See [research, writing and motion workflow](RESEARCH-WRITING-MOTION.md).
+
+## Design references and interface review
+- [ ] T30 Adopt the project-specific [DESIGN.md](DESIGN.md); consult Awesome DESIGN.md locally and verify individual reference terms. Finish a full reference comparison with a rights-cleared screenshot.
+- [ ] T31 Apply Vercel Web Interface Guidelines to active surfaces. First pass: decorative icons and heatmap accessible name; complete keyboard, screen-reader, contrast, zoom, touch, forms, performance and state review.
+- [ ] T32 Playwright CLI 0.1.25 installed and live V7 desktop/mobile screenshots captured. Integrate reproducible visual audit and CI, retaining the existing scientific regression suite.
+- [ ] T33 Use original local reference-to-code skill. Older upstream Image to Code skill absent at current Taste pin; do not claim installed. Locate an explicitly licensed historical release if needed. Do not copy proprietary assets.
+See [reference audit](DESIGN-REFERENCE-AUDIT.md).
