@@ -15,8 +15,8 @@
 
   // kind: "raster" (tiles) | "geojson" (fetched, optional refresh) | "sats" (TLE + satellite.js)
   const LAYERS = [
-    { group: "Land cover and imagery", id: "wc", label: "ESA WorldCover 2021 land cover (southern Portugal)", kind: "raster", opacity: 0.65, maxzoom: 18,
-      tiles: "https://planetarycomputer.microsoft.com/api/data/v1/item/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?collection=esa-worldcover&item=ESA_WorldCover_10m_2021_v200_N36W009&assets=map&colormap_name=esa-worldcover&format=png",
+    { group: "Land cover and imagery", id: "wc", label: "ESA WorldCover 2021 land cover (mainland Portugal)", kind: "pcmosaic", opacity: 0.65, minzoom: 6, maxzoom: 14,
+      search: { collections: ["esa-worldcover"], bbox: PT_BOX }, query: "collection=esa-worldcover&assets=map&colormap_name=esa-worldcover&format=png",
       src: "ESA WorldCover (CC BY 4.0) via Planetary Computer" },
     { group: "Land cover and imagery", id: "s2c18", label: "Sentinel-2 cloudless mosaic 2018", kind: "raster", maxzoom: 15,
       tiles: "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2018_3857/default/g/{z}/{y}/{x}.jpg", src: "EOX (CC BY-NC-SA 4.0)" },
@@ -51,7 +51,7 @@
       popup: p => `<b>M ${p.mag}</b> ${p.place || ""}<br>${new Date(p.time).toUTCString()}`, src: "USGS (public domain)" },
     { group: "Hazards (live)", id: "eonet", label: "Natural events (storms, volcanoes, fires)", kind: "geojson", refresh: 900,
       url: "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&days=30", color: "#ffb000",
-      popup: p => `<b>${p.title || "event"}</b><br>${(p.categories || []).map(c => c.title).join(", ")}`, src: "NASA EONET" },
+      popup: p => `<b>${p.title || "event"}</b><br>${Array.isArray(p.categories) ? p.categories.map(c => safe(c.title)).join(", ") : ""}`, src: "NASA EONET" },
     { group: "Space (live)", id: "eosats", label: "Earth-observation satellites now", kind: "sats", refresh: 30,
       url: "https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=tle", color: "#7fdbff",
       track: /SENTINEL-2/, src: "CelesTrak + satellite.js" },
@@ -109,28 +109,35 @@
     return { type: "FeatureCollection", features: feats };
   }
 
+  // Remote properties are untrusted; escape before inserting into a popup.
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function init(map) {
     const box = document.getElementById("world-layers");
     if (!box) return;
-    const st = {};
+    const st = {}, generation = {};
+    const enabled = L => document.getElementById(`wl-${L.id}`)?.checked === true;
     const setStatus = (L, s, why) => { st[L.id] = s; const el = document.getElementById(`wl-st-${L.id}`);
       if (el) { el.textContent = s; el.title = why || ""; el.className = `wl-st wl-${s}`; } };
 
     async function load(L) {
+      if (!enabled(L)) return;
+      const run = generation[L.id] = (generation[L.id] || 0) + 1;
+      const current = () => enabled(L) && generation[L.id] === run;
       setStatus(L, "loading");
       try {
         if (L.kind === "raster") {
           if (!map.getSource(`wl-${L.id}`)) {
-            map.addSource(`wl-${L.id}`, { type: "raster", tiles: [L.tiles], tileSize: 256, minzoom: L.minzoom || 0, maxzoom: L.maxzoom, attribution: L.src });
+            map.addSource(`wl-${L.id}`, { type: "raster", tiles: [L.tiles], tileSize: 256, minzoom: L.minzoom || 0, maxzoom: L.maxzoom, ...(L.search ? {bounds: PT_BOX} : {}), attribution: L.src });
             map.addLayer({ id: `wl-${L.id}`, type: "raster", source: `wl-${L.id}`, paint: { "raster-opacity": L.opacity ?? 0.9 } }, firstCaseLayer());
           }
-          setStatus(L, "on");
+          setStatus(L, map.isSourceLoaded(`wl-${L.id}`) && map.getZoom() >= (L.minzoom || 0) ? "on" : "loading", "Coverage depends on location and zoom");
           return;
         }
         if (L.kind === "pcmosaic") {
           // Planetary Computer: register a STAC search once, then use its tile endpoint.
           if (!L.tiles) {
             const r = await fetchT(`${PC_DATA}/mosaic/register`, false, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(L.search) });
+            if (!current()) return;
             L.tiles = `${PC_DATA}/mosaic/${r.searchid}/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?${L.query}`;
           }
           L.kind = "raster";
@@ -142,11 +149,12 @@
             map.addLayer({ id: `wl-${L.id}`, type: "circle", source: `wl-${L.id}`, "source-layer": L.sourceLayer,
               paint: { "circle-color": L.color, "circle-radius": 3, "circle-opacity": 0.85 } });
           }
-          setStatus(L, "on");
+          setStatus(L, map.isSourceLoaded(`wl-${L.id}`) && map.getZoom() >= (L.minzoom || 0) ? "on" : "loading", "Coverage depends on location and zoom");
           return;
         }
         const data = L.kind === "sats" ? satsToGeojson(await fetchT(L.url, true), L.track)
           : (L.transform ? L.transform(await fetchT(L.url)) : await fetchT(L.url));
+        if (!current()) return;
         const src = map.getSource(`wl-${L.id}`);
         if (src) src.setData(data);
         else {
@@ -156,15 +164,15 @@
           map.addLayer({ id: `wl-${L.id}`, type: "circle", source: `wl-${L.id}`, filter: ["==", ["geometry-type"], "Point"],
             paint: { "circle-color": L.color, "circle-radius": L.radius || 4, "circle-stroke-color": "#000", "circle-stroke-width": 0.5 } });
           map.on("click", `wl-${L.id}`, e => {
-            const p = e.features[0].properties;
+            const p = Object.fromEntries(Object.entries(e.features[0].properties || {}).map(([k,v]) => [k, Array.isArray(v) ? v : safe(v)]));
             const html = L.popup ? L.popup(p) : `<b>${p.name || ""}</b>${p.km ? `<br>${p.km} km up` : ""}`;
             new maplibregl.Popup().setLngLat(e.lngLat).setHTML(html + `<br><span class="muted">${L.src} · live context, not evidence</span>`).addTo(map);
           });
         }
-        setStatus(L, "on", `${data.features.length} features`);
-        if (L.refresh && !L.timer) L.timer = setInterval(() => st[L.id] === "on" && load(L), L.refresh * 1000);
+        setStatus(L, "on", `${data.features.length} features (zero is a valid response)`);
+        if (L.refresh && !L.timer) L.timer = setInterval(() => enabled(L) && load(L), L.refresh * 1000);
       } catch (e) {
-        setStatus(L, "unavailable", String(e.message || e));
+        if (current()) setStatus(L, "unavailable", String(e.message || e));
       }
     }
     function firstCaseLayer() {
@@ -172,6 +180,7 @@
       return l ? l.id : undefined;
     }
     function hide(L) {
+      generation[L.id] = (generation[L.id] || 0) + 1;
       if (L.timer) { clearInterval(L.timer); L.timer = null; }
       [`wl-${L.id}`, `wl-${L.id}-line`].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "none"));
       setStatus(L, "off");
@@ -187,11 +196,21 @@
     map.on("error", e => {
       const id = (e.sourceId || "").replace(/^wl-/, "");
       const L = LAYERS.find(x => x.id === id);
-      if (!L || st[id] !== "on") return;
+      if (!L || !enabled(L)) return;
       errs[id] = (errs[id] || 0) + 1;
       if (errs[id] >= 1) setStatus(L, "unavailable", String((e.error && e.error.message) || "tile errors"));
     });
 
+    map.on("sourcedata", e => {
+      const id = (e.sourceId || "").replace(/^wl-/, "");
+      const L = LAYERS.find(x => x.id === id);
+      if (!L || !enabled(L) || st[id] !== "loading" || !e.isSourceLoaded || !["raster","mvt"].includes(L.kind)) return;
+      if (L.minzoom && map.getZoom() < L.minzoom) {
+        setStatus(L, "loading", "Zoom to level " + L.minzoom + " or closer to request imagery");
+        return;
+      }
+      if (!errs[id]) setStatus(L, "on", "Source reports loaded; this does not guarantee coverage at every location");
+    });
     let group = "";
     LAYERS.forEach(L => {
       if (L.group !== group) { group = L.group; const h = document.createElement("h3"); h.textContent = group; box.appendChild(h); }

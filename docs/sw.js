@@ -5,7 +5,7 @@
 // Network-first for dynamic API/data endpoints.
 // ============================================================
 
-const CACHE_VERSION = 'orbital-intel-v13-v7-20261209';
+const CACHE_VERSION = 'orbital-intel-v14-v7-context-20261209';
 const OFFLINE_URL = 'offline.html';
 
 const STATIC_ASSETS = [
