@@ -4,7 +4,9 @@
 <!-- AI-assisted draft: pending supervisor permission (27 Nov 2026: slop_check fix, line on map agreement) -->
 <!-- AI-assisted restructuring, 30 Nov 2026 (Claude): reordered around the Portuguese Sentinel-2 case study; shortened the night-light and anomaly-detection sections. No new sources. -->
 
-This chapter reviews the literature the Portuguese case study rests on. It covers how Sentinel-2 measures the surface and how open data can be reached. It then covers change detection with a threshold and how to check a change map against an official land-use map. It then reviews earlier work in Alentejo and, briefly, the wider use of satellite data in economics. It ends with the gap this thesis addresses.
+<!-- AI-assisted style edit, 9 Dec 2026: literature review opening only; no new sources or scientific claims. Declare in AI-use note. -->
+
+This chapter reviews the literature behind the Portuguese case study: Sentinel-2 measurements, open data access, threshold-based change detection and comparison with official land-use maps. It also examines earlier studies in Alentejo and the use of satellite data in economics before identifying the research gap.
 
 ## 2.1 How satellites measure the surface
 

@@ -44,3 +44,27 @@ Tool pins, execution receipts and remaining gates: [DESIGN-STACK-20261209.md](DE
 - [ ] T29 Retest full CI after restoring the required research demonstrator notice (PR98 previous matrix failed one evidence test).
 
 See [research, writing and motion workflow](RESEARCH-WRITING-MOTION.md).
+
+## Design references and interface review
+- [ ] T30 Adopt the project-specific [DESIGN.md](DESIGN.md); consult Awesome DESIGN.md locally and verify individual reference terms. Finish a full reference comparison with a rights-cleared screenshot.
+- [ ] T31 Apply Vercel Web Interface Guidelines to active surfaces. First pass: decorative icons and heatmap accessible name; complete keyboard, screen-reader, contrast, zoom, touch, forms, performance and state review.
+- [ ] T32 Playwright CLI 0.1.25 installed and live V7 desktop/mobile screenshots captured. Integrate reproducible visual audit and CI, retaining the existing scientific regression suite.
+- [ ] T33 Use original local reference-to-code skill. Older upstream Image to Code skill absent at current Taste pin; do not claim installed. Locate an explicitly licensed historical release if needed. Do not copy proprietary assets.
+See [reference audit](DESIGN-REFERENCE-AUDIT.md).
+
+## Hosted research and app integrations (9 December)
+- [ ] T34 Apify: restricted anonymous discovery endpoint configured; MCP initialize and tools/list returned HTTP 200 (server 0.23.5, four metadata tools). Review Actor input, license, privacy, access rules, price and explicit spend caps before any execution. No Actor run or purchase authorized. Prefer existing Agent Reach, official APIs and local open-source retrieval; treat social sources as leads, not scientific evidence.
+- [ ] T35 Composio: official endpoint https://connect.composio.dev/mcp returned HTTP 401 without authentication. Owner OAuth and explicit least-privilege app approval required; leave inactive until needed. Existing direct GitHub/Gmail/Drive tools take priority. No messages, production writes, private data export, credentials in Git, or paid subscriptions. Test read-only with public/synthetic data first.
+- [ ] T36 If video editing is useful, evaluate local FFmpeg/Kdenlive using owned or licensed footage; Composio is an app gateway, not proof of an automatic video editor. No public uploads without approval.
+
+Sources: https://docs.apify.com/mcp and https://composio.dev/mcp. Advertised free allowances are not unlimited or guaranteed free runs. Local test on 2026-12-09 verified endpoint negotiation, not scraping or connected-app execution.
+
+## System improvement
+- [ ] T37 Review project-specific evidence twice weekly with the locally installed improve-project-system skill; see [initial review](SYSTEM-IMPROVEMENT.md). Review-only until approved. No unrestricted session-history access, third-party telemetry hooks, automatic updates or permission expansion.
+- [ ] T38 Pilot a deduplicated tool/CI/deployment health report and deterministic visual regression automation. Record evidence, blockers and actual outcomes; review-only schedule approved and active (Mon/Thu morning, Europe/Lisbon); first report pending.
+- [ ] T39 Evaluate official BuildPartner only after owner review of service terms and permission scope; upstream source inspected, not activated.
+
+## Editorial review
+- [x] T40 Review general and academic humanizer source; install project-scoped academic-editorial-review skill; run existing style checks across chapter files. Preserve disclosure and restricted chapters. See [review](EDITORIAL-REVIEW-20261209.md).
+- [ ] T41 Author reviews the permitted Chapter 2 wording edit, verifies claims and source citations, updates AI-use declaration and reconciles Markdown/LaTeX/PDF before submission. No automatic edits to results, discussion or conclusions.
+- [ ] T42 Continue writing-quality review of engineering documentation and permitted literature prose. No detector-score targeting or provenance stripping. Watermark removal is excluded from academic workflow.

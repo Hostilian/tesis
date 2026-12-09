@@ -38,3 +38,6 @@ The reader is a supervisor or examiner with little time. Every sentence should e
 ## AI-use boundary (CZU Directive 7/2026, Art. 6(4)–(7))
 
 AI may reword and polish the literature review. For results, discussion and conclusions it supplies facts and tables only; the author writes the prose. Mark AI-assisted text so it can be declared.
+
+## Editorial workflow
+Use the locally installed plain-language and academic-editorial-review skills for permitted editing. Keep source numbers, units, uncertainty, citations, technical vocabulary, reference lists, quotations and AI-use notes intact. Check proposed changes against the original. Existing thesis AI-use restrictions prevail. Do not optimize detector scores or strip provenance. Run the existing thesis/tools/slop_check.py as a style flagger, not an authorship test. See [editorial review](../EDITORIAL-REVIEW-20261209.md).
