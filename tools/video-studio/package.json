@@ -1,0 +1,17 @@
+{
+  "name": "ventura-video-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "compositions": "remotion compositions src/index.jsx",
+    "demo": "remotion render src/index.jsx SocialVertical out/demo.mp4 --frames=0-59",
+    "render": "remotion render src/index.jsx SocialVertical out/final.mp4 --props=project.json"
+  },
+  "dependencies": {
+    "remotion": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

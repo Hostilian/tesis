@@ -1,0 +1,8 @@
+/node_modules/
+/.venv/
+/public/media/
+/out/
+/project.json
+/models/
+/__pycache__/
+/storyboard.md
