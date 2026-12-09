@@ -77,3 +77,7 @@ Sources: https://docs.apify.com/mcp and https://composio.dev/mcp. Advertised fre
 - [ ] Evaluate local Obsidian vault / Tauri private application, mobile and desktop notification behavior, local encrypted backup and approved write/undo workflow.
 - [ ] Design scoped authenticated API for approved AI reads only; local loopback by default, no arbitrary files, no public exposure. No API active.
 - [ ] Consider opt-in peer sharing only after separate permission and data-classification review; public/sanitized exports only. No private data federation or raw conversation-history ingestion.
+
+## Knowledge vault follow-up
+- [x] Implement metadata-only Markdown/wiki-link vault generator, source hash manifest and synthetic integrity checks, with output outside Git. See the local knowledge plan.
+- [ ] Verify native Obsidian graph rendering and usability once installed by the owner; then evaluate an approved local editing workflow, notification prototype, backup/restore and scoped API. No cross-vault or peer synchronization activated.
