@@ -311,3 +311,7 @@ Thesis text: © Eren Ozturk 2026 — All rights reserved pending submission
 - **NASA / USGS** — Landsat and VIIRS public domain datasets
 - **Google Earth Engine** — Planetary-scale geospatial computing platform
 - **IBM + NASA** — Prithvi foundation model for Earth observation
+
+## Current work
+
+See [TODO.md](TODO.md) for the living thesis, map and website completion backlog.

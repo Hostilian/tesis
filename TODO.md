@@ -1,0 +1,29 @@
+# Thesis — living completion backlog
+
+Updated 2026-12-09. Start here for every continuation. Do not mark an item done without a commit, test receipt or source evidence. Preserve the formal assignment and supervisor approval boundaries in AGENTS.md. This register supplements, not replaces, [research backlog](research/RESEARCH_QUERY_BACKLOG_2026-11-23.md), [validation gaps](THESIS_VALIDATION_GAPS.md), [design standard](DESIGN-V7.md) and [release audit](V7-HARDENING-20261209.md).
+
+## P0 — release and integrity
+- [x] T01 V7 is the public root; preserve V2–V6 and satellite default. Check root and index7 parity on every change.
+- [ ] T02 Fix OpenAPI fuzzing CI startup failure (PR96 connection refused); repeat and retain logs. Never waive failed checks.
+- [ ] T03 Add repeatable Playwright CI for desktop/mobile, links, map controls, empty/error states, keyboard, downloads and version parity; retain screenshots, split provider outages from deterministic tests.
+- [ ] T04 Audit every map provider with dated source, license, extent, zoom, date, unit, native resolution, sample tile and fallback. 11 WMS probes passed; context run 13 on/4 loading/2 unavailable. Retest MODIS, terrain, both radar dates, OpenSky and CelesTrak individually. No mock replacement.
+- [ ] T05 Audit accessibility (WCAG 2.2 AA target), contrast, focus, tables, zoom, reduced motion, mobile touch; test low-bandwidth and slow devices.
+- [ ] T06 Unify dashboard, globe, soil, evidence and case-study visual language; remove needless panels, uppercase jargon, decorative icons, duplicate navigation, false live telemetry; preserve multi-model functionality and explicit demo labels.
+- [ ] T07 Establish reviewed reusable design skill workflow (Taste, Emil, Impeccable), authenticate Figma only with owner access, use real design reference, version upstream/license, no unreviewed hooks.
+- [ ] T08 Add map catalogue/compilation: searchable layer registry and source links, grouped observed/context/synthetic layers, legend, units, date, resolution, availability, provenance, independent map checks and graceful fallback.
+
+## P1 — research and reproducibility
+- [ ] T09 Confirm registered thesis question and scope with supervisor; retain three proposed questions until approved. Record AI-use permissions; no AI-authored results/discussion/conclusions.
+- [ ] T10 Reproduce Portuguese Sentinel-2 Alqueva NDVI and Neves-Corvo BSI cases with hashed inputs, masks, dates, sensitivity, control pairs and DGT COS agreement; report uncertainty, not causal inference.
+- [ ] T11 Compare transparent baselines, Isolation Forest and alternatives on independent spatial/temporal splits; report null results, leakage controls and calibration; never reuse untraceable F1/r figures.
+- [ ] T12 Evaluate orchard-scale limitations, leaf nitrogen, red-edge, soil carbon/moisture/salinity and canopy cover against appropriate ground data; distinguish public observation, modeled prediction, interpretation and synthetic demonstration.
+- [ ] T13 Assess Sentinel-1/2, Landsat, EnMAP/PRISMA and open aerial/drone sources, licenses, STAC/API access, coverage, native GSD, cloud/mask and registration; super-resolution must not invent measured detail. Compare bicubic and licensed upstream methods with held-out aerial data.
+- [ ] T14 Document five research programmes A–E, ranked soil tracks, literature DOI validation, sensitivity and independent review; choose defensible primary endpoint and stop conditions.
+- [ ] T15 Connect coursework artifacts where relevant: Web interface, Software Methods requirements/UML/tests, Statistics evaluation, Data reproducibility, HCI usability. Do not expose private course submissions.
+- [ ] T16 Maintain reproducible pipeline, API contract, Docker/CLI, documentation, figures and evidence packs; rerun tests and record exact commands and limitations.
+- [ ] T17 Complete supervisor-facing thesis materials, chapter map, bibliography and presentation; student writes restricted chapters and confirms institutional requirements.
+
+## P2 — cross-project continuity
+- [ ] T18 Evaluate private farm sensor/drone/aerial/soil integration as a separate R&D pathway only; public thesis uses public or explicitly cleared aggregated evidence. No company geometry, records, credentials or private links published.
+- [ ] T19 Reuse maintained open-source components before custom development; pin versions/licenses, review security and verify locally.
+- [ ] T20 Keep this list, research backlog, validation gaps and release records synchronized. Each session: inspect main/branches, choose P0 tasks, record scope, result, blocker, next action, test and commit. Never claim planned work completed.

@@ -86,3 +86,18 @@ body[data-version="7"]::after, [data-version="7"] #stars-canvas, [data-version="
  [data-version="7"] #hero .v7-actions {gap:8px}
  [data-version="7"] #hero .v7-actions .v7-primary {flex-basis:100%}
 }
+
+/* Reading-first V7 polish: use ordinary text hierarchy and quiet surfaces. */
+[data-version="7"] { --v7-readable:#dce7eb; }
+[data-version="7"] p {line-height:1.6}
+[data-version="7"] nav:first-of-type a {letter-spacing:normal;text-transform:none}
+[data-version="7"] #hero h1 {font-size:clamp(2rem,4vw,3rem);line-height:1.13}
+[data-version="7"] #hero p {max-width:65ch;font-size:1.05rem;color:var(--v7-readable)}
+[data-version="7"] #hero .font-code {font-family:inherit}
+[data-version="7"] #hero .hud-panel {border:0;background:transparent;padding:0 10px 0 0;box-shadow:none}
+[data-version="7"] .v7-observation-note {font-size:13px;color:#b9c9d0;border-top:1px solid #34454c;padding:12px 0}
+[data-version="7"] .v7-observation-note a {color:#78dfca;text-decoration:underline}
+[data-version="7"] main h2,[data-version="7"] main h3 {text-transform:none;letter-spacing:normal}
+[data-version="7"] #explorer .v7-links {gap:8px 18px;font-family:inherit}
+[data-version="7"] main table {font-family:inherit}
+[data-version="7"] .v7-version {font-size:12px;color:#9eb3bd}
