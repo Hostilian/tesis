@@ -22,6 +22,10 @@
     "21st": {
       "type": "http",
       "url": "https://21st.dev/api/mcp"
+    },
+    "apify-discovery": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=search-actors,fetch-actor-details,search-apify-docs,fetch-apify-docs"
     }
   }
 }

@@ -51,3 +51,10 @@ See [research, writing and motion workflow](RESEARCH-WRITING-MOTION.md).
 - [ ] T32 Playwright CLI 0.1.25 installed and live V7 desktop/mobile screenshots captured. Integrate reproducible visual audit and CI, retaining the existing scientific regression suite.
 - [ ] T33 Use original local reference-to-code skill. Older upstream Image to Code skill absent at current Taste pin; do not claim installed. Locate an explicitly licensed historical release if needed. Do not copy proprietary assets.
 See [reference audit](DESIGN-REFERENCE-AUDIT.md).
+
+## Hosted research and app integrations (9 December)
+- [ ] T34 Apify: restricted anonymous discovery endpoint configured; MCP initialize and tools/list returned HTTP 200 (server 0.23.5, four metadata tools). Review Actor input, license, privacy, access rules, price and explicit spend caps before any execution. No Actor run or purchase authorized. Prefer existing Agent Reach, official APIs and local open-source retrieval; treat social sources as leads, not scientific evidence.
+- [ ] T35 Composio: official endpoint https://connect.composio.dev/mcp returned HTTP 401 without authentication. Owner OAuth and explicit least-privilege app approval required; leave inactive until needed. Existing direct GitHub/Gmail/Drive tools take priority. No messages, production writes, private data export, credentials in Git, or paid subscriptions. Test read-only with public/synthetic data first.
+- [ ] T36 If video editing is useful, evaluate local FFmpeg/Kdenlive using owned or licensed footage; Composio is an app gateway, not proof of an automatic video editor. No public uploads without approval.
+
+Sources: https://docs.apify.com/mcp and https://composio.dev/mcp. Advertised free allowances are not unlimited or guaranteed free runs. Local test on 2026-12-09 verified endpoint negotiation, not scraping or connected-app execution.
