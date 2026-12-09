@@ -80,5 +80,7 @@ def main():
     with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=args.output,delete=False) as tmp:
         json.dump(payload,tmp,indent=2); tmp.write("\n"); temp=tmp.name
     os.replace(temp,path)
-    print("Local aggregate report written. Scopes:",len(scopes))
+    from draft_candidates import generate
+    drafts=generate(payload,args.output/"drafts")
+    print("Local aggregate report written. Scopes:",len(scopes),"review-only candidates:",drafts)
 if __name__=="__main__": main()
