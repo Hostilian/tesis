@@ -62,3 +62,27 @@ body[data-version="7"]::after, [data-version="7"] #stars-canvas, [data-version="
 [data-version="7"] #explorer [id="anomaly-title"] {font-size:22px}
 [data-version="7"] #explorer button {font-size:12px}
 [data-version="7"] #explorer .v7-links a {min-height:32px;display:inline-flex;align-items:center}
+[data-version="7"] button:disabled {opacity:.55;cursor:not-allowed}
+[data-version="7"] #v7-compare-empty {position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#b4c3c6;font:14px/1.5 Inter,system-ui,sans-serif}
+[data-version="7"] #v7-compare-empty[hidden] {display:none}
+[data-version="7"] .v7-empty canvas,[data-version="7"] .v7-empty #slider-handle {visibility:hidden}
+[data-version="7"] .v7-compare-control {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#b4c3c6}
+[data-version="7"] .v7-compare-control input {flex:1;min-width:100px;accent-color:#78dfca}
+[data-version="7"] #explorer button[aria-pressed="true"] {background:#78dfca;color:#10221f;font-weight:650}
+[data-version="7"] #explorer button[aria-pressed="false"] {box-shadow:none}
+[data-version="7"] ::selection {background:#78dfca;color:#10221f}
+/* The static or inserted research navigation must not affect selector wrapping. */
+[data-version="7"] #explorer div:has(> #btn-layer-portugal) {flex-wrap:wrap;gap:4px;max-width:100%}
+[data-version="7"] #explorer div:has(> #btn-layer-portugal) > button {margin:0;min-height:36px}
+@media(max-width:640px) {
+ [data-version="7"] #explorer div:has(> #btn-layer-portugal) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+}
+[data-version="7"] #hero .v7-actions a {padding:10px 16px;min-height:42px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+[data-version="7"] #hero .v7-actions .v7-primary {background:#78dfca;color:#10221f;border-color:#78dfca;order:-1}
+[data-version="7"] .v7-evidence-strip > div {border:1px solid #34454c;border-radius:8px;background:#18252b;white-space:normal}
+[data-version="7"] #explorer .v7-links {position:static}
+@media(max-width:640px) {
+ [data-version="7"] main > section + section {margin-top:24px}
+ [data-version="7"] #hero .v7-actions {gap:8px}
+ [data-version="7"] #hero .v7-actions .v7-primary {flex-basis:100%}
+}

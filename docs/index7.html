@@ -6,8 +6,10 @@
     <title>Space-Based Economic Intelligence | Version 7</title>
 
     <!-- SEO and Academic Discovery Metadata -->
-    <meta name="description" content="Detecting hidden resource extraction patterns, supply chain shifts, and regional economic anomalies by querying open ESA, NASA, and USGS satellite APIs coupled with unsupervised ML models.">
+    <meta name="description" content="Explore public satellite observations, reproducible Portugal change results, and clearly labelled synthetic examples.">
     <meta name="keywords" content="satellite anomaly detection, earth observation, remote sensing, economic intelligence, space data, Google Earth Engine, Sentinel, Landsat, Isolation Forest, CZU Prague">
+    <link rel="canonical" href="https://hostilian.github.io/tesis/">
+    <meta name="theme-color" content="#111a20">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <!-- Meta and Security Headers -->
@@ -26,7 +28,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" />
     <link rel="stylesheet" href="index.css" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+
 
     <!-- Tailwind Configuration for customized space theme colors -->
     <script>
@@ -150,7 +152,7 @@
         <div class="flex items-center gap-4 text-xs font-code">
             <div class="flex items-center space-x-1.5 border border-neoncyan/20 rounded px-2 py-1 bg-spacemid/40 font-bold">
                 <span class="text-slate-500 uppercase font-normal">Version:</span>
-                <a href="index.html" class="text-slate-400 hover:text-neoncyan uppercase" title="Version 2 (Original)">V2</a>
+                <a href="index2.html" class="text-slate-400 hover:text-neoncyan uppercase" title="Version 2 (Original)">V2</a>
                 <span class="text-slate-600">|</span>
                 <a href="index3.html" class="text-slate-400 hover:text-neoncyan uppercase" title="Version 3 (Sci-Fi HUD)">V3</a>
                 <span class="text-slate-600">|</span>
@@ -167,22 +169,10 @@
         </div>
     </nav>
     <aside role="note" aria-label="Research data provenance" class="relative z-40 px-4 py-2 text-center text-[11px] font-code border-b border-amber-500/20 bg-amber-950/30 text-amber-200">
-        <strong class="uppercase tracking-widest">Research demonstrator · Demonstration data</strong>
+        <strong class="uppercase tracking-widest">Research demonstrator · Evidence and synthetic examples</strong>
         <span class="ml-1">The markers on the map are illustrative. Observed results are labelled as such.</span>
         <a class="ml-2 underline underline-offset-2 hover:text-white" href="evidence.html">Evidence status</a>
     </aside>
-
-    <!-- LIVE STATUS TICKER BAR (version 6: only checked facts) -->
-    <div class="relative z-10 w-full bg-spacemid/35 border-b border-neoncyan/10 py-2.5 px-6 overflow-hidden flex items-center whitespace-nowrap">
-        <div class="flex space-x-12 animate-ticker text-xs font-code text-slate-400">
-            <span>🛰️ SENTINEL-2 L2A: 10 m to 20 m optical bands</span>
-            <span class="text-neoncyan font-bold">● OBSERVED WINDOW: Sentinel-2, 27 Jun 2025</span>
-            <span>🌿 LEAF N WITHIN-ORCHARD r: 0.59 (pre-registered round 2)</span>
-            <span class="text-safe font-bold">● AERIAL GREEN COVER r: 0.95 (unseen blocks)</span>
-            <span class="text-warning font-bold">● MAP MARKERS: DEMONSTRATION DATA, NOT RESULTS</span>
-        </div>
-    </div>
-
 
     <main id="main-content" class="max-w-6xl mx-auto px-6 py-12 space-y-16 relative z-10">
 
@@ -202,8 +192,9 @@
                     <span class="hud-panel rounded px-2 py-1">unverified interpretation</span>
                     <span class="hud-panel rounded px-2 py-1">synthetic demonstration</span>
                 </div>
-                <div class="flex flex-wrap gap-4 pt-2">
+                <div class="flex flex-wrap gap-3 pt-2 v7-actions">
                     <a href="#results" class="bg-gradient-to-r from-neoncyan to-neonblue text-void font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">See the results</a>
+                    <a class="v7-primary" href="#explorer">Open satellite explorer</a>
                     <a href="#programmes" class="border border-slate-700 hover:border-neoncyan text-slate-300 hover:text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">Research programmes</a>
                 </div>
             </div>
@@ -224,6 +215,7 @@
             Map: the blue box is an observed Sentinel-2 window (observation-derived result, generic public test area, not a farm). The markers are demonstration data (synthetic demonstration), not observations. Observed change layers are on the <a href="index6-globe.html" class="underline">globe view</a>.
         </div>
 
+            <nav class="v7-links" aria-label="Observed data and research maps"><a href="index6-globe.html">Portugal change map</a><a href="soil5.html">Soil evidence tracks</a><a href="case-study/index.html">Case study</a><a href="evidence.html">Evidence status</a><a href="nitrogen-check.html">Nitrogen checks</a></nav>
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neoncyan/10 pb-4">
                 <div>
                     <span class="text-[9px] font-code text-neoncyan uppercase tracking-widest block"><i class="fa-solid fa-circle-dot animate-ping mr-1"></i> Synthetic demonstration / observed window</span>
@@ -231,7 +223,8 @@
                     <p class="text-slate-400 text-xs mt-0.5">Explore illustrative markers and their spectral histories. Use the Portugal change map for observed change.</p>
                 </div>
                 <div class="flex items-center space-x-2 bg-spacemid/40 border border-slate-800 p-1 rounded-lg text-xs font-code">
-                    <button id="btn-layer-all" class="px-3 py-1 rounded bg-neoncyan text-void font-bold transition-all shadow-[0_0_10px_rgba(0,212,255,0.2)]">All Areas</button>
+                    <button id="btn-layer-portugal" aria-pressed="true" class="px-3 py-1 rounded bg-neoncyan text-void font-bold">Portugal</button>
+                    <button id="btn-layer-all" aria-pressed="false" class="px-3 py-1 rounded text-slate-400 hover:text-white">World demos</button>
                     <button id="btn-layer-lithium" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Chile (Lithium)</button>
                     <button id="btn-layer-mining" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Peru (Gold)</button>
                     <button id="btn-layer-ntl" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Czechia (NTL)</button>
@@ -257,14 +250,14 @@
 
                             <!-- Heatmap toggle -->
                             <div class="glass-panel px-3 py-2 rounded-lg text-xs font-code flex items-center justify-between text-white border border-neoncyan/30 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                                <span id="heatmap-hud-label">Heatmap Overlay:</span>
+                                <span id="heatmap-hud-label">Demo heatmap:</span>
                                 <button id="btn-toggle-heatmap" class="ml-2 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 hover:border-neoncyan transition-all">OFF</button>
                             </div>
                         </div>
 
                         <!-- Coordinate HUD (Bottom Left) -->
                         <div class="absolute bottom-4 left-4 z-20 glass-panel px-3 py-1.5 rounded-lg text-[10px] font-code text-slate-400 border border-neoncyan/20 pointer-events-none">
-                            <span>GPS: </span><span id="hud-coordinates" class="text-neoncyan font-bold">0.00000, 0.00000</span>
+                            <span>Map pointer: </span><span id="hud-coordinates" class="text-neoncyan font-bold">—</span>
                         </div>
 
                         <!-- Sync Mini Map -->
@@ -280,7 +273,7 @@
                     <!-- Timeline Slider Control (Docked below map) -->
                     <div class="bg-spacemid/60 border-t border-slate-800 p-4 font-code z-10 relative">
                         <div class="flex items-center justify-between text-xs mb-2">
-                            <span class="text-slate-400 uppercase tracking-wider"><i class="fa-solid fa-clock text-neoncyan mr-1.5 animate-pulse"></i><span id="timeline-title-label">Temporal Navigation Timeline</span></span>
+                            <span class="text-slate-400 uppercase tracking-wider"><i class="fa-solid fa-clock text-neoncyan mr-1.5 animate-pulse"></i><span id="timeline-title-label">Demonstration timeline</span></span>
                             <span id="timeline-date-label" class="text-neoncyan font-bold border border-neoncyan/20 px-2 py-0.5 bg-void/60 rounded">All Time</span>
                         </div>
                         <input id="timeline-slider" aria-label="Demonstration timeline" type="range" min="0" max="4" value="4" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-neoncyan">
@@ -289,7 +282,7 @@
                             <span>2022</span>
                             <span>2023</span>
                             <span>2024</span>
-                            <span>2025+</span>
+                            <span>All years</span>
                         </div>
                     </div>
                 </div>
@@ -301,8 +294,8 @@
 
                     <div class="relative z-10 space-y-5">
                         <div class="flex items-center justify-between">
-                            <span id="selected-hud-label" class="text-[9px] font-code text-neoncyan tracking-widest uppercase">Anomaly Selected</span>
-                            <span id="anomaly-badge" class="bg-critical/15 border border-critical/30 text-critical text-[9px] font-code px-2 py-0.5 rounded uppercase">Pending Selection</span>
+                            <span id="selected-hud-label" class="text-[9px] font-code text-neoncyan tracking-widest uppercase">Synthetic example inspector</span>
+                            <span id="anomaly-badge" class="bg-critical/15 border border-critical/30 text-critical text-[9px] font-code px-2 py-0.5 rounded uppercase">No selection</span>
                         </div>
 
                         <div>
@@ -313,8 +306,8 @@
                         <!-- Confidence Score Bar -->
                         <div class="space-y-1">
                             <div class="flex justify-between text-xs font-code">
-                                <span id="confidence-label" class="text-slate-400">Detection Confidence</span>
-                                <span id="confidence-percentage" class="text-neoncyan font-bold">0%</span>
+                                <span id="confidence-label" class="text-slate-400">Simulated confidence</span>
+                                <span id="confidence-percentage" class="text-neoncyan font-bold">—</span>
                             </div>
                             <div class="w-full h-2 bg-slate-850 rounded overflow-hidden p-0.5 border border-slate-800">
                                 <div id="confidence-bar" class="h-full bg-gradient-to-r from-neonblue to-neoncyan transition-all duration-500" style="width: 0%;"></div>
@@ -326,7 +319,7 @@
                             <div>
                                 <div class="flex justify-between text-slate-400 mb-1">
                                     <span>CI Low Bounds</span>
-                                    <span id="ci-low-val" class="text-neonblue font-bold">0%</span>
+                                    <span id="ci-low-val" class="text-neonblue font-bold">—</span>
                                 </div>
                                 <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
                                     <div id="ci-low-bar" class="h-full bg-neonblue transition-all duration-500" style="width: 0%;"></div>
@@ -335,7 +328,7 @@
                             <div>
                                 <div class="flex justify-between text-slate-400 mb-1">
                                     <span>CI High Bounds</span>
-                                    <span id="ci-high-val" class="text-neoncyan font-bold">0%</span>
+                                    <span id="ci-high-val" class="text-neoncyan font-bold">—</span>
                                 </div>
                                 <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
                                     <div id="ci-high-bar" class="h-full bg-neoncyan transition-all duration-500" style="width: 0%;"></div>
@@ -353,10 +346,11 @@
 
                         <!-- BEFORE / AFTER IMAGERY SPLIT SLIDER -->
                         <div class="space-y-2">
-                            <span id="before-after-label" class="text-[9px] font-code text-slate-400 uppercase tracking-wider block"><i class="fa-solid fa-crop-simple text-neoncyan mr-1"></i>Before / After Imagery Comparison</span>
+                            <span id="before-after-label" class="text-[9px] font-code text-slate-400 uppercase tracking-wider block"><i class="fa-solid fa-crop-simple text-neoncyan mr-1"></i>Synthetic before / after illustration</span>
                             <div id="slider-container" class="relative w-full h-44 rounded-lg overflow-hidden border border-slate-800 bg-void/50 cursor-ew-resize">
                                 <div class="absolute inset-0 pointer-events-none border-2 border-neoncyan/10 z-10 rounded-lg"></div>
                                 <!-- Baseline canvas -->
+                                <span id="v7-compare-empty">Select a demonstration marker to view simulated imagery.</span>
                                 <canvas id="img-baseline" class="absolute inset-0 w-full h-full object-cover"></canvas>
                                 <!-- Anomaly canvas -->
                                 <canvas id="img-anomaly" class="absolute inset-0 w-full h-full object-cover"></canvas>
@@ -371,7 +365,7 @@
 
                         <!-- Multi-Spectral Band Selector -->
                         <div class="space-y-2">
-                            <span id="spectral-band-mode-label" class="text-[9px] font-code text-slate-400 uppercase tracking-wider block">Spectral Band Rendering Mode</span>
+                            <span id="spectral-band-mode-label" class="text-[9px] font-code text-slate-400 uppercase tracking-wider block">Simulated spectral rendering</span>
                             <div class="grid grid-cols-3 gap-1 text-[9px] font-code">
                                 <button id="btn-band-rgb" class="bg-neoncyan text-void font-bold p-1 rounded transition-colors text-center border border-neoncyan/25">RGB (Natural)</button>
                                 <button id="btn-band-fc" class="bg-slate-850 hover:bg-slate-800 text-slate-300 p-1 rounded transition-colors text-center border border-slate-800">False Color</button>
@@ -380,6 +374,7 @@
                                 <button id="btn-band-swir" class="bg-slate-850 hover:bg-slate-800 text-slate-300 p-1 rounded transition-colors text-center border border-slate-800">SWIR (Soils)</button>
                                 <button id="btn-band-atmos" class="bg-slate-850 hover:bg-slate-800 text-slate-300 p-1 rounded transition-colors text-center border border-slate-800">Atmospheric</button>
                             </div>
+                            <label class="v7-compare-control">Comparison split <input id="v7-compare-range" aria-label="Synthetic image comparison split" type="range" min="0" max="100" value="50" disabled></label>
                             <div id="band-description" class="text-[9.5px] text-slate-400 font-code leading-normal italic mt-1 bg-void/35 p-2 rounded border border-slate-850">
                                 RGB (Natural Color): True-to-life visualization as seen by the human eye (B4, B3, B2).
                             </div>
@@ -387,7 +382,7 @@
 
                         <!-- Anomaly Details Text -->
                         <p id="anomaly-description" class="text-xs text-slate-400 leading-relaxed italic bg-void/30 p-2 rounded border border-slate-850/50">
-                            Select a location on the map to run multi-spectral parsing and view detailed economic indicators.
+                            Select a demonstration marker to inspect simulated spectral values. For observed change, open the Portugal case study.
                         </p>
                     </div>
 
@@ -397,14 +392,24 @@
                             <span id="ground-truth-hud-label" class="text-[9px] font-code text-slate-450 uppercase">Reference status (demo)</span>
                             <span id="verification-status" class="text-xs font-bold text-white">None</span>
                         </div>
-                        <button id="btn-export-report" class="bg-neoncyan/10 border border-neoncyan/30 text-neoncyan text-[10px] font-display uppercase tracking-wider px-3 py-2 rounded hover:bg-neoncyan hover:text-void transition-colors shadow-[0_0_8px_rgba(0,212,255,0.1)]">
-                            <i class="fa-solid fa-download mr-1"></i> <span id="btn-export-report-label">Export Report</span>
+                        <button id="btn-export-report" disabled class="bg-neoncyan/10 border border-neoncyan/30 text-neoncyan text-[10px] font-display uppercase tracking-wider px-3 py-2 rounded hover:bg-neoncyan hover:text-void transition-colors shadow-[0_0_8px_rgba(0,212,255,0.1)]">
+                            <i class="fa-solid fa-download mr-1"></i> <span id="btn-export-report-label">Export demo report</span>
                         </button>
                     </div>
                 </div>
             </div>
         </section>
 
+        <div class="v7-evidence-strip"><!-- LIVE STATUS TICKER BAR (version 6: only checked facts) -->
+    <div class="relative z-10 w-full bg-spacemid/35 border-b border-neoncyan/10 py-2.5 px-6 overflow-hidden flex items-center whitespace-nowrap">
+        <div class="flex space-x-12 animate-ticker text-xs font-code text-slate-400">
+            <span>🛰️ SENTINEL-2 L2A: 10 m to 20 m optical bands</span>
+            <span class="text-neoncyan font-bold">● OBSERVED WINDOW: Sentinel-2, 27 Jun 2025</span>
+            <span>🌿 LEAF N WITHIN-ORCHARD r: 0.59 (pre-registered round 2)</span>
+            <span class="text-safe font-bold">● AERIAL GREEN COVER r: 0.95 (unseen blocks)</span>
+            <span class="text-warning font-bold">● MAP MARKERS: DEMONSTRATION DATA, NOT RESULTS</span>
+        </div>
+    </div></div>
         <section id="literature" class="hud-panel rounded-xl p-6 space-y-5">
             <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Literature review</h2>
             <p class="text-xs text-slate-400">Key points. Eren will rewrite these in his own words. Sources are linked in the reference list.</p>
@@ -586,11 +591,12 @@
     </div>
 
     <!-- JS dependencies (as in version 3) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
     <script src="app6.js"></script>
     <script src="v7.js"></script>
+    <script src="v7-register.js"></script>
 </body>
 </html>

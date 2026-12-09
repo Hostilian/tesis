@@ -165,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // 1. STARFIELD PARALLAX WARP SYSTEM & DRIFTING SATELLITES
 function initStarsBackground() {
+    if (document.body.dataset.version === "7") return;
     const canvas = document.getElementById("stars-canvas");
     const ctx = canvas.getContext("2d");
     
@@ -332,6 +333,7 @@ function initStarsBackground() {
 
 // 1.1 THREE.JS 3D EARTH GLOBE SYSTEM (UPGRADED HUD VERSION)
 function init3DGlobe() {
+    if (document.body.dataset.version === "7") return;
     const container = document.getElementById("globe-container");
     if (!container) return;
     
