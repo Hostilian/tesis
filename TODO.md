@@ -36,3 +36,11 @@ Updated 2026-12-09. Start here for every continuation. Do not mark an item done 
 - [ ] T25 Unslop: repeat nine-pass review on dashboard, soil, globe, evidence, cases and research catalogue; finish before/after screenshots, all remaining Hallmark findings and visual consistency.
 
 Tool pins, execution receipts and remaining gates: [DESIGN-STACK-20261209.md](DESIGN-STACK-20261209.md).
+
+## Research, editorial and motion extension
+- [ ] T26 Agent Reach 1.6.1 installed; GitHub and YouTube read passed. Reddit block page falsely reports success; X and optional channels unverified. Validate source content and access; no circumvention.
+- [ ] T27 Plain-language skill installed. Apply permitted interface/documentation editorial review, preserve scientific claims and citations, follow academic AI restrictions and disclosure.
+- [ ] T28 Emil animation skills installed; Motion 15.0.2 and AutoAnimate 0.11.0 imports passed in isolation. Test purposeful interactions, reduced motion and keyboard before production adoption; preserve satellite-first UI.
+- [ ] T29 Retest full CI after restoring the required research demonstrator notice (PR98 previous matrix failed one evidence test).
+
+See [research, writing and motion workflow](RESEARCH-WRITING-MOTION.md).
