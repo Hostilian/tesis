@@ -57,38 +57,52 @@
 
     <!-- Version 3 Cyber HUD Specific Styles -->
     <style>
+        :root {
+            --legacy-v7-paint-1: #00d4ff;
+            --legacy-v7-paint-2: rgba(0, 0, 0, 0.5);
+            --legacy-v7-paint-3: rgba(0, 0, 0, 0.6);
+            --legacy-v7-paint-4: rgba(0, 212, 255, 0.03);
+            --legacy-v7-paint-5: rgba(0, 212, 255, 0.05);
+            --legacy-v7-paint-6: rgba(0, 212, 255, 0.08);
+            --legacy-v7-paint-7: rgba(0, 212, 255, 0.1);
+            --legacy-v7-paint-8: rgba(0, 212, 255, 0.15);
+            --legacy-v7-paint-9: rgba(0, 212, 255, 0.3);
+            --legacy-v7-paint-10: rgba(0, 212, 255, 0.4);
+            --legacy-v7-paint-11: rgba(11, 11, 38, 0.45);
+        }
+
         .hud-panel {
             position: relative;
-            border: 1px solid rgba(0, 212, 255, 0.15);
-            background: rgba(11, 11, 38, 0.45);
+            border: 1px solid var(--legacy-v7-paint-8);
+            background: var(--legacy-v7-paint-11);
             backdrop-filter: blur(20px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 212, 255, 0.05);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 32px 0 var(--legacy-v7-paint-2), inset 0 0 15px var(--legacy-v7-paint-5);
+            transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .hud-panel::before {
             content: '';
             position: absolute;
             top: -1px; left: -1px; width: 10px; height: 10px;
-            border-top: 2px solid #00d4ff; border-left: 2px solid #00d4ff;
+            border-top: 2px solid var(--legacy-v7-paint-1); border-left: 2px solid var(--legacy-v7-paint-1);
             pointer-events: none;
         }
         .hud-panel::after {
             content: '';
             position: absolute;
             bottom: -1px; right: -1px; width: 10px; height: 10px;
-            border-bottom: 2px solid #00d4ff; border-right: 2px solid #00d4ff;
+            border-bottom: 2px solid var(--legacy-v7-paint-1); border-right: 2px solid var(--legacy-v7-paint-1);
             pointer-events: none;
         }
         .hud-panel:hover {
-            border-color: rgba(0, 212, 255, 0.3);
-            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 212, 255, 0.1), inset 0 0 20px rgba(0, 212, 255, 0.08);
+            border-color: var(--legacy-v7-paint-9);
+            box-shadow: 0 12px 40px 0 var(--legacy-v7-paint-3), 0 0 20px var(--legacy-v7-paint-7), inset 0 0 20px var(--legacy-v7-paint-6);
         }
 
         /* Grid scanline background effect */
         .hud-grid-bg {
             background-image:
-                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+                linear-gradient(var(--legacy-v7-paint-4) 1px, transparent 1px),
+                linear-gradient(90deg, var(--legacy-v7-paint-4) 1px, transparent 1px);
             background-size: 20px 20px;
         }
 
@@ -114,7 +128,7 @@
         .scanner-sweep {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, transparent 40%, rgba(0, 212, 255, 0.08) 50%, transparent 60%);
+            background: linear-gradient(to bottom, transparent 40%, var(--legacy-v7-paint-6) 50%, transparent 60%);
             background-size: 100% 200%;
             animation: sweep 6s linear infinite;
             pointer-events: none;
@@ -130,37 +144,38 @@
             content: '+';
             position: absolute;
             top: 4px; left: 4px;
-            font-family: monospace; font-size: 8px; color: rgba(0, 212, 255, 0.4);
+            font-family: monospace; font-size: 8px; color: var(--legacy-v7-paint-10);
         }
         .hud-crosshair-tr::after {
             content: '+';
             position: absolute;
             top: 4px; right: 4px;
-            font-family: monospace; font-size: 8px; color: rgba(0, 212, 255, 0.4);
+            font-family: monospace; font-size: 8px; color: var(--legacy-v7-paint-10);
         }
     </style>
     <link rel="stylesheet" href="v7.css">
+    <link rel="stylesheet" href="research-ui.css">
 </head>
-<body data-version="7" class="bg-void text-slate-200 font-body min-h-screen overflow-x-hidden relative hud-grid-bg">
+<body data-version="7" class="bg-void text-slate-200 font-body min-h-screen relative hud-grid-bg">
 
     <!-- Parallax starfield (as in version 3) -->
-    <canvas id="stars-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <canvas id="stars-canvas" aria-hidden="true" class="fixed inset-0 pointer-events-none z-0"></canvas>
 
     <a class="v7-skip" href="#main-content">Skip to content</a>
     <nav class="sticky top-0 z-50 backdrop-blur-md bg-void/70 border-b border-neoncyan/20 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <a class="font-display font-black tracking-widest text-neoncyan text-base sm:text-lg" href="index.html">Satellite intelligence</a>
+        <a class="font-display font-black text-neoncyan text-base sm:text-lg" href="index.html">Satellite intelligence</a>
         <div class="flex items-center gap-4 text-xs font-code">
             <a href="versions.html" class="v7-version">Version 7</a>
-            <a href="#explorer" class="text-slate-400 hover:text-neoncyan uppercase">Explorer</a>
-            <a href="soil5.html" class="text-slate-400 hover:text-neoncyan uppercase">Soil</a>
-            <a href="#results" class="text-slate-400 hover:text-neoncyan uppercase">Results</a>
-            <a href="#programmes" class="text-slate-400 hover:text-neoncyan uppercase">Programmes</a>
-            <a href="index6-globe.html" class="text-slate-400 hover:text-neoncyan uppercase">Portugal map</a>
-            <a href="versions.html" class="text-slate-400 hover:text-neoncyan uppercase">Versions</a>
+            <a href="#explorer" class="text-slate-400 hover:text-neoncyan">Explorer</a>
+            <a href="soil5.html" class="text-slate-400 hover:text-neoncyan">Soil</a>
+            <a href="#results" class="text-slate-400 hover:text-neoncyan">Results</a>
+            <a href="#programmes" class="text-slate-400 hover:text-neoncyan">Programmes</a>
+            <a href="index6-globe.html" class="text-slate-400 hover:text-neoncyan">Portugal map</a>
+            <a href="versions.html" class="text-slate-400 hover:text-neoncyan">Versions</a>
         </div>
     </nav>
     <aside role="note" aria-label="Research data provenance" class="relative z-40 px-4 py-2 text-center text-[11px] font-code border-b border-amber-500/20 bg-amber-950/30 text-amber-200">
-        <strong class="uppercase tracking-widest">Research prototype</strong>
+        <strong>Research demonstrator</strong>
         <span class="ml-1">Map examples are simulated; measured satellite results are labelled separately.</span>
         <a class="ml-2 underline underline-offset-2 hover:text-white" href="evidence.html">Evidence status</a>
     </aside>
@@ -171,7 +186,7 @@
             <div class="lg:col-span-7 space-y-6">
                 <div class="font-code text-xs text-neoncyan flex items-center space-x-2 border border-neoncyan/10 bg-neoncyan/5 px-3 py-1.5 rounded-lg w-max">
                     <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Bachelor thesis · CZU Prague</span>
+                    <span>Bachelor thesis, CZU Prague</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-none text-white">
                     Space-Based <span class="text-neoncyan">Economic Intelligence</span>
@@ -184,9 +199,9 @@
                     <span class="hud-panel rounded px-2 py-1">synthetic demonstration</span>
                 </div>
                 <div class="flex flex-wrap gap-3 pt-2 v7-actions">
-                    <a href="#results" class="bg-gradient-to-r from-neoncyan to-neonblue text-void font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">Research results</a>
+                    <a href="#results" class="bg-gradient-to-r from-neoncyan to-neonblue text-void font-display font-bold text-xs px-5 py-3 rounded-lg">Research results</a>
                     <a class="v7-primary" href="index6-globe.html">Explore Portugal change</a><a href="#explorer">Try the map demo</a>
-                    <a href="#programmes" class="border border-slate-700 hover:border-neoncyan text-slate-300 hover:text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">Research plan</a>
+                    <a href="#programmes" class="border border-slate-700 hover:border-neoncyan text-slate-300 hover:text-white font-display font-bold text-xs px-5 py-3 rounded-lg">Research plan</a>
                 </div>
             </div>
             <div class="lg:col-span-5 flex justify-center relative">
@@ -209,16 +224,16 @@
             <nav class="v7-links" aria-label="Observed data and research maps"><a href="index6-globe.html">Portugal change map</a><a href="soil5.html">Soil evidence tracks</a><a href="api.html">Open API</a><a href="research-convergence/index.html">Research catalogue</a><a href="case-study/index.html">Case study</a><a href="evidence.html">Evidence status</a><a href="nitrogen-check.html">Nitrogen checks</a></nav>
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neoncyan/10 pb-4">
                 <div>
-                    <span class="text-[9px] font-code text-neoncyan uppercase tracking-widest block"><i class="fa-solid fa-circle-dot animate-ping mr-1"></i> Map demonstration</span>
+                    <span class="text-[9px] font-code text-neoncyan block">Map demonstration</span>
                     <h2 class="font-display text-2xl font-bold text-white tracking-wide">Satellite explorer</h2>
                     <p class="text-slate-400 text-xs mt-0.5">Select a demo region to try the spectral tools. For measured change, open the Portugal map.</p>
                 </div>
                 <div class="flex items-center space-x-2 bg-spacemid/40 border border-slate-800 p-1 rounded-lg text-xs font-code">
                     <button id="btn-layer-portugal" aria-pressed="true" class="px-3 py-1 rounded bg-neoncyan text-void font-bold">Portugal</button>
                     <button id="btn-layer-all" aria-pressed="false" class="px-3 py-1 rounded text-slate-400 hover:text-white">World examples</button>
-                    <button id="btn-layer-lithium" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Chile (Lithium)</button>
-                    <button id="btn-layer-mining" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Peru (Gold)</button>
-                    <button id="btn-layer-ntl" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Czechia (NTL)</button>
+                    <button id="btn-layer-lithium" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">Chile (Lithium)</button>
+                    <button id="btn-layer-mining" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">Peru (Gold)</button>
+                    <button id="btn-layer-ntl" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">Czechia (NTL)</button>
                 </div>
             </div>
 
@@ -233,16 +248,16 @@
                         <!-- Map HUD Controls (Floating Overlay) -->
                         <div class="absolute top-4 right-4 z-20 flex flex-col space-y-2">
                             <!-- Basemap toggle -->
-                            <div class="glass-panel px-3 py-2 rounded-lg text-xs font-code flex items-center space-x-2 text-white border border-neoncyan/30 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                            <div class="glass-panel px-3 py-2 rounded-lg text-xs font-code flex items-center space-x-2 text-white border border-neoncyan/30">
                                 <span id="basemap-hud-label">Basemap:</span>
-                                <button id="btn-basemap-dark" aria-pressed="false" class="px-2 py-0.5 rounded hover:bg-slate-850 transition-all text-slate-350">Dark</button>
-                                <button id="btn-basemap-sat" aria-pressed="true" class="px-2 py-0.5 rounded bg-neoncyan text-void font-bold shadow-[0_0_8px_rgba(0,212,255,0.4)]">Satellite</button>
+                                <button id="btn-basemap-dark" aria-pressed="false" class="px-2 py-0.5 rounded hover:bg-slate-850 transition-colors text-slate-350">Dark</button>
+                                <button id="btn-basemap-sat" aria-pressed="true" class="px-2 py-0.5 rounded bg-neoncyan text-void font-bold">Satellite</button>
                             </div>
 
                             <!-- Heatmap toggle -->
-                            <div class="glass-panel px-3 py-2 rounded-lg text-xs font-code flex items-center justify-between text-white border border-neoncyan/30 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                            <div class="glass-panel px-3 py-2 rounded-lg text-xs font-code flex items-center justify-between text-white border border-neoncyan/30">
                                 <span id="heatmap-hud-label">Demo heatmap:</span>
-                                <button id="btn-toggle-heatmap" class="ml-2 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 hover:border-neoncyan transition-all">OFF</button>
+                                <button id="btn-toggle-heatmap" class="ml-2 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 hover:border-neoncyan transition-colors">OFF</button>
                             </div>
                         </div>
 
@@ -255,7 +270,7 @@
                         <div id="minimap" class="absolute bottom-16 right-4 z-20 w-28 h-24 border border-neoncyan/30 rounded overflow-hidden shadow-lg hidden sm:block pointer-events-none opacity-85"></div>
 
                         <!-- Export Viewport HUD (Bottom Right) -->
-                        <button id="btn-export-viewport" class="absolute bottom-4 right-4 z-20 glass-panel px-3 py-2 rounded-lg text-xs font-code text-neoncyan border border-neoncyan/30 hover:bg-neoncyan hover:text-void hover:border-neoncyan transition-all flex items-center space-x-1.5 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <button id="btn-export-viewport" class="absolute bottom-4 right-4 z-20 glass-panel px-3 py-2 rounded-lg text-xs font-code text-neoncyan border border-neoncyan/30 hover:bg-neoncyan hover:text-void hover:border-neoncyan transition-colors flex items-center space-x-1.5">
                             <i class="fa-solid fa-file-export"></i>
                             <span id="btn-export-viewport-label">Export Viewport</span>
                         </button>
@@ -264,7 +279,7 @@
                     <!-- Timeline Slider Control (Docked below map) -->
                     <div class="bg-spacemid/60 border-t border-slate-800 p-4 font-code z-10 relative">
                         <div class="flex items-center justify-between text-xs mb-2">
-                            <span class="text-slate-400 uppercase tracking-wider"><i class="fa-solid fa-clock text-neoncyan mr-1.5 animate-pulse"></i><span id="timeline-title-label">Demonstration timeline</span></span>
+                            <span class="text-slate-400"><i class="fa-solid fa-clock text-neoncyan mr-1.5 animate-pulse"></i><span id="timeline-title-label">Demonstration timeline</span></span>
                             <span id="timeline-date-label" class="text-neoncyan font-bold border border-neoncyan/20 px-2 py-0.5 bg-void/60 rounded">All Time</span>
                         </div>
                         <input id="timeline-slider" aria-label="Demonstration timeline" type="range" min="0" max="4" value="4" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-neoncyan">
@@ -285,12 +300,12 @@
 
                     <div class="relative z-10 space-y-5">
                         <div class="flex items-center justify-between">
-                            <span id="selected-hud-label" class="text-[9px] font-code text-neoncyan tracking-widest uppercase">Synthetic example inspector</span>
-                            <span id="anomaly-badge" class="bg-critical/15 border border-critical/30 text-critical text-[9px] font-code px-2 py-0.5 rounded uppercase">No selection</span>
+                            <span id="selected-hud-label" class="text-[9px] font-code text-neoncyan">Synthetic example inspector</span>
+                            <span id="anomaly-badge" class="bg-critical/15 border border-critical/30 text-critical text-[9px] font-code px-2 py-0.5 rounded">No selection</span>
                         </div>
 
                         <div>
-                            <h3 id="anomaly-title" class="font-display text-xl font-bold text-white uppercase tracking-wider">Choose a region</h3>
+                            <h3 id="anomaly-title" class="font-display text-xl font-bold text-white">Choose a region</h3>
                             <p id="anomaly-region" class="text-xs text-slate-400 font-code mt-1"><i class="fa-solid fa-location-dot text-neoncyan mr-1"></i> Coordinates Pending</p>
                         </div>
 
@@ -301,7 +316,7 @@
                                 <span id="confidence-percentage" class="text-neoncyan font-bold">—</span>
                             </div>
                             <div class="w-full h-2 bg-slate-850 rounded overflow-hidden p-0.5 border border-slate-800">
-                                <div id="confidence-bar" class="h-full bg-gradient-to-r from-neonblue to-neoncyan transition-all duration-500" style="width: 0%;"></div>
+                                <div id="confidence-bar" class="h-full bg-gradient-to-r from-neonblue to-neoncyan transition-colors duration-500" style="width: 0%;"></div>
                             </div>
                         </div>
 
@@ -313,7 +328,7 @@
                                     <span id="ci-low-val" class="text-neonblue font-bold">—</span>
                                 </div>
                                 <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
-                                    <div id="ci-low-bar" class="h-full bg-neonblue transition-all duration-500" style="width: 0%;"></div>
+                                    <div id="ci-low-bar" class="h-full bg-neonblue transition-colors duration-500" style="width: 0%;"></div>
                                 </div>
                             </div>
                             <div>
@@ -322,7 +337,7 @@
                                     <span id="ci-high-val" class="text-neoncyan font-bold">—</span>
                                 </div>
                                 <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
-                                    <div id="ci-high-bar" class="h-full bg-neoncyan transition-all duration-500" style="width: 0%;"></div>
+                                    <div id="ci-high-bar" class="h-full bg-neoncyan transition-colors duration-500" style="width: 0%;"></div>
                                 </div>
                             </div>
                             <div class="border-t border-slate-850/60 pt-2 flex justify-between col-span-2">
@@ -337,16 +352,16 @@
 
                         <!-- BEFORE / AFTER IMAGERY SPLIT SLIDER -->
                         <div class="space-y-2">
-                            <span id="before-after-label" class="text-[9px] font-code text-slate-400 uppercase tracking-wider block"><i class="fa-solid fa-crop-simple text-neoncyan mr-1"></i>Synthetic before / after illustration</span>
+                            <span id="before-after-label" class="text-[9px] font-code text-slate-400 block"><i class="fa-solid fa-crop-simple text-neoncyan mr-1"></i>Synthetic before / after illustration</span>
                             <div id="slider-container" class="relative w-full h-44 rounded-lg overflow-hidden border border-slate-800 bg-void/50 cursor-ew-resize">
                                 <div class="absolute inset-0 pointer-events-none border-2 border-neoncyan/10 z-10 rounded-lg"></div>
                                 <!-- Baseline canvas -->
                                 <span id="v7-compare-empty">Select a demonstration marker to view simulated imagery.</span>
-                                <canvas id="img-baseline" class="absolute inset-0 w-full h-full object-cover"></canvas>
+                                <canvas id="img-baseline" role="img" aria-label="Simulated baseline image" class="absolute inset-0 w-full h-full object-cover"></canvas>
                                 <!-- Anomaly canvas -->
-                                <canvas id="img-anomaly" class="absolute inset-0 w-full h-full object-cover"></canvas>
+                                <canvas id="img-anomaly" role="img" aria-label="Simulated change image" class="absolute inset-0 w-full h-full object-cover"></canvas>
                                 <!-- Sliding Divider Handle -->
-                                <div id="slider-handle" class="absolute top-0 bottom-0 w-0.5 bg-neoncyan shadow-[0_0_15px_#00d4ff] z-20" style="left: 50%;">
+                                <div id="slider-handle" class="absolute top-0 bottom-0 w-0.5 bg-neoncyan z-20" style="left: 50%;">
                                     <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-neoncyan bg-void/90 flex items-center justify-center text-[10px] text-neoncyan shadow-lg z-30">
                                         <i class="fa-solid fa-right-left"></i>
                                     </div>
@@ -356,7 +371,7 @@
 
                         <!-- Multi-Spectral Band Selector -->
                         <div class="space-y-2">
-                            <span id="spectral-band-mode-label" class="text-[9px] font-code text-slate-400 uppercase tracking-wider block">Simulated spectral rendering</span>
+                            <span id="spectral-band-mode-label" class="text-[9px] font-code text-slate-400 block">Simulated spectral rendering</span>
                             <div class="grid grid-cols-3 gap-1 text-[9px] font-code">
                                 <button id="btn-band-rgb" class="bg-neoncyan text-void font-bold p-1 rounded transition-colors text-center border border-neoncyan/25">RGB (Natural)</button>
                                 <button id="btn-band-fc" class="bg-slate-850 hover:bg-slate-800 text-slate-300 p-1 rounded transition-colors text-center border border-slate-800">False Color</button>
@@ -380,10 +395,10 @@
                     <!-- Chart or Export Actions -->
                     <div class="relative z-10 pt-4 border-t border-slate-800 flex items-center justify-between">
                         <div class="flex flex-col">
-                            <span id="ground-truth-hud-label" class="text-[9px] font-code text-slate-450 uppercase">Reference status (demo)</span>
+                            <span id="ground-truth-hud-label" class="text-[9px] font-code text-slate-450">Reference status (demo)</span>
                             <span id="verification-status" class="text-xs font-bold text-white">None</span>
                         </div>
-                        <button id="btn-export-report" disabled class="bg-neoncyan/10 border border-neoncyan/30 text-neoncyan text-[10px] font-display uppercase tracking-wider px-3 py-2 rounded hover:bg-neoncyan hover:text-void transition-colors shadow-[0_0_8px_rgba(0,212,255,0.1)]">
+                        <button id="btn-export-report" disabled class="bg-neoncyan/10 border border-neoncyan/30 text-neoncyan text-[10px] font-display px-3 py-2 rounded hover:bg-neoncyan hover:text-void transition-colors">
                             <i class="fa-solid fa-download mr-1"></i> <span id="btn-export-report-label">Export demo report</span>
                         </button>
                     </div>
@@ -393,11 +408,11 @@
 
         <div class="v7-evidence-strip v7-observation-note"><p><strong>Public study window:</strong> Sentinel-2, 27 June 2025 · 10–20 m optical bands. <a href="#radar">See measurements and limits</a>.</p></div>
         <section id="literature" class="hud-panel rounded-xl p-6 space-y-5">
-            <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Literature review</h2>
+            <h2 class="font-display text-2xl font-bold text-white tracking-wide">Literature review</h2>
             <p class="text-xs text-slate-400">Key points. Eren will rewrite these in his own words. Sources are linked in the reference list.</p>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-2">Free satellite data</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-2">Free satellite data</h3>
                 <ul class="text-sm text-slate-200 space-y-1 list-disc pl-5">
                     <li>Sentinel-2 is open. It gives 10 m to 20 m bands.</li>
                     <li>Sentinel-5P works at kilometre scale. It is not for orchard change.</li>
@@ -405,7 +420,7 @@
             </div>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-2">Crop mapping in Alqueva</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-2">Crop mapping in Alqueva</h3>
                 <ul class="text-sm text-slate-200 space-y-1 list-disc pl-5">
                     <li>Quintela et al. (2025) mapped permanent crops in Alqueva for 2018. Overall accuracy 0.91.</li>
                     <li>Almond F1 is 0.90 against their own labels, and 0.24 against the official COS map.</li>
@@ -416,7 +431,7 @@
             </div>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-2">Irrigation and held-out tests</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-2">Irrigation and held-out tests</h3>
                 <ul class="text-sm text-slate-200 space-y-1 list-disc pl-5">
                     <li>Chakhar et al. (2024) reported 88.4 % accuracy for irrigated vs rain-fed orchards in Albacete.</li>
                     <li>A separate recall figure of 28 % is not in the 2021 Chakhar paper. It is not used here.</li>
@@ -427,7 +442,7 @@
             </div>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-2">Almond nitrogen from remote sensing</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-2">Almond nitrogen from remote sensing</h3>
                 <ul class="text-sm text-slate-200 space-y-1 list-disc pl-5">
                     <li>Most almond studies come from the USA and Spain. Portugal is 4 % of 82 studies, 2010 to 2023.</li>
                     <li>Wang et al. (Victoria, Australia) used 15 plots in one orchard, with leave-one-out validation.</li>
@@ -438,7 +453,7 @@
             </div>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-2">Super-resolution</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-2">Super-resolution</h3>
                 <ul class="text-sm text-slate-200 space-y-1 list-disc pl-5">
                     <li>Transformer models beat bicubic by about 1 to 3 F1 points on field edges.</li>
                     <li>Diffusion models did best on FID but worst on PSNR and SSIM. Scores disagree.</li>
@@ -448,7 +463,7 @@
             </div>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-2">Soil data</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-2">Soil data</h3>
                 <ul class="text-sm text-slate-200 space-y-1 list-disc pl-5">
                     <li>SoilGrids 2.0 uses LUCAS data. So LUCAS is not an independent check.</li>
                     <li>Satellite soil-carbon models reached R² about 0.6 under spatial tests. Trends only reached R² 0.16.</li>
@@ -457,7 +472,7 @@
             </div>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-2">Open work</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-2">Open work</h3>
                 <ul class="text-sm text-slate-200 space-y-1 list-disc pl-5">
                     <li>Few studies share data and code under an open licence.</li>
                     <li>Few test on held-out places or years.</li>
@@ -467,13 +482,13 @@
         </section>
 
         <section id="results" class="hud-panel rounded-xl p-6 space-y-6">
-            <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Results</h2>
+            <h2 class="font-display text-2xl font-bold text-white tracking-wide">Results</h2>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-3">Leaf nitrogen checks (correlation r)</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-3">Leaf nitrogen checks (correlation r)</h3>
                 <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead class="text-slate-400 text-xs uppercase font-code"><tr><th class="text-left py-2">Check</th><th class="text-left">Split</th><th class="text-right">r</th><th class="text-left pl-4">Label</th></tr></thead>
+                    <thead class="text-slate-400 text-xs font-code"><tr><th class="text-left py-2">Check</th><th class="text-left">Split</th><th class="text-right">r</th><th class="text-left pl-4">Label</th></tr></thead>
                     <tbody class="font-code text-slate-200">
                         <tr class="border-t border-neoncyan/10"><td class="py-2">Within-orchard ranking, super-resolved 10 m features</td><td>Within orchards, 95% CI 0.38–0.75</td><td class="text-right">0.59</td><td class="pl-4 text-[11px] text-slate-400">observation-derived result</td></tr>
                         <tr class="border-t border-neoncyan/10"><td class="py-2">Same ranking after multiple-testing correction</td><td>Within orchards</td><td class="text-right">0.59–0.60</td><td class="pl-4 text-[11px] text-slate-400">observation-derived result</td></tr>
@@ -488,10 +503,10 @@
             </div>
 
             <div>
-                <h3 class="font-display text-sm font-bold text-neoncyan uppercase tracking-wider mb-3">Satellite against the 2025 aerial survey (green cover)</h3>
+                <h3 class="font-display text-sm font-bold text-neoncyan mb-3">Satellite against the 2025 aerial survey (green cover)</h3>
                 <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead class="text-slate-400 text-xs uppercase font-code"><tr><th class="text-left py-2">Check</th><th class="text-left">Split</th><th class="text-right">r</th><th class="text-left pl-4">Label</th></tr></thead>
+                    <thead class="text-slate-400 text-xs font-code"><tr><th class="text-left py-2">Check</th><th class="text-left">Split</th><th class="text-right">r</th><th class="text-left pl-4">Label</th></tr></thead>
                     <tbody class="font-code text-slate-200">
                         <tr class="border-t border-neoncyan/10"><td class="py-2">Sentinel-2 vs 25 cm aerial green cover, blocks</td><td>Unseen blocks</td><td class="text-right">0.95</td><td class="pl-4 text-[11px] text-slate-400">observation-derived result</td></tr>
                         <tr class="border-t border-neoncyan/10"><td class="py-2">Same, 100 m zones</td><td>Unseen blocks, zone level</td><td class="text-right">0.96</td><td class="pl-4 text-[11px] text-slate-400">observation-derived result</td></tr>
@@ -509,9 +524,9 @@
 
         <!-- SPECTRAL INDICES EXPLORER -->
         <section id="radar" class="hud-panel rounded-xl p-6 space-y-4">
-            <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Observed window: spectral indices</h2>
+            <h2 class="font-display text-2xl font-bold text-white tracking-wide">Observed window: spectral indices</h2>
             <p class="text-xs text-slate-400">Sentinel-2 L2A, 27 Jun 2025, generic public test window (not a farm). Medians of the 96 by 96 analysis grid, resampled from 20 m bands. Observation-derived. No chlorophyll or nitrogen was measured, and no accuracy check was run.</p>
-            <div class="relative w-full max-w-md h-72 mx-auto"><canvas id="radar-chart"></canvas></div>
+            <div class="relative w-full max-w-md h-72 mx-auto"><canvas id="radar-chart" role="img" aria-label="Observed spectral index chart"></canvas></div>
             <ul class="font-code text-xs text-slate-300 space-y-1">
                 <li>NDVI: min 0.096, median 0.262, max 0.632</li>
                 <li>NDRE: min 0.085, median 0.213, max 0.469</li>
@@ -523,7 +538,7 @@
         </section>
 
         <section id="programmes" class="hud-panel rounded-xl p-6 space-y-4">
-            <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Research programmes A–E</h2>
+            <h2 class="font-display text-2xl font-bold text-white tracking-wide">Research programmes A–E</h2>
             <ul class="font-code text-sm text-slate-200 space-y-2 list-none">
                 <li><span class="text-neoncyan">A</span> Soil-property estimation</li>
                 <li><span class="text-neoncyan">B</span> Almond nitrogen research</li>
@@ -535,14 +550,14 @@
         </section>
 
         <section id="globe" class="hud-panel rounded-xl p-6 space-y-3">
-            <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Portugal change map</h2>
+            <h2 class="font-display text-2xl font-bold text-white tracking-wide">Portugal change map</h2>
             <p class="text-slate-300 text-sm">Sentinel-2 change 2018–2025 over the Alqueva irrigation area and the Neves-Corvo mine, with the official COS land-use map as a check. A change flag shows where the surface changed, not why.</p>
-            <p><a href="index6-globe.html" class="text-neoncyan underline text-sm">Open the globe view</a> · <a href="soil5.html" class="text-neoncyan underline text-sm">Soil evidence tracks</a> · <a href="case-study/index.html" class="text-neoncyan underline text-sm">Portugal case study</a></p>
+            <p><a href="index6-globe.html" class="text-neoncyan underline text-sm">Open the globe view</a> | <a href="soil5.html" class="text-neoncyan underline text-sm">Soil evidence tracks</a> | <a href="case-study/index.html" class="text-neoncyan underline text-sm">Portugal case study</a></p>
         </section>
 
         <section id="sources" class="hud-panel rounded-xl p-6 space-y-3">
-            <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Sources and evidence</h2>
-            <p class="text-sm text-slate-300"><a href="evidence.html" class="text-neoncyan underline">Evidence and validation status</a> · <a href="case-study/index.html" class="text-neoncyan underline">Case study</a> · <a href="versions.html" class="text-neoncyan underline">Versions</a></p>
+            <h2 class="font-display text-2xl font-bold text-white tracking-wide">Sources and evidence</h2>
+            <p class="text-sm text-slate-300"><a href="evidence.html" class="text-neoncyan underline">Evidence and validation status</a> | <a href="case-study/index.html" class="text-neoncyan underline">Case study</a> | <a href="versions.html" class="text-neoncyan underline">Versions</a></p>
         </section>
 
     </main>
@@ -558,13 +573,13 @@
     <div hidden aria-hidden="true" id="compat-stubs">
         <span id="btn-copy-citation"></span><span id="chapter-viewer"></span>
         <span id="constellation-desc"></span><span id="constellation-title"></span>
-        <div id="constellation-hover-panel"></div><svg id="constellation-svg"></svg>
+        <div id="constellation-hover-panel"></div><svg id="constellation-svg" aria-hidden="true"></svg>
         <span id="flight-tracker-label"></span><span id="flight-tracker-suffix"></span>
         <span id="live-satellite-counter"></span><span id="hero-badge-label"></span>
         <span id="hero-btn-explore"></span><span id="hero-btn-thesis"></span>
         <span id="hero-subtitle"></span><span id="hero-title-prefix"></span>
         <span id="lang-label"></span><button id="lang-toggle"></button>
-        <canvas id="ntl-chart"></canvas>
+        <canvas id="ntl-chart" role="img" aria-label="Night-time light demonstration chart"></canvas>
         <span id="stat-chart-desc"></span><span id="stat-chart-title"></span>
         <span id="stat-header-badge"></span><span id="stat-header-desc"></span>
         <span id="stat-header-title"></span><span id="stat-label-n"></span>
