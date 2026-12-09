@@ -57,3 +57,5 @@ For public-source retrieval, editorial review and motion work, follow [RESEARCH-
 Before interface changes read [DESIGN.md](DESIGN.md) and [DESIGN-REFERENCE-AUDIT.md](DESIGN-REFERENCE-AUDIT.md). Apply the project reference, interface guidelines and rendered checks; keep scientific verification separate.
 
 For system improvement use [SYSTEM-IMPROVEMENT.md](SYSTEM-IMPROVEMENT.md) and the improve-project-system skill. Review project evidence, propose changes, require approval before editing permissions or instructions.
+
+Apply [docs/WRITING_STYLE.md](docs/WRITING_STYLE.md) and [EDITORIAL-REVIEW-20261209.md](EDITORIAL-REVIEW-20261209.md) when editing text. No detector-evasion or provenance stripping. Chapter 2 language editing only within supervisor permission.

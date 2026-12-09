@@ -61,5 +61,10 @@ Sources: https://docs.apify.com/mcp and https://composio.dev/mcp. Advertised fre
 
 ## System improvement
 - [ ] T37 Review project-specific evidence twice weekly with the locally installed improve-project-system skill; see [initial review](SYSTEM-IMPROVEMENT.md). Review-only until approved. No unrestricted session-history access, third-party telemetry hooks, automatic updates or permission expansion.
-- [ ] T38 Pilot a deduplicated tool/CI/deployment health report and deterministic visual regression automation. Record evidence, blockers and actual outcomes; scheduling is proposed, not enabled.
+- [ ] T38 Pilot a deduplicated tool/CI/deployment health report and deterministic visual regression automation. Record evidence, blockers and actual outcomes; review-only schedule approved and active (Mon/Thu morning, Europe/Lisbon); first report pending.
 - [ ] T39 Evaluate official BuildPartner only after owner review of service terms and permission scope; upstream source inspected, not activated.
+
+## Editorial review
+- [x] T40 Review general and academic humanizer source; install project-scoped academic-editorial-review skill; run existing style checks across chapter files. Preserve disclosure and restricted chapters. See [review](EDITORIAL-REVIEW-20261209.md).
+- [ ] T41 Author reviews the permitted Chapter 2 wording edit, verifies claims and source citations, updates AI-use declaration and reconciles Markdown/LaTeX/PDF before submission. No automatic edits to results, discussion or conclusions.
+- [ ] T42 Continue writing-quality review of engineering documentation and permitted literature prose. No detector-score targeting or provenance stripping. Watermark removal is excluded from academic workflow.

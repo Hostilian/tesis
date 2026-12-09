@@ -18,3 +18,6 @@ Use the locally installed original skill `improve-project-system` in Claude Code
 4. Repeatable research/operational work: propose bounded scripts for existing approved tasks, measure baseline effort and pilot effort; avoid speculative time savings.
 
 Review the next report against these findings and append only verified outcomes. Existing academic AI-use, company privacy, no-send and production approval requirements remain controlling.
+
+## Schedule update
+The owner approved a twice-weekly ChatGPT review-only automation, created on 9 December 2026 for Monday and Thursday mornings (Europe/Lisbon), first run 10 December. No repository write, merge, production change, purchase, or external send authorized by the schedule. First report pending.
