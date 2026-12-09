@@ -71,3 +71,9 @@ Sources: https://docs.apify.com/mcp and https://composio.dev/mcp. Advertised fre
 
 ## Apple Design follow-up
 - [ ] Apply the installed apple-design skill to remaining active pages (soil, globe, evidence, research catalogue). Review focus, touch, text zoom, reduced motion/transparency, contrast, responsive layout and feedback. Keep map gestures native; no decorative motion. First V7 CSS pass recorded in DESIGN.md. Complete real-user and slow-device review; no claim of full accessibility compliance.
+
+## Local-first knowledge system
+- [x] Pilot: selected document graph and SQLite FTS5 search, local Cytoscape viewer; synthetic and desktop/mobile browser checks passed. See [local knowledge plan](LOCAL-KNOWLEDGE.md).
+- [ ] Evaluate local Obsidian vault / Tauri private application, mobile and desktop notification behavior, local encrypted backup and approved write/undo workflow.
+- [ ] Design scoped authenticated API for approved AI reads only; local loopback by default, no arbitrary files, no public exposure. No API active.
+- [ ] Consider opt-in peer sharing only after separate permission and data-classification review; public/sanitized exports only. No private data federation or raw conversation-history ingestion.

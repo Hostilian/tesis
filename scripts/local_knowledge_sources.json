@@ -1,0 +1,20 @@
+{
+  "sources": [
+    "README.md",
+    "TODO.md",
+    "AGENTS.md",
+    "DESIGN.md",
+    "DESIGN-V7.md",
+    "DESIGN-STACK-20261209.md",
+    "DESIGN-REFERENCE-AUDIT.md",
+    "SYSTEM-IMPROVEMENT.md",
+    "RESEARCH-WRITING-MOTION.md",
+    "EDITORIAL-REVIEW-20261209.md",
+    "docs/WRITING_STYLE.md",
+    "THESIS_VALIDATION_GAPS.md",
+    "REAL_OBSERVATION.md",
+    "REPRODUCE.md",
+    "V7-HARDENING-20261209.md",
+    "V7-RELEASE-20261209.md"
+  ]
+}
