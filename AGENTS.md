@@ -59,3 +59,5 @@ Before interface changes read [DESIGN.md](DESIGN.md) and [DESIGN-REFERENCE-AUDIT
 For system improvement use [SYSTEM-IMPROVEMENT.md](SYSTEM-IMPROVEMENT.md) and the improve-project-system skill. Review project evidence, propose changes, require approval before editing permissions or instructions.
 
 Apply [docs/WRITING_STYLE.md](docs/WRITING_STYLE.md) and [EDITORIAL-REVIEW-20261209.md](EDITORIAL-REVIEW-20261209.md) when editing text. No detector-evasion or provenance stripping. Chapter 2 language editing only within supervisor permission.
+
+For local knowledge search and graphs follow [LOCAL-KNOWLEDGE.md](LOCAL-KNOWLEDGE.md); keep generated indexes and private views outside Git, separate project scopes and require approval before API, sync or sharing.
