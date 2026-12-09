@@ -13,3 +13,5 @@ Read AGENTS.md and existing design documents first. Audit actual source and veri
 The upstream plugin offers /buildpartner:improve-system, but current onboarding requires Claude Code >=2.1.292 and explicit account sign-in. Its privacy policy describes usage events and optional summaries leaving the computer; it also installs hooks and automatic updates. No third-party installation, login, telemetry or paid calls are implied by this local alternative. Sources: https://www.buildpartner.ai/install and https://www.buildpartner.ai/privacy.
 
 The scheduled scan also writes up to three candidate SKILL.md and automation-proposal.json drafts per project under the private local reports/drafts directory. Drafts are not activated, and claimed savings require a measured baseline.
+
+Windows launcher: from the repo root run powershell -File tools/video-studio/studio.ps1 -Action Status (or Review, Studio, Prepare, Render, Demo). It prefers a repo-local Python environment, then the previously installed Ventura environment; use -PythonPath for a different verified environment. Prepare requires -InputFile; -Matte is optional; -Overwrite requires an explicit decision.
