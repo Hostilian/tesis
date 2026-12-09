@@ -68,3 +68,6 @@ Sources: https://docs.apify.com/mcp and https://composio.dev/mcp. Advertised fre
 - [x] T40 Review general and academic humanizer source; install project-scoped academic-editorial-review skill; run existing style checks across chapter files. Preserve disclosure and restricted chapters. See [review](EDITORIAL-REVIEW-20261209.md).
 - [ ] T41 Author reviews the permitted Chapter 2 wording edit, verifies claims and source citations, updates AI-use declaration and reconciles Markdown/LaTeX/PDF before submission. No automatic edits to results, discussion or conclusions.
 - [ ] T42 Continue writing-quality review of engineering documentation and permitted literature prose. No detector-score targeting or provenance stripping. Watermark removal is excluded from academic workflow.
+
+## Apple Design follow-up
+- [ ] Apply the installed apple-design skill to remaining active pages (soil, globe, evidence, research catalogue). Review focus, touch, text zoom, reduced motion/transparency, contrast, responsive layout and feedback. Keep map gestures native; no decorative motion. First V7 CSS pass recorded in DESIGN.md. Complete real-user and slow-device review; no claim of full accessibility compliance.
