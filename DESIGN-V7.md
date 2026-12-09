@@ -20,3 +20,5 @@ Run from the repository root: python scripts/test_v7_browser.py (Python Playwrig
 
 ## Evidence scope
 V7 adds presentation and navigation only. No scientific result, model implementation or case-study manifest is changed. The inherited demonstration markers are synthetic and the Portugal case-study map is separate. Follow AGENTS.md and the supervisor's AI-use rules.
+
+See [design stack extension](DESIGN-STACK-20261209.md) for Hallmark, Astryx, Hairline, 21st.dev and Unslop receipts and ongoing tasks.

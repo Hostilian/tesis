@@ -1,0 +1,54 @@
+/* Shared research interface tokens. Design guidance: Hallmark and Unslop; no external runtime. */
+:root {
+  --research-font: system-ui,-apple-system,"Segoe UI",sans-serif;
+  --research-mono: ui-monospace,Consolas,monospace;
+  --research-header: #101a20;
+  --research-accent-ink: #10221f;
+  --research-background: #111a20;
+  --research-tone-142126ed: #142126ed;
+  --research-panel: #18252b;
+  --research-tone-22373a: #22373a;
+  --research-line: #34454c;
+  --research-tone-486368: #486368;
+  --research-line-strong: #53696f;
+  --research-accent: #78dfca;
+  --research-tone-9eb3bd: #9eb3bd;
+  --research-subtle: #a7b9be;
+  --research-muted: #b4c3c6;
+  --research-tone-b9c9d0: #b9c9d0;
+  --research-readable: #dce7eb;
+  --research-text: #e7eeed;
+  --research-tone-edce8b: #edce8b;
+  --research-focus: #f1ce7b;
+}
+
+html {overflow-x:clip}
+body[data-version="7"], body.research-surface {overflow-x:clip}
+body[data-version="7"] .uppercase {text-transform:none}
+body[data-version="7"] [class*="tracking-wid"] {letter-spacing:normal}
+body[data-version="7"] .font-code {font-family:var(--research-font)}
+body[data-version="7"] .hud-panel .font-code {font-size:13px;line-height:1.5}
+body[data-version="7"] .hud-panel .font-code [class*="text-"] {letter-spacing:normal}
+body[data-version="7"] #hero h1 {font-weight:650}
+body[data-version="7"] .transition-all {transition-property:color,background-color,border-color,opacity}
+body[data-version="7"] #explorer [class*="shadow-"] {box-shadow:none}
+body.research-surface {background:var(--research-background);color:var(--research-text);font-family:var(--research-font)}
+.research-surface a:not(.leaflet-container a):not(.maplibregl-ctrl a) {color:var(--research-accent);text-underline-offset:3px}
+.research-surface h1,.research-surface h2,.research-surface h3 {font-family:var(--research-font);letter-spacing:normal;text-transform:none}
+.research-surface .eyebrow,.research-surface .overline,.research-surface .bar .brand {color:var(--research-muted);text-transform:none;letter-spacing:normal;font-family:var(--research-font)}
+.research-surface .card,.research-surface .tile,.research-surface table {background:var(--research-panel);border-color:var(--research-line);border-radius:8px;box-shadow:none}
+.research-surface :focus-visible {outline:3px solid var(--research-focus);outline-offset:3px}
+.research-surface .muted,.research-surface .small,.research-surface .tiny {color:var(--research-muted)}
+.research-surface .bar {background:var(--research-header);border-color:var(--research-line)}
+.research-surface .panel {background:var(--research-panel);border-color:var(--research-line)}
+.research-surface .hud {background:var(--research-header);border-color:var(--research-line);box-shadow:none}
+.research-surface .hud-k {font-family:var(--research-font);letter-spacing:normal}
+.research-surface .reticle {opacity:.35}
+.research-surface nav a {font-weight:500}
+@media(max-width:640px) {
+  .research-surface table {display:block;max-width:100%;overflow-x:auto}
+  .research-surface .grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+}
+@media(prefers-reduced-motion:reduce) {
+  .research-surface *,body[data-version="7"] * {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

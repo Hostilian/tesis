@@ -27,3 +27,12 @@ Updated 2026-12-09. Start here for every continuation. Do not mark an item done 
 - [ ] T18 Evaluate private farm sensor/drone/aerial/soil integration as a separate R&D pathway only; public thesis uses public or explicitly cleared aggregated evidence. No company geometry, records, credentials or private links published.
 - [ ] T19 Reuse maintained open-source components before custom development; pin versions/licenses, review security and verify locally.
 - [ ] T20 Keep this list, research backlog, validation gaps and release records synchronized. Each session: inspect main/branches, choose P0 tasks, record scope, result, blocker, next action, test and commit. Never claim planned work completed.
+
+## Design stack extension (9 December)
+- [ ] T21 Hallmark: run rendered gates on each supported page and remediate inherited failures incrementally. Static: 124 to 12 fails; 5 reflex and 9 warnings remain; preserve controls and data labels.
+- [ ] T22 Astryx (MIT, React 19/StyleX beta): isolated 0.7.21 Button render passed; finish browser/keyboard prototype; adopt only if it improves accessibility and does not require replacing working vanilla maps.
+- [ ] T23 Hairline (MIT): upstream terrain demo built and statically validated; use only for meaningful optional explainers, with pointer/keyboard/reduced-motion tests. No decorative animation in scientific maps.
+- [ ] T24 21st.dev MCP: endpoint configured; unauthenticated request returned 401. Owner OAuth/API entitlement required. Use only public/non-sensitive queries and verified component licenses; no paid generation.
+- [ ] T25 Unslop: repeat nine-pass review on dashboard, soil, globe, evidence, cases and research catalogue; finish before/after screenshots, all remaining Hallmark findings and visual consistency.
+
+Tool pins, execution receipts and remaining gates: [DESIGN-STACK-20261209.md](DESIGN-STACK-20261209.md).
