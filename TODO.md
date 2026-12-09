@@ -58,3 +58,8 @@ See [reference audit](DESIGN-REFERENCE-AUDIT.md).
 - [ ] T36 If video editing is useful, evaluate local FFmpeg/Kdenlive using owned or licensed footage; Composio is an app gateway, not proof of an automatic video editor. No public uploads without approval.
 
 Sources: https://docs.apify.com/mcp and https://composio.dev/mcp. Advertised free allowances are not unlimited or guaranteed free runs. Local test on 2026-12-09 verified endpoint negotiation, not scraping or connected-app execution.
+
+## System improvement
+- [ ] T37 Review project-specific evidence twice weekly with the locally installed improve-project-system skill; see [initial review](SYSTEM-IMPROVEMENT.md). Review-only until approved. No unrestricted session-history access, third-party telemetry hooks, automatic updates or permission expansion.
+- [ ] T38 Pilot a deduplicated tool/CI/deployment health report and deterministic visual regression automation. Record evidence, blockers and actual outcomes; scheduling is proposed, not enabled.
+- [ ] T39 Evaluate official BuildPartner only after owner review of service terms and permission scope; upstream source inspected, not activated.
