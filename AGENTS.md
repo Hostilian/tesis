@@ -47,3 +47,7 @@ Read this before you change anything. It applies to every AI agent working in th
 ## 4. Writing style
 
 Follow `docs/WRITING_STYLE.md` for anything a person will read: thesis text you are allowed to touch, README, the site, emails.
+
+## Continuation checkpoint
+
+Read [TODO.md](TODO.md) before choosing work; reconcile it with the research backlog and current evidence. Update task IDs, tests and blockers at every handoff.

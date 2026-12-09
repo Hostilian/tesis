@@ -148,29 +148,20 @@
 
     <a class="v7-skip" href="#main-content">Skip to content</a>
     <nav class="sticky top-0 z-50 backdrop-blur-md bg-void/70 border-b border-neoncyan/20 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <a class="font-display font-black tracking-widest text-neoncyan text-base sm:text-lg" href="index.html">SBEI · VERSION 7</a>
+        <a class="font-display font-black tracking-widest text-neoncyan text-base sm:text-lg" href="index.html">Satellite intelligence</a>
         <div class="flex items-center gap-4 text-xs font-code">
-            <div class="flex items-center space-x-1.5 border border-neoncyan/20 rounded px-2 py-1 bg-spacemid/40 font-bold">
-                <span class="text-slate-500 uppercase font-normal">Version:</span>
-                <a href="index2.html" class="text-slate-400 hover:text-neoncyan uppercase" title="Version 2 (Original)">V2</a>
-                <span class="text-slate-600">|</span>
-                <a href="index3.html" class="text-slate-400 hover:text-neoncyan uppercase" title="Version 3 (Sci-Fi HUD)">V3</a>
-                <span class="text-slate-600">|</span>
-                <a href="index4.html" class="text-amber-300 hover:text-amber-400 uppercase" title="Version 4 (Institutional)">V4</a>
-                <span class="text-slate-600">|</span>
-                <a href="index6.html">V6</a><span class="text-neoncyan uppercase" aria-current="page">V7</span>
-            </div>
-            <a href="#explorer" class="text-slate-400 hover:text-neoncyan uppercase">Map</a>
+            <a href="versions.html" class="v7-version">Version 7</a>
+            <a href="#explorer" class="text-slate-400 hover:text-neoncyan uppercase">Explorer</a>
             <a href="soil5.html" class="text-slate-400 hover:text-neoncyan uppercase">Soil</a>
             <a href="#results" class="text-slate-400 hover:text-neoncyan uppercase">Results</a>
             <a href="#programmes" class="text-slate-400 hover:text-neoncyan uppercase">Programmes</a>
-            <a href="index6-globe.html" class="text-slate-400 hover:text-neoncyan uppercase">Globe</a>
-            <a href="versions.html" class="text-slate-400 hover:text-neoncyan uppercase">All versions</a>
+            <a href="index6-globe.html" class="text-slate-400 hover:text-neoncyan uppercase">Portugal map</a>
+            <a href="versions.html" class="text-slate-400 hover:text-neoncyan uppercase">Versions</a>
         </div>
     </nav>
     <aside role="note" aria-label="Research data provenance" class="relative z-40 px-4 py-2 text-center text-[11px] font-code border-b border-amber-500/20 bg-amber-950/30 text-amber-200">
-        <strong class="uppercase tracking-widest">Research demonstrator · Evidence and synthetic examples</strong>
-        <span class="ml-1">The markers on the map are illustrative. Observed results are labelled as such.</span>
+        <strong class="uppercase tracking-widest">Research prototype</strong>
+        <span class="ml-1">Map examples are simulated; measured satellite results are labelled separately.</span>
         <a class="ml-2 underline underline-offset-2 hover:text-white" href="evidence.html">Evidence status</a>
     </aside>
 
@@ -180,12 +171,12 @@
             <div class="lg:col-span-7 space-y-6">
                 <div class="font-code text-xs text-neoncyan flex items-center space-x-2 border border-neoncyan/10 bg-neoncyan/5 px-3 py-1.5 rounded-lg w-max">
                     <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Bachelor thesis · CZU Prague · KII · Version 7</span>
+                    <span>Bachelor thesis · CZU Prague</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-none text-white">
                     Space-Based <span class="text-neoncyan">Economic Intelligence</span>
                 </h1>
-                <p class="text-slate-300 max-w-2xl">Can free satellite data and open tools find surface change in a way anyone can repeat? Each number on this page is linked to its source, and the uncertainty is shown.</p>
+                <p class="text-slate-300 max-w-2xl">Can open satellite data reveal surface change in Portugal? Explore observations, compare results and check the sources and limits.</p>
                 <div class="flex flex-wrap gap-2 text-[11px] font-code">
                     <span class="hud-panel rounded px-2 py-1">public observation</span>
                     <span class="hud-panel rounded px-2 py-1">observation-derived result</span>
@@ -193,9 +184,9 @@
                     <span class="hud-panel rounded px-2 py-1">synthetic demonstration</span>
                 </div>
                 <div class="flex flex-wrap gap-3 pt-2 v7-actions">
-                    <a href="#results" class="bg-gradient-to-r from-neoncyan to-neonblue text-void font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">See the results</a>
-                    <a class="v7-primary" href="index6-globe.html">Explore observed Portugal change</a><a href="#explorer">Open satellite explorer (demo + context)</a>
-                    <a href="#programmes" class="border border-slate-700 hover:border-neoncyan text-slate-300 hover:text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">Research programmes</a>
+                    <a href="#results" class="bg-gradient-to-r from-neoncyan to-neonblue text-void font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">Research results</a>
+                    <a class="v7-primary" href="index6-globe.html">Explore Portugal change</a><a href="#explorer">Try the map demo</a>
+                    <a href="#programmes" class="border border-slate-700 hover:border-neoncyan text-slate-300 hover:text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg">Research plan</a>
                 </div>
             </div>
             <div class="lg:col-span-5 flex justify-center relative">
@@ -212,19 +203,19 @@
         </section>
         <section id="explorer" class="space-y-6">
         <div class="hud-panel rounded-lg p-3 text-xs font-code text-amber-300">
-            Map: the blue box is an observed Sentinel-2 window (observation-derived result, generic public test area, not a farm). The markers are demonstration data (synthetic demonstration), not observations. Observed change layers are on the <a href="index6-globe.html" class="underline">globe view</a>.
+            The blue box marks a public Sentinel-2 study area, not a farm. Other markers are simulated. See measured change on the <a href="index6-globe.html" class="underline">globe view</a>.
         </div>
 
             <nav class="v7-links" aria-label="Observed data and research maps"><a href="index6-globe.html">Portugal change map</a><a href="soil5.html">Soil evidence tracks</a><a href="api.html">Open API</a><a href="research-convergence/index.html">Research catalogue</a><a href="case-study/index.html">Case study</a><a href="evidence.html">Evidence status</a><a href="nitrogen-check.html">Nitrogen checks</a></nav>
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neoncyan/10 pb-4">
                 <div>
-                    <span class="text-[9px] font-code text-neoncyan uppercase tracking-widest block"><i class="fa-solid fa-circle-dot animate-ping mr-1"></i> Synthetic demonstration / observed window</span>
+                    <span class="text-[9px] font-code text-neoncyan uppercase tracking-widest block"><i class="fa-solid fa-circle-dot animate-ping mr-1"></i> Map demonstration</span>
                     <h2 class="font-display text-2xl font-bold text-white tracking-wide">Satellite explorer</h2>
-                    <p class="text-slate-400 text-xs mt-0.5">Explore illustrative markers and their spectral histories. Use the Portugal change map for observed change.</p>
+                    <p class="text-slate-400 text-xs mt-0.5">Select a demo region to try the spectral tools. For measured change, open the Portugal map.</p>
                 </div>
                 <div class="flex items-center space-x-2 bg-spacemid/40 border border-slate-800 p-1 rounded-lg text-xs font-code">
                     <button id="btn-layer-portugal" aria-pressed="true" class="px-3 py-1 rounded bg-neoncyan text-void font-bold">Portugal</button>
-                    <button id="btn-layer-all" aria-pressed="false" class="px-3 py-1 rounded text-slate-400 hover:text-white">World demos</button>
+                    <button id="btn-layer-all" aria-pressed="false" class="px-3 py-1 rounded text-slate-400 hover:text-white">World examples</button>
                     <button id="btn-layer-lithium" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Chile (Lithium)</button>
                     <button id="btn-layer-mining" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Peru (Gold)</button>
                     <button id="btn-layer-ntl" class="px-3 py-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Czechia (NTL)</button>
@@ -299,7 +290,7 @@
                         </div>
 
                         <div>
-                            <h3 id="anomaly-title" class="font-display text-xl font-bold text-white uppercase tracking-wider">No Region Selected</h3>
+                            <h3 id="anomaly-title" class="font-display text-xl font-bold text-white uppercase tracking-wider">Choose a region</h3>
                             <p id="anomaly-region" class="text-xs text-slate-400 font-code mt-1"><i class="fa-solid fa-location-dot text-neoncyan mr-1"></i> Coordinates Pending</p>
                         </div>
 
@@ -400,16 +391,7 @@
             </div>
         </section>
 
-        <div class="v7-evidence-strip"><!-- LIVE STATUS TICKER BAR (version 6: only checked facts) -->
-    <div class="relative z-10 w-full bg-spacemid/35 border-b border-neoncyan/10 py-2.5 px-6 overflow-hidden flex items-center whitespace-nowrap">
-        <div class="flex space-x-12 animate-ticker text-xs font-code text-slate-400">
-            <span>🛰️ SENTINEL-2 L2A: 10 m to 20 m optical bands</span>
-            <span class="text-neoncyan font-bold">● OBSERVED WINDOW: Sentinel-2, 27 Jun 2025</span>
-            <span>🌿 LEAF N WITHIN-ORCHARD r: 0.59 (pre-registered round 2)</span>
-            <span class="text-safe font-bold">● AERIAL GREEN COVER r: 0.95 (unseen blocks)</span>
-            <span class="text-warning font-bold">● MAP MARKERS: DEMONSTRATION DATA, NOT RESULTS</span>
-        </div>
-    </div></div>
+        <div class="v7-evidence-strip v7-observation-note"><p><strong>Public study window:</strong> Sentinel-2, 27 June 2025 · 10–20 m optical bands. <a href="#radar">See measurements and limits</a>.</p></div>
         <section id="literature" class="hud-panel rounded-xl p-6 space-y-5">
             <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Literature review</h2>
             <p class="text-xs text-slate-400">Key points. Eren will rewrite these in his own words. Sources are linked in the reference list.</p>
@@ -560,7 +542,7 @@
 
         <section id="sources" class="hud-panel rounded-xl p-6 space-y-3">
             <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wide">Sources and evidence</h2>
-            <p class="text-sm text-slate-300"><a href="evidence.html" class="text-neoncyan underline">Evidence and validation status</a> · <a href="case-study/index.html" class="text-neoncyan underline">Case study</a> · <a href="versions.html" class="text-neoncyan underline">All versions</a></p>
+            <p class="text-sm text-slate-300"><a href="evidence.html" class="text-neoncyan underline">Evidence and validation status</a> · <a href="case-study/index.html" class="text-neoncyan underline">Case study</a> · <a href="versions.html" class="text-neoncyan underline">Versions</a></p>
         </section>
 
     </main>
