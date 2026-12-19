@@ -39,7 +39,8 @@
     .leaflet-popup-content .b-der { color:#0b4f8a; }
     .leaflet-popup-content .b-int { color:#8a5300; }
     .leaflet-popup-content .b-syn { color:#7b2a7b; }
-    .leaflet-popup-content .muted { color:#526070; }
+    /* research-ui.css (loaded later) sets .research-surface .muted to a light grey; the extra class keeps popup notes dark on white. */
+    .leaflet-popup-content .muted, .research-surface .leaflet-popup-content .muted { color:#526070; }
     /* Attribution and scale sit over imagery: an opaque background keeps their text readable. */
     .leaflet-container .leaflet-control-attribution, .leaflet-container .leaflet-control-scale-line { background:#fff; }
     table { width:100%; border-collapse:collapse; font-size:13px; }
