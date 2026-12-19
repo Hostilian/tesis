@@ -443,6 +443,13 @@ def cmd_run(args: argparse.Namespace) -> int:
     delta, joint = cs.difference(before.index, after.index, before.valid, after.valid)
     cb, ca = obs[cfg.control_before_item], obs[cfg.control_after_item]
     control, control_joint = cs.difference(cb.index, ca.index, cb.valid, ca.valid)
+    exclude_water = bool(cfg.extra.get("exclude_water_from_change", False))
+    control_with_water = control.copy()
+    # The control pair estimates the noise of the change flags, so it is read
+    # over the same kind of pixels: no open water when the flags exclude it.
+    control, control_water_px = cs.mask_control_water(
+        control, cb.scl, ca.scl, exclude_water
+    )
     raw_delta_median = float(np.nanmedian(delta))
     centering = cfg.extra.get("center_delta")
     if centering == "median":
@@ -450,8 +457,11 @@ def cmd_run(args: argparse.Namespace) -> int:
         # that a 20-day control pair cannot capture. Valid only if most of the AOI is unchanged.
         delta = delta - np.float32(raw_delta_median)
         control = control - np.float32(np.nanmedian(control))
+        control_with_water -= np.float32(np.nanmedian(control_with_water))
     elif centering is not None:
         raise SystemExit(f"unknown center_delta {centering!r}")
+    control_abs_p99_with_water = float(np.nanpercentile(np.abs(control_with_water), 99))
+    del control_with_water
 
     total_px = grid.width * grid.height
     joint_frac = joint.sum() / total_px
@@ -465,14 +475,19 @@ def cmd_run(args: argparse.Namespace) -> int:
     threshold, threshold_reason = cs.resolve_threshold(
         cfg.primary_threshold, cfg.thresholds, control
     )
+    if exclude_water and isinstance(cfg.primary_threshold, str):
+        threshold_reason += (
+            f"; control pixels that are SCL water on either control date excluded"
+            f" ({control_water_px} px), as in the change flags"
+        )
     sens = cs.threshold_table(delta, control, cfg.thresholds)
     pix_area = grid.pixel_size**2
     min_px = max(1, int(np.ceil(cfg.min_patch_ha * 10_000 / pix_area)))
 
     inc, dec = cs.flag_changes(delta, threshold)
-    water_either = (before.scl == 6) | (after.scl == 6)
+    water_either = cs.water_either(before.scl, after.scl)
     water_flagged = int(((inc | dec) & water_either).sum())
-    if cfg.extra.get("exclude_water_from_change", False):
+    if exclude_water:
         # NDVI over open water swings with algae, turbidity and water level; it is not vegetation change.
         inc &= ~water_either
         dec &= ~water_either
@@ -512,6 +527,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "joint_valid_pixels_main": int(joint.sum()),
             "joint_valid_fraction_main": float(joint_frac),
             "joint_valid_pixels_control": int(control_joint.sum()),
+            "control_water_pixels_excluded": control_water_px,
             "excluded_pixels_main": int(total_px - joint.sum()),
         },
         "index_summary": {
@@ -522,6 +538,8 @@ def cmd_run(args: argparse.Namespace) -> int:
             "delta_control": cs.summarize(control),
             "abs_delta_control_p95": float(np.nanpercentile(np.abs(control), 95)),
             "abs_delta_control_p99": float(np.nanpercentile(np.abs(control), 99)),
+            "abs_delta_control_p99_including_water": control_abs_p99_with_water,
+            "control_water_excluded": exclude_water,
         },
         "threshold": {"value": threshold, "rule": threshold_reason},
         "delta_centering": {
@@ -549,9 +567,8 @@ def cmd_run(args: argparse.Namespace) -> int:
             "decrease_patches": cs.patch_statistics(dec, pix_area, cfg.min_patch_ha),
             "water_pixels_either_date": int((water_either & joint).sum()),
             "water_pixels_flagged_before_exclusion": water_flagged,
-            "water_excluded_from_change": bool(
-                cfg.extra.get("exclude_water_from_change", False)
-            ),
+            "water_excluded_from_change": exclude_water,
+            "water_excluded_from_control_threshold": exclude_water,
             "control_flagged_share_at_threshold": next(
                 r["control_flagged_share"] for r in sens if r["threshold"] == threshold
             ),

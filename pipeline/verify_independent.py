@@ -97,6 +97,11 @@ def main(cfg_path: str) -> int:
         return np.where(va & vb, ib - ia, np.nan)
 
     delta, control = diff("before_item", "after_item"), diff("control_before_item", "control_after_item")
+    n_control_joint = int(np.isfinite(control).sum())
+    if cfg.get("exclude_water_from_change"):
+        # Control read over the same kind of pixels as the change flags: no SCL water on either control date.
+        cwater = (band(items["control_before_item"], "scl", bounds, shape) == 6) | (band(items["control_after_item"], "scl", bounds, shape) == 6)
+        control = np.where(cwater, np.nan, control)
     if cfg.get("center_delta") == "median":
         delta, control = delta - np.nanmedian(delta), control - np.nanmedian(control)
 
@@ -113,7 +118,7 @@ def main(cfg_path: str) -> int:
 
     mine = {
         "joint_valid_pixels_main": int(np.isfinite(delta).sum()),
-        "joint_valid_pixels_control": int(ctrl_valid.sum()),
+        "joint_valid_pixels_control": n_control_joint,
         "threshold": float(t),
         "increase_area_ha": area_in_patches(inc, min_px) * px_area / 10_000,
         "decrease_area_ha": area_in_patches(dec, min_px) * px_area / 10_000,

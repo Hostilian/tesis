@@ -453,6 +453,12 @@ def compute_pair(
     cb, ca = cache.get(control_before_id), cache.get(control_after_id)
     delta, joint = cs.difference(before.index, after.index, before.valid, after.valid)
     control, _ = cs.difference(cb.index, ca.index, cb.valid, ca.valid)
+    control, _ = cs.mask_control_water(
+        control,
+        cb.scl,
+        ca.scl,
+        bool(cfg.extra.get("exclude_water_from_change", False)),
+    )
     raw_median = float(np.nanmedian(delta))
     centering = cfg.extra.get("center_delta")
     if centering == "median":
@@ -469,7 +475,7 @@ def compute_pair(
         grid_used = list(fallback_grid)
         t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
         rule += f" (config grid failed: {exc}; used the robustness grid)"
-    water = (before.scl == 6) | (after.scl == 6)
+    water = cs.water_either(before.scl, after.scl)
     return PairResult(
         before_id=before_id,
         after_id=after_id,

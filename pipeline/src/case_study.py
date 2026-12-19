@@ -379,6 +379,49 @@ def resolve_threshold(
     )
 
 
+WATER_SCL = 6
+
+
+def water_either(*scl: NDArray[Any]) -> NDArray[Any]:
+    """True where any of the given SCL layers is class 6 (water)."""
+    if not scl:
+        raise ValueError("water_either needs at least one SCL layer")
+    out = np.zeros(np.shape(scl[0]), dtype=bool)
+    for s in scl:
+        out |= np.asarray(s) == WATER_SCL
+    return out
+
+
+def mask_control_water(
+    control: NDArray[Any],
+    control_before_scl: NDArray[Any],
+    control_after_scl: NDArray[Any],
+    exclude_water: bool,
+) -> tuple[NDArray[Any], int]:
+    """Apply the change classes' water rule to the control pair.
+
+    With ``exclude_water_from_change`` the change flags drop pixels that are
+    SCL water on either main date. The control pair estimates the noise level
+    of those flags, so it must be read over the same kind of pixels: here,
+    pixels that are SCL water on either *control* date are set to NaN. They
+    then drop out of ``resolve_threshold`` and ``threshold_table`` exactly
+    like invalid pixels. Returns (masked copy, number of joint-valid control
+    pixels removed). With ``exclude_water=False`` the control is returned
+    unchanged (as a copy) and 0 pixels are removed.
+    """
+    out = np.array(control, dtype="float32", copy=True)
+    if not exclude_water:
+        return out, 0
+    water = water_either(control_before_scl, control_after_scl)
+    if water.shape != out.shape:
+        raise ValueError(
+            f"SCL shape {water.shape} does not match control shape {out.shape}"
+        )
+    drop = water & np.isfinite(out)
+    out[drop] = np.nan
+    return out, int(drop.sum())
+
+
 def flag_changes(
     delta: NDArray[Any], threshold: float
 ) -> tuple[NDArray[Any], NDArray[Any]]:
