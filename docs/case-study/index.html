@@ -243,16 +243,17 @@ async function loadCase(caseId, index) {
   map.fitBounds(current.aoi.getBounds(), { padding: [20, 20], maxZoom: 14 });
 
   const op = Number(document.getElementById("opacity").value);
+  const lg0 = results.web.legend;
   const ob = results.web.overlay_bounds_latlng; // [south, west, north, east]
   const bnds = k => [[ob[k][0], ob[k][1]], [ob[k][2], ob[k][3]]];
   const d0 = results.dates.before.slice(0, 10), d1 = results.dates.after.slice(0, 10);
   layerDefs[0].label = `Sentinel-2 true colour, ${d1}`;
   layerDefs[1].label = `Sentinel-2 true colour, ${d0}`;
   layerDefs[2].label = `${results.web.index_label} difference (${d1} − ${d0})`;
-  current.layers.after = L.imageOverlay(base + "overlay_after.jpg", bnds("after"), { opacity: op, alt: "Sentinel-2 true colour after" });
-  current.layers.before = L.imageOverlay(base + "overlay_before.jpg", bnds("before"), { opacity: op, alt: "Sentinel-2 true colour before" });
-  current.layers.delta = L.imageOverlay(base + "overlay_delta.png", bnds("delta"), { opacity: op, alt: "Index difference" });
-  current.layers.change = L.imageOverlay(base + "overlay_change.png", bnds("change"), { opacity: op, alt: "Candidate change" }).addTo(map);
+  current.layers.after = L.imageOverlay(base + "overlay_after.jpg", bnds("after"), { opacity: op, alt: layerDefs[0].label });
+  current.layers.before = L.imageOverlay(base + "overlay_before.jpg", bnds("before"), { opacity: op, alt: layerDefs[1].label });
+  current.layers.delta = L.imageOverlay(base + "overlay_delta.png", bnds("delta"), { opacity: op, alt: layerDefs[2].label });
+  current.layers.change = L.imageOverlay(base + "overlay_change.png", bnds("change"), { opacity: op, alt: `Candidate change, ${results.web.index_label} ${d0} to ${d1}: ${lg0.increase.label}; ${lg0.decrease.label}` }).addTo(map);
 
   getJSON(base + "patches.geojson", true).then(gj => {
     if (!gj) return;
@@ -360,7 +361,7 @@ async function loadCase(caseId, index) {
     document.getElementById("checks").innerHTML = items.length ? `<ul style="padding-left:18px;margin:6px 0">${items.join("")}</ul>` : '<p class="muted">No additional checks for this area.</p>';
     renderFigures();
   });
-  const renderFigures = () => document.getElementById("figures").innerHTML = figs.map(([f, cap]) => `<figure><a href="${base}${f}"><img src="${base}${f}" alt="${esc(cap)}" loading="lazy"></a><figcaption class="muted">${esc(cap)}</figcaption></figure>`).join("");
+  const renderFigures = () => document.getElementById("figures").innerHTML = figs.map(([f, cap]) => `<figure><a href="${base}${f}"><img src="${base}${f}" alt="${esc(meta.title)}: ${esc(cap)}" loading="lazy"></a><figcaption class="muted">${esc(cap)}</figcaption></figure>`).join("");
   renderFigures();
 }
 
