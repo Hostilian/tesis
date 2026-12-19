@@ -1,6 +1,6 @@
 # Version 6 globe view: sources, licences and reuse
 
-Page: [`docs/index6.html`](../index6.html). Code: `docs/v6/app.js`, `docs/v6/v6.css`, `docs/v6/vendor/gev-dms.js`.
+Page: [`docs/index6-globe.html`](../index6-globe.html). Code: `docs/v6/app.js`, `docs/v6/v6.css`, `docs/v6/vendor/gev-dms.js`.
 Research date: 27 November 2026. Licences were read from each project's `LICENSE` file through the GitHub API, not from the repository badge.
 
 ## What the owner asked for
