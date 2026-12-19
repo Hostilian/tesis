@@ -225,12 +225,24 @@ def run_variant(
 
     grid_used = list(threshold_grid or cfg.thresholds)
     try:
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
     except ValueError as exc:
         if not fallback_grid:
             raise
         grid_used = list(fallback_grid)
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
         rule += f" (config grid failed: {exc}; used fallback grid)"
     water = cs.water_either(before.scl, after.scl)
     pix_area = grid.pixel_size**2

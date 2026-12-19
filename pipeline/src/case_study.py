@@ -118,6 +118,9 @@ class CaseStudyConfig:
     )  # number, or "control_p99" (rule applied at run time)
     thresholds: tuple[float, ...]
     min_patch_ha: float = 1.0
+    # How control_p99 turns the p99 into a threshold (opt-in; see resolve_threshold).
+    threshold_snap: str = "config_grid"
+    threshold_fine_step: float = 0.01
     min_joint_valid_fraction: float = 0.8
     valid_scl: tuple[int, ...] = DEFAULT_VALID_SCL
     seasonal_item: str | None = None
@@ -151,6 +154,18 @@ class CaseStudyConfig:
                 raise ValueError("primary_threshold must be one of thresholds")
         if any(t <= 0 for t in thresholds):
             raise ValueError("thresholds must be positive magnitudes")
+        snap = str(raw.get("threshold_snap", "config_grid"))
+        if snap not in THRESHOLD_SNAP_MODES:
+            raise ValueError(
+                f"threshold_snap must be one of {list(THRESHOLD_SNAP_MODES)}, got {snap!r}"
+            )
+        if snap != "config_grid" and not isinstance(primary, str):
+            raise ValueError(
+                'threshold_snap only applies when primary_threshold is "control_p99"'
+            )
+        fine_step = float(raw.get("threshold_fine_step", 0.01))
+        if not (math.isfinite(fine_step) and 0 < fine_step <= 1):
+            raise ValueError("threshold_fine_step must be in (0, 1]")
         known = {f for f in cls.__dataclass_fields__}
         extra = {k: v for k, v in raw.items() if k not in known}
         return cls(
@@ -165,6 +180,8 @@ class CaseStudyConfig:
             primary_threshold=primary,
             thresholds=thresholds,
             min_patch_ha=float(raw.get("min_patch_ha", 1.0)),
+            threshold_snap=snap,
+            threshold_fine_step=fine_step,
             min_joint_valid_fraction=float(raw.get("min_joint_valid_fraction", 0.8)),
             valid_scl=tuple(int(v) for v in raw.get("valid_scl", DEFAULT_VALID_SCL)),
             seasonal_item=raw.get("seasonal_item"),
@@ -352,21 +369,58 @@ def threshold_table(
     return rows
 
 
+THRESHOLD_SNAP_MODES = ("config_grid", "fine_grid", "exact")
+
+
+def snap_up(value: float, step: float) -> float:
+    """Smallest multiple of ``step`` that is >= ``value``.
+
+    The ratio is rounded to 9 decimals before ``ceil`` so that a value lying
+    on a grid point (e.g. 0.05 / 0.01 = 5.000000000000001) is not pushed one
+    step up by float error.
+    """
+    if step <= 0:
+        raise ValueError("step must be positive")
+    k = math.ceil(round(value / step, 9))
+    return round(k * step, 12)
+
+
 def resolve_threshold(
-    rule: float | str, thresholds: Sequence[float], control_delta: NDArray[Any]
+    rule: float | str,
+    thresholds: Sequence[float],
+    control_delta: NDArray[Any],
+    snap: str = "config_grid",
+    fine_step: float = 0.01,
 ) -> tuple[float, str]:
     """Pick the change threshold.
 
-    ``control_p99``: smallest grid threshold that is >= the 99th percentile of
+    ``control_p99``: the threshold is derived from the 99th percentile of
     |delta| in the short-interval control pair, i.e. at most ~1 % of control
     pixels would be flagged. Fixed before looking at the main pair's map.
+    ``snap`` says how the p99 becomes a threshold:
+
+    * ``config_grid`` (default): smallest value of ``thresholds`` >= p99.
+    * ``fine_grid``: smallest multiple of ``fine_step`` >= p99. ``thresholds``
+      is not used, so a coarse or uneven config grid cannot move the result.
+    * ``exact``: the p99 itself.
     """
     if not isinstance(rule, str):
         return float(rule), "fixed in config"
+    if snap not in THRESHOLD_SNAP_MODES:
+        raise ValueError(f"unknown threshold snap {snap!r}")
     c = np.abs(control_delta[np.isfinite(control_delta)])
     if c.size == 0:
         raise ValueError("Control pair has no valid pixels; cannot derive threshold")
     p99 = float(np.percentile(c, 99))
+    if snap == "exact":
+        return p99, f"control_p99 (exact): threshold = p99(|control delta|) = {p99:.4f}"
+    if snap == "fine_grid":
+        t = snap_up(p99, fine_step)
+        return (
+            t,
+            f"control_p99 (fine grid, step {fine_step:g}): smallest multiple of"
+            f" {fine_step:g} >= p99(|control delta|) = {p99:.4f}",
+        )
     for t in sorted(thresholds):
         if t >= p99:
             return (

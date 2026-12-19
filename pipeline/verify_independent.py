@@ -107,7 +107,20 @@ def main(cfg_path: str) -> int:
 
     grid = sorted(cfg["thresholds"])
     p99 = float(np.nanpercentile(np.abs(control), 99))
-    t = cfg["primary_threshold"] if not isinstance(cfg["primary_threshold"], str) else min(x for x in grid if x >= p99)
+    snap = cfg.get("threshold_snap", "config_grid")
+    if not isinstance(cfg["primary_threshold"], str):
+        t = cfg["primary_threshold"]
+    elif snap == "exact":
+        t = p99
+    elif snap == "fine_grid":
+        # Kept apart from case_study.snap_up on purpose: count whole steps up to p99.
+        step = float(cfg.get("threshold_fine_step", 0.01))
+        k = 0
+        while round(k * step, 12) < p99 and not math.isclose(k * step, p99, rel_tol=0, abs_tol=1e-12):
+            k += 1
+        t = round(k * step, 12)
+    else:
+        t = min(x for x in grid if x >= p99)
 
     inc, dec = np.nan_to_num(delta) > t, np.nan_to_num(delta) < -t
     if cfg.get("exclude_water_from_change"):
@@ -134,7 +147,13 @@ def main(cfg_path: str) -> int:
     }
     rows, ok = [], True
     for k in mine:
-        same = math.isclose(mine[k], published[k], rel_tol=1e-6, abs_tol=1e-9)
+        abs_tol = 1e-9
+        if k == "threshold" and snap == "exact":
+            # The pipeline computes the index in float32, this script in float64. With the
+            # exact p99 that rounding shows up in the threshold itself (about 1e-7); the areas
+            # and control share computed at it are still compared at the normal tolerance.
+            abs_tol = 1e-6
+        same = math.isclose(mine[k], published[k], rel_tol=1e-6, abs_tol=abs_tol)
         ok &= same
         rows.append({"quantity": k, "independent": mine[k], "published": published[k], "match": same})
         print(f"{'OK ' if same else 'BAD'} {k:38} independent={mine[k]:<14.6g} published={published[k]:.6g}")

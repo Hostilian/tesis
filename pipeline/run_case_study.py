@@ -473,14 +473,29 @@ def cmd_run(args: argparse.Namespace) -> int:
         )
 
     threshold, threshold_reason = cs.resolve_threshold(
-        cfg.primary_threshold, cfg.thresholds, control
+        cfg.primary_threshold,
+        cfg.thresholds,
+        control,
+        snap=cfg.threshold_snap,
+        fine_step=cfg.threshold_fine_step,
     )
     if exclude_water and isinstance(cfg.primary_threshold, str):
         threshold_reason += (
             f"; control pixels that are SCL water on either control date excluded"
             f" ({control_water_px} px), as in the change flags"
         )
+    threshold_record: dict[str, Any] = {"value": threshold, "rule": threshold_reason}
+    if cfg.threshold_snap != "config_grid":
+        # Opt-in only, so outputs of configs that don't set it stay as they were.
+        threshold_record["snap"] = cfg.threshold_snap
+        if cfg.threshold_snap == "fine_grid":
+            threshold_record["fine_step"] = cfg.threshold_fine_step
     sens = cs.threshold_table(delta, control, cfg.thresholds)
+    # fine_grid / exact thresholds need not be on the config grid.
+    at_t = [r for r in sens if r["threshold"] == threshold] or cs.threshold_table(
+        delta, control, [threshold]
+    )
+    control_share_at_t = at_t[0]["control_flagged_share"]
     pix_area = grid.pixel_size**2
     min_px = max(1, int(np.ceil(cfg.min_patch_ha * 10_000 / pix_area)))
 
@@ -541,7 +556,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "abs_delta_control_p99_including_water": control_abs_p99_with_water,
             "control_water_excluded": exclude_water,
         },
-        "threshold": {"value": threshold, "rule": threshold_reason},
+        "threshold": threshold_record,
         "delta_centering": {
             "method": centering or "none",
             "raw_median_delta_main": raw_delta_median,
@@ -569,9 +584,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "water_pixels_flagged_before_exclusion": water_flagged,
             "water_excluded_from_change": exclude_water,
             "water_excluded_from_control_threshold": exclude_water,
-            "control_flagged_share_at_threshold": next(
-                r["control_flagged_share"] for r in sens if r["threshold"] == threshold
-            ),
+            "control_flagged_share_at_threshold": control_share_at_t,
         },
     }
 
@@ -754,7 +767,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                 "valid_scl_classes": {str(c): cs.SCL_LABELS[c] for c in cfg.valid_scl}
             },
             "index": cfg.index,
-            "threshold": {"value": threshold, "rule": threshold_reason},
+            "threshold": threshold_record,
             "min_patch": {"ha": cfg.min_patch_ha, "pixels": min_px, "connectivity": 8},
             "random_seed": None,
         },

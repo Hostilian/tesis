@@ -468,12 +468,24 @@ def compute_pair(
         raise ValueError(f"unknown center_delta {centering!r}")
     grid_used = list(threshold_grid)
     try:
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
     except ValueError as exc:
         if not fallback_grid:
             raise
         grid_used = list(fallback_grid)
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
         rule += f" (config grid failed: {exc}; used the robustness grid)"
     water = cs.water_either(before.scl, after.scl)
     return PairResult(
