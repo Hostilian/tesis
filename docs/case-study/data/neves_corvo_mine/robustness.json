@@ -2,7 +2,7 @@
   "schema": "tesis.case_study.robustness.v1",
   "data_status": "observation_derived_result",
   "case_id": "neves_corvo_mine",
-  "main_run_id": "neves_corvo_mine-20261130T194647Z",
+  "main_run_id": "neves_corvo_mine-20261219T232101Z",
   "reference": {
     "flag": "BSI increase (median-centred) in patches >= min_patch_ha",
     "reference_positive": "COS2025v1 mines and quarries (1.6.x); a land-use state, not a mapped change",
@@ -612,8 +612,94 @@
     "threshold": 0.05,
     "date_pair": "main_pair",
     "method": "Percentile bootstrap. Pixel level: square blocks of the 10 m grid (only blocks with at least one domain pixel) are drawn with replacement, as many as there are, and their tp/fp/fn counts summed. Polygon level: COS2025v1 polygons drawn with replacement.",
+    "point_estimate_note": "The estimate uses every pixel (or polygon) once, so it is the same for every block size by construction. Only units, ci_low/ci_high, ci_width and bootstrap_sd depend on the block size.",
+    "block_size_curve": [
+      {
+        "block_m": 250.0,
+        "block_px": 25,
+        "units": 775,
+        "precision_ci_width": 0.17084190880270755,
+        "precision_bootstrap_sd": 0.043542214659472785,
+        "recall_ci_width": 0.1139894361564352,
+        "recall_bootstrap_sd": 0.029436604342566702,
+        "f1_ci_width": 0.11332764085614949,
+        "f1_bootstrap_sd": 0.0294511174616032
+      },
+      {
+        "block_m": 500.0,
+        "block_px": 50,
+        "units": 208,
+        "precision_ci_width": 0.29098091592591485,
+        "precision_bootstrap_sd": 0.07313705420069139,
+        "recall_ci_width": 0.15103494712718113,
+        "recall_bootstrap_sd": 0.039853036300368905,
+        "f1_ci_width": 0.1757580522762497,
+        "f1_bootstrap_sd": 0.044995436988794206
+      },
+      {
+        "block_m": 1000.0,
+        "block_px": 100,
+        "units": 56,
+        "precision_ci_width": 0.4290435986600073,
+        "precision_bootstrap_sd": 0.1085120283997686,
+        "recall_ci_width": 0.22425194383680408,
+        "recall_bootstrap_sd": 0.054249821348928834,
+        "f1_ci_width": 0.26395957494520816,
+        "f1_bootstrap_sd": 0.06552563651665515
+      },
+      {
+        "block_m": 2000.0,
+        "block_px": 200,
+        "units": 16,
+        "precision_ci_width": 0.5761248334863416,
+        "precision_bootstrap_sd": 0.14647407905572424,
+        "recall_ci_width": 0.23134609431834907,
+        "recall_bootstrap_sd": 0.05874064614418765,
+        "f1_ci_width": 0.2994892930989594,
+        "f1_bootstrap_sd": 0.07488809072320744
+      }
+    ],
     "caveat": "Blocks and polygons are still spatially correlated with their neighbours, so the intervals are likely too narrow rather than too wide. They describe sampling variation over this AOI, not error in COS itself.",
     "results": {
+      "pixel, 250 m blocks": {
+        "units": 775,
+        "iterations": 1000,
+        "seed": 20261126,
+        "ci_level": 0.95,
+        "ci_method": "percentile",
+        "totals": {
+          "tp": 17299,
+          "fp": 15400,
+          "fn": 20186
+        },
+        "precision": {
+          "estimate": 0.5290375852472553,
+          "ci_low": 0.44235838928288784,
+          "ci_high": 0.6132002980855954,
+          "ci_width": 0.17084190880270755,
+          "bootstrap_sd": 0.043542214659472785,
+          "undefined_iterations": 0
+        },
+        "recall": {
+          "estimate": 0.46149126317193545,
+          "ci_low": 0.4046542468300014,
+          "ci_high": 0.5186436829864366,
+          "ci_width": 0.1139894361564352,
+          "bootstrap_sd": 0.029436604342566702,
+          "undefined_iterations": 0
+        },
+        "f1": {
+          "estimate": 0.4929613587142369,
+          "ci_low": 0.43300693644285343,
+          "ci_high": 0.5463345772990029,
+          "ci_width": 0.11332764085614949,
+          "bootstrap_sd": 0.0294511174616032,
+          "undefined_iterations": 0
+        },
+        "block_px": 25,
+        "block_m": 250.0,
+        "block_m_used": 250.0
+      },
       "pixel, 500 m blocks": {
         "units": 208,
         "iterations": 1000,
@@ -629,6 +715,7 @@
           "estimate": 0.5290375852472553,
           "ci_low": 0.36947171408709517,
           "ci_high": 0.66045263001301,
+          "ci_width": 0.29098091592591485,
           "bootstrap_sd": 0.07313705420069139,
           "undefined_iterations": 0
         },
@@ -636,6 +723,7 @@
           "estimate": 0.46149126317193545,
           "ci_low": 0.3861347859826719,
           "ci_high": 0.537169733109853,
+          "ci_width": 0.15103494712718113,
           "bootstrap_sd": 0.039853036300368905,
           "undefined_iterations": 0
         },
@@ -643,11 +731,13 @@
           "estimate": 0.4929613587142369,
           "ci_low": 0.3901078098453185,
           "ci_high": 0.5658658621215682,
+          "ci_width": 0.1757580522762497,
           "bootstrap_sd": 0.044995436988794206,
           "undefined_iterations": 0
         },
         "block_px": 50,
-        "block_m": 500.0
+        "block_m": 500.0,
+        "block_m_used": 500.0
       },
       "pixel, 1000 m blocks": {
         "units": 56,
@@ -664,6 +754,7 @@
           "estimate": 0.5290375852472553,
           "ci_low": 0.26927966933961245,
           "ci_high": 0.6983232679996197,
+          "ci_width": 0.4290435986600073,
           "bootstrap_sd": 0.1085120283997686,
           "undefined_iterations": 0
         },
@@ -671,6 +762,7 @@
           "estimate": 0.46149126317193545,
           "ci_low": 0.34954261012707316,
           "ci_high": 0.5737945539638772,
+          "ci_width": 0.22425194383680408,
           "bootstrap_sd": 0.054249821348928834,
           "undefined_iterations": 0
         },
@@ -678,11 +770,52 @@
           "estimate": 0.4929613587142369,
           "ci_low": 0.3253222583234122,
           "ci_high": 0.5892818332686204,
+          "ci_width": 0.26395957494520816,
           "bootstrap_sd": 0.06552563651665515,
           "undefined_iterations": 0
         },
         "block_px": 100,
-        "block_m": 1000.0
+        "block_m": 1000.0,
+        "block_m_used": 1000.0
+      },
+      "pixel, 2000 m blocks": {
+        "units": 16,
+        "iterations": 1000,
+        "seed": 20261126,
+        "ci_level": 0.95,
+        "ci_method": "percentile",
+        "totals": {
+          "tp": 17299,
+          "fp": 15400,
+          "fn": 20186
+        },
+        "precision": {
+          "estimate": 0.5290375852472553,
+          "ci_low": 0.1934054805425756,
+          "ci_high": 0.7695303140289171,
+          "ci_width": 0.5761248334863416,
+          "bootstrap_sd": 0.14647407905572424,
+          "undefined_iterations": 0
+        },
+        "recall": {
+          "estimate": 0.46149126317193545,
+          "ci_low": 0.4048162482220238,
+          "ci_high": 0.6361623425403728,
+          "ci_width": 0.23134609431834907,
+          "bootstrap_sd": 0.05874064614418765,
+          "undefined_iterations": 2
+        },
+        "f1": {
+          "estimate": 0.4929613587142369,
+          "ci_low": 0.2868464914211925,
+          "ci_high": 0.5863357845201519,
+          "ci_width": 0.2994892930989594,
+          "bootstrap_sd": 0.07488809072320744,
+          "undefined_iterations": 2
+        },
+        "block_px": 200,
+        "block_m": 2000.0,
+        "block_m_used": 2000.0
       }
     }
   },
@@ -851,7 +984,7 @@
     "threshold_matches_results_json": true,
     "increase_area_ha_matches_results_json": true,
     "local_delta_geotiff": {
-      "path": "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261130T194647Z/delta_bsi.tif",
+      "path": "pipeline/data/case_studies/neves_corvo_mine/neves_corvo_mine-20261219T232101Z/delta_bsi.tif",
       "found": true,
       "same_valid_mask": true,
       "max_abs_difference": 0.0
@@ -860,14 +993,14 @@
   },
   "manifest": {
     "command": "python pipeline/run_robustness.py pipeline/case_studies/neves_corvo_mine.json --alt-before S2B_29SNB_20180823_1_L2A --alt-after S2B_29SNB_20250826_0_L2A --alt-control-before S2A_29SNB_20250803_1_L2A --fine-grid 0.01 0.20 0.01",
-    "started_at": "2026-11-30T19:56:21Z",
-    "completed_at": "2026-11-30T20:12:02Z",
-    "runtime_seconds": 940.9,
+    "started_at": "2026-12-19T23:21:52Z",
+    "completed_at": "2026-12-19T23:22:21Z",
+    "runtime_seconds": 28.9,
     "random_seed": 20261126,
     "iterations": 1000,
     "code": {
-      "commit": "db94e0c41d23c9410fb6d94b365fa46e5d97a035",
-      "branch": "case-study/portugal-sentinel2",
+      "commit": "27dc23364b0ac6d3658d031031bcf1bbb7da5381",
+      "branch": "combined/t15-t18-t19-t22",
       "code_dirty": false,
       "code_paths_checked": [
         "pipeline/src/robustness.py",
@@ -880,7 +1013,7 @@
     },
     "environment": {
       "python": "3.12.5",
-      "platform": "Windows-11-10.0.22631-SP0",
+      "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
       "numpy": "2.2.2",
       "scipy": "1.15.3",
       "rasterio": "1.5.0",
@@ -895,7 +1028,7 @@
       "stac": {
         "url": "https://earth-search.aws.element84.com/v1",
         "collection": "sentinel-2-l2a",
-        "retrieved_at": "2026-11-30T19:56:29Z",
+        "retrieved_at": "2026-12-19T23:21:54Z",
         "items": [
           {
             "id": "S2A_29SNB_20180818_1_L2A",
@@ -959,23 +1092,23 @@
           "cos2018v4",
           "cos2025v1"
         ],
-        "retrieved_at": "2026-11-30T20:11:24Z",
+        "retrieved_at": "2026-12-19T23:22:07Z",
         "polygons_2018": 230,
         "polygons_2025": 231
       },
       "published_files_read": {
-        "docs/case-study/data/neves_corvo_mine/results.json": "38640298fa68932b64b036aadfdb954f1ba9befa5b995aea6ad7454f813be732",
-        "docs/case-study/data/neves_corvo_mine/manifest.json": "cc460c3a9f9db3ef85efc9496e5c45459de8eb8aae39ab55c8cfc18a6df3639e",
-        "docs/case-study/data/neves_corvo_mine/reference_cos.json": "f990b1045774142073611244bd377f56c618568f9407efbf54c8d19ca1bee244"
+        "docs/case-study/data/neves_corvo_mine/results.json": "fa8d2176720ad6284d475cfbd8c7b4cb3dccc1b71bbb768c0e28ab02f17ad067",
+        "docs/case-study/data/neves_corvo_mine/manifest.json": "a0422ef3f465e0fdf5cffe0e1bc1f881bb23b134c177f8855699d0e9bb4b8a3c",
+        "docs/case-study/data/neves_corvo_mine/reference_cos.json": "2a5f38c740aeadd6ed1858dc10904204bde4269fd6ba6599606c224ffece09ab"
       }
     },
     "outputs": {
       "docs/case-study/data/neves_corvo_mine/fig_threshold_curve.png": {
-        "sha256": "aafdbd3aef3428c8cbafd5707cb974240ee7ec90252d91b70fe383ed4c45ad4e",
+        "sha256": "c88958ce480f900b8f933634eefae68b105af2f1c212bbc11c7eb50b925036c0",
         "data_status": "observation_derived_result"
       },
       "docs/case-study/data/neves_corvo_mine/fig_bootstrap.png": {
-        "sha256": "38206569a48c948de5eed455a01f68ccc4edde87d8ca60f1ca216dd6836b93a1",
+        "sha256": "64d572dcca272f856bff83edc7668d445a9c19ab2a15f8af60bd1348fc8a27a5",
         "data_status": "observation_derived_result"
       }
     }
