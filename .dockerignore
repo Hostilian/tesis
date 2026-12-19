@@ -1,0 +1,17 @@
+# Keep the build context small and free of local state. .git stays in, so a
+# run inside the image can still record its commit.
+.venv/
+.venv-linux/
+venv/
+out/
+linux/wheels/
+pipeline/data/case_studies/
+pipeline/data/raw/
+pipeline/data/temp/
+node_modules/
+**/__pycache__/
+.pytest_cache/
+.env
+.env.*
+docs/thesis_audit/
+research_private/
