@@ -1,0 +1,142 @@
+name: Alentejo orchard run (frozen T45 model)
+
+# Long, unattended run of pipeline/regional/alentejo_run.py over every Sentinel-2 tile that covers
+# Alentejo NUTS II. Manual dispatch only. Each tile is its own job, so a failed tile can be re-run
+# alone, and a tile whose outputs already exist in the cache is skipped. Rasters go to workflow
+# artifacts (90 days); the small summary (JSON + Markdown) is committed back to the branch the
+# workflow runs on, never to main.
+on:
+  # A push to a claude/ branch that changes the regional code runs it without merging anything to main.
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'pipeline/regional/**'
+      - '.github/workflows/alentejo-orchard-run.yml'
+  workflow_dispatch:
+    inputs:
+      tiles:
+        description: 'Comma-separated MGRS tiles to run (empty = every complete tile in the plan)'
+        required: false
+        default: ''
+      split:
+        description: 'Sub-windows per tile side (memory control; 4 = 16 sub-windows)'
+        required: false
+        default: '4'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alentejo-orchard-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PIP_PKGS: >-
+    numpy==2.5.5 scipy==1.18.1 rasterio==1.5.2 shapely==2.2.0 pyproj==3.8.0
+    pystac-client==0.9.1 requests==2.34.2 lightgbm==4.7.0
+  OUT: regional-out
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: pip install $PIP_PKGS
+      - name: Plan tiles and scenes (no imagery read)
+        run: python -I pipeline/regional/alentejo_run.py plan "$OUT"
+      - id: m
+        name: Build the job matrix
+        env:
+          TILES: ${{ inputs.tiles }}
+        run: |
+          python -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          m = json.load(open(os.environ["OUT"] + "/matrix.json"))["tile"]
+          want = [t.strip() for t in os.environ.get("TILES", "").split(",") if t.strip()]
+          if want:
+              m = [t for t in m if t in want]
+          print("matrix=" + json.dumps({"tile": m}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: plan
+          path: ${{ env.OUT }}/*.json
+
+  tile:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: pip install $PIP_PKGS
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: plan
+          path: ${{ env.OUT }}
+      - name: Restore finished tile (resume)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ env.OUT }}/tiles/${{ matrix.tile }}
+          key: alentejo-tile-${{ matrix.tile }}-${{ hashFiles('pipeline/regional/**') }}
+      - name: Run tile ${{ matrix.tile }}
+        run: python -I -W ignore pipeline/regional/alentejo_run.py tile ${{ matrix.tile }} "$OUT" --split ${{ inputs.split || '4' }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tile-${{ matrix.tile }}
+          path: |
+            ${{ env.OUT }}/tiles/${{ matrix.tile }}/*.tif
+            ${{ env.OUT }}/tiles/${{ matrix.tile }}/done.json
+            ${{ env.OUT }}/tiles/${{ matrix.tile }}/blocks.json
+
+  aggregate:
+    needs: tile
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: pip install $PIP_PKGS
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: tile-*
+          path: ${{ env.OUT }}/tiles-dl
+      - name: Arrange tile outputs
+        run: |
+          mkdir -p "$OUT/tiles"
+          for d in "$OUT"/tiles-dl/tile-*; do t=$(basename "$d"); t=${t#tile-}; mkdir -p "$OUT/tiles/$t"; cp "$d"/done.json "$d"/blocks.json "$OUT/tiles/$t/"; done
+      - name: Aggregate
+        run: python -I pipeline/regional/alentejo_run.py aggregate "$OUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alentejo-summary
+          path: |
+            ${{ env.OUT }}/alentejo_summary.json
+            ${{ env.OUT }}/alentejo_summary.md
+      - name: Commit summary back to the branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          mkdir -p docs/regional
+          cp "$OUT"/alentejo_summary.json "$OUT"/alentejo_summary.md docs/regional/
+          for t in "$OUT"/tiles/*/; do cp "$t/done.json" "docs/regional/tile_$(basename "$t").json"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/regional/
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "regional: Alentejo orchard run summary (workflow run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}
