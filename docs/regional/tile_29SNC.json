@@ -1,0 +1,196 @@
+{
+ "tile": "29SNC",
+ "relative_orbit": "037",
+ "model_sha256": "e0aec65f645b9006d046130bf136233acb37c52d0d5e603f7e3823d9ac2939ad",
+ "layers": {
+  "ann2018": {
+   "id": "S2B_29SNC_20180813_0_L2A",
+   "date": "2018-08-13",
+   "cloud": 0.155166,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2019": {
+   "id": "S2A_29SNC_20190823_1_L2A",
+   "date": "2019-08-23",
+   "cloud": 0.00929,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2020": {
+   "id": "S2B_29SNC_20200822_1_L2A",
+   "date": "2020-08-22",
+   "cloud": 0.01992,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2021": {
+   "id": "S2B_29SNC_20210817_1_L2A",
+   "date": "2021-08-17",
+   "cloud": 0.0093,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2022": {
+   "id": "S2B_29SNC_20220822_0_L2A",
+   "date": "2022-08-22",
+   "cloud": 0.010919,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2023": {
+   "id": "S2B_29SNC_20230817_0_L2A",
+   "date": "2023-08-17",
+   "cloud": 0.00789,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2024": {
+   "id": "S2A_29SNC_20240816_0_L2A",
+   "date": "2024-08-16",
+   "cloud": 0.010577,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2025": {
+   "id": "S2A_29SNC_20250813_0_L2A",
+   "date": "2025-08-13",
+   "cloud": 0.095268,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2018": {
+   "id": "S2A_29SNC_20180818_1_L2A",
+   "date": "2018-08-18",
+   "cloud": 0.007409,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2025": {
+   "id": "S2C_29SNC_20250821_0_L2A",
+   "date": "2025-08-21",
+   "cloud": 0.006082,
+   "fallback_cloud_lt": 1.0
+  },
+  "may2025": {
+   "id": "S2C_29SNC_20250523_0_L2A",
+   "date": "2025-05-23",
+   "cloud": 0.011772,
+   "fallback_cloud_lt": 1.0
+  }
+ },
+ "px": {
+  "region_core": 74867321,
+  "D": 67355236,
+  "heldout": 66541813,
+  "cos_new_perm_D": 2838043,
+  "M1_D": 2722656,
+  "P2_D": 2826580
+ },
+ "cohorts": {
+  "M1": [
+   {
+    "year": 0,
+    "px": 787349,
+    "px_cos25perm": 407834,
+    "median_g2025": -0.016200000420212746
+   },
+   {
+    "year": 2019,
+    "px": 121555,
+    "px_cos25perm": 89946,
+    "median_g2025": 0.39980000257492065
+   },
+   {
+    "year": 2020,
+    "px": 306128,
+    "px_cos25perm": 236790,
+    "median_g2025": 0.3375999927520752
+   },
+   {
+    "year": 2021,
+    "px": 220343,
+    "px_cos25perm": 188957,
+    "median_g2025": 0.3111000061035156
+   },
+   {
+    "year": 2022,
+    "px": 207457,
+    "px_cos25perm": 181414,
+    "median_g2025": 0.2540999948978424
+   },
+   {
+    "year": 2023,
+    "px": 305642,
+    "px_cos25perm": 235663,
+    "median_g2025": 0.2249000072479248
+   },
+   {
+    "year": 2024,
+    "px": 582945,
+    "px_cos25perm": 456156,
+    "median_g2025": 0.16779999434947968
+   },
+   {
+    "year": 2025,
+    "px": 191237,
+    "px_cos25perm": 126903,
+    "median_g2025": 0.11569999903440475
+   }
+  ],
+  "P2": [
+   {
+    "year": 0,
+    "px": 469,
+    "px_cos25perm": 102,
+    "median_g2025": 0.07999999821186066
+   },
+   {
+    "year": 2019,
+    "px": 309525,
+    "px_cos25perm": 95107,
+    "median_g2025": 0.272599995136261
+   },
+   {
+    "year": 2020,
+    "px": 508384,
+    "px_cos25perm": 239611,
+    "median_g2025": 0.24729999899864197
+   },
+   {
+    "year": 2021,
+    "px": 276968,
+    "px_cos25perm": 189250,
+    "median_g2025": 0.30570000410079956
+   },
+   {
+    "year": 2022,
+    "px": 258982,
+    "px_cos25perm": 181522,
+    "median_g2025": 0.25600001215934753
+   },
+   {
+    "year": 2023,
+    "px": 493339,
+    "px_cos25perm": 237555,
+    "median_g2025": 0.19779999554157257
+   },
+   {
+    "year": 2024,
+    "px": 978563,
+    "px_cos25perm": 474894,
+    "median_g2025": 0.14429999887943268
+   },
+   {
+    "year": 2025,
+    "px": 350,
+    "px_cos25perm": 140,
+    "median_g2025": 0.11309999972581863
+   }
+  ]
+ },
+ "subwindows": 16,
+ "runtime_s": 1741.7,
+ "env": {
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rasterio": "1.5.2",
+  "pystac-client": "0.9.1",
+  "pyproj": "3.8.0",
+  "matplotlib": "not-installed",
+  "gdal": "3.12.2"
+ }
+}

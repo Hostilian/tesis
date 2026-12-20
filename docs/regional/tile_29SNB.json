@@ -1,0 +1,196 @@
+{
+ "tile": "29SNB",
+ "relative_orbit": "037",
+ "model_sha256": "e0aec65f645b9006d046130bf136233acb37c52d0d5e603f7e3823d9ac2939ad",
+ "layers": {
+  "ann2018": {
+   "id": "S2B_29SNB_20180813_0_L2A",
+   "date": "2018-08-13",
+   "cloud": 0.192269,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2019": {
+   "id": "S2B_29SNB_20190818_1_L2A",
+   "date": "2019-08-18",
+   "cloud": 0.866324,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2020": {
+   "id": "S2B_29SNB_20200822_1_L2A",
+   "date": "2020-08-22",
+   "cloud": 0.032568,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2021": {
+   "id": "S2B_29SNB_20210817_1_L2A",
+   "date": "2021-08-17",
+   "cloud": 0.010965,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2022": {
+   "id": "S2A_29SNB_20220817_0_L2A",
+   "date": "2022-08-17",
+   "cloud": 0.108911,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2023": {
+   "id": "S2B_29SNB_20230817_0_L2A",
+   "date": "2023-08-17",
+   "cloud": 0.323048,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2024": {
+   "id": "S2A_29SNB_20240816_0_L2A",
+   "date": "2024-08-16",
+   "cloud": 0.008414,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2025": {
+   "id": "S2A_29SNB_20250813_1_L2A",
+   "date": "2025-08-13",
+   "cloud": 0.017478,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2018": {
+   "id": "S2A_29SNB_20180818_1_L2A",
+   "date": "2018-08-18",
+   "cloud": 0.013464,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2025": {
+   "id": "S2C_29SNB_20250821_0_L2A",
+   "date": "2025-08-21",
+   "cloud": 0.006301,
+   "fallback_cloud_lt": 1.0
+  },
+  "may2025": {
+   "id": "S2C_29SNB_20250523_0_L2A",
+   "date": "2025-05-23",
+   "cloud": 0.02916,
+   "fallback_cloud_lt": 1.0
+  }
+ },
+ "px": {
+  "region_core": 50808508,
+  "D": 48236741,
+  "heldout": 47635162,
+  "cos_new_perm_D": 739181,
+  "M1_D": 1625976,
+  "P2_D": 2277975
+ },
+ "cohorts": {
+  "M1": [
+   {
+    "year": 0,
+    "px": 675340,
+    "px_cos25perm": 79963,
+    "median_g2025": -0.09709999710321426
+   },
+   {
+    "year": 2019,
+    "px": 145308,
+    "px_cos25perm": 27880,
+    "median_g2025": 0.33809998631477356
+   },
+   {
+    "year": 2020,
+    "px": 215589,
+    "px_cos25perm": 131585,
+    "median_g2025": 0.30250000953674316
+   },
+   {
+    "year": 2021,
+    "px": 124751,
+    "px_cos25perm": 96080,
+    "median_g2025": 0.28130000829696655
+   },
+   {
+    "year": 2022,
+    "px": 107980,
+    "px_cos25perm": 89607,
+    "median_g2025": 0.24950000643730164
+   },
+   {
+    "year": 2023,
+    "px": 127392,
+    "px_cos25perm": 77770,
+    "median_g2025": 0.22310000658035278
+   },
+   {
+    "year": 2024,
+    "px": 167963,
+    "px_cos25perm": 64414,
+    "median_g2025": 0.15320000052452087
+   },
+   {
+    "year": 2025,
+    "px": 61653,
+    "px_cos25perm": 20704,
+    "median_g2025": 0.10540000349283218
+   }
+  ],
+  "P2": [
+   {
+    "year": 0,
+    "px": 518,
+    "px_cos25perm": 13,
+    "median_g2025": 0.07999999821186066
+   },
+   {
+    "year": 2019,
+    "px": 419487,
+    "px_cos25perm": 29771,
+    "median_g2025": 0.23350000381469727
+   },
+   {
+    "year": 2020,
+    "px": 443692,
+    "px_cos25perm": 131955,
+    "median_g2025": 0.20630000531673431
+   },
+   {
+    "year": 2021,
+    "px": 177590,
+    "px_cos25perm": 96410,
+    "median_g2025": 0.25
+   },
+   {
+    "year": 2022,
+    "px": 142095,
+    "px_cos25perm": 90285,
+    "median_g2025": 0.22679999470710754
+   },
+   {
+    "year": 2023,
+    "px": 291966,
+    "px_cos25perm": 78147,
+    "median_g2025": 0.1615999937057495
+   },
+   {
+    "year": 2024,
+    "px": 802339,
+    "px_cos25perm": 70215,
+    "median_g2025": 0.12120000272989273
+   },
+   {
+    "year": 2025,
+    "px": 288,
+    "px_cos25perm": 33,
+    "median_g2025": 0.10289999842643738
+   }
+  ]
+ },
+ "subwindows": 16,
+ "runtime_s": 1964.7,
+ "env": {
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rasterio": "1.5.2",
+  "pystac-client": "0.9.1",
+  "pyproj": "3.8.0",
+  "matplotlib": "not-installed",
+  "gdal": "3.12.2"
+ }
+}

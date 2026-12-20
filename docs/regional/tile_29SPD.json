@@ -1,0 +1,196 @@
+{
+ "tile": "29SPD",
+ "relative_orbit": "037",
+ "model_sha256": "e0aec65f645b9006d046130bf136233acb37c52d0d5e603f7e3823d9ac2939ad",
+ "layers": {
+  "ann2018": {
+   "id": "S2A_29SPD_20180818_1_L2A",
+   "date": "2018-08-18",
+   "cloud": 0.000856,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2019": {
+   "id": "S2A_29SPD_20190823_1_L2A",
+   "date": "2019-08-23",
+   "cloud": 0.102342,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2020": {
+   "id": "S2B_29SPD_20200822_1_L2A",
+   "date": "2020-08-22",
+   "cloud": 0.000946,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2021": {
+   "id": "S2B_29SPD_20210817_1_L2A",
+   "date": "2021-08-17",
+   "cloud": 0.000982,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2022": {
+   "id": "S2A_29SPD_20220817_0_L2A",
+   "date": "2022-08-17",
+   "cloud": 0.347013,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2023": {
+   "id": "S2B_29SPD_20230817_0_L2A",
+   "date": "2023-08-17",
+   "cloud": 0.000415,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2024": {
+   "id": "S2A_29SPD_20240816_0_L2A",
+   "date": "2024-08-16",
+   "cloud": 0.000405,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2025": {
+   "id": "S2C_29SPD_20250821_0_L2A",
+   "date": "2025-08-21",
+   "cloud": 0.000398,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2018": {
+   "id": "S2A_29SPD_20180818_1_L2A",
+   "date": "2018-08-18",
+   "cloud": 0.000856,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2025": {
+   "id": "S2C_29SPD_20250821_0_L2A",
+   "date": "2025-08-21",
+   "cloud": 0.000398,
+   "fallback_cloud_lt": 1.0
+  },
+  "may2025": {
+   "id": "S2C_29SPD_20250523_0_L2A",
+   "date": "2025-05-23",
+   "cloud": 0.001131,
+   "fallback_cloud_lt": 1.0
+  }
+ },
+ "px": {
+  "region_core": 47904665,
+  "D": 41458878,
+  "heldout": 41458878,
+  "cos_new_perm_D": 577103,
+  "M1_D": 824694,
+  "P2_D": 1785405
+ },
+ "cohorts": {
+  "M1": [
+   {
+    "year": 0,
+    "px": 277424,
+    "px_cos25perm": 37205,
+    "median_g2025": -0.06499999761581421
+   },
+   {
+    "year": 2019,
+    "px": 75467,
+    "px_cos25perm": 17392,
+    "median_g2025": 0.3409000039100647
+   },
+   {
+    "year": 2020,
+    "px": 179683,
+    "px_cos25perm": 62030,
+    "median_g2025": 0.2883000075817108
+   },
+   {
+    "year": 2021,
+    "px": 38863,
+    "px_cos25perm": 19956,
+    "median_g2025": 0.25110000371932983
+   },
+   {
+    "year": 2022,
+    "px": 48793,
+    "px_cos25perm": 30981,
+    "median_g2025": 0.2442999929189682
+   },
+   {
+    "year": 2023,
+    "px": 75539,
+    "px_cos25perm": 36801,
+    "median_g2025": 0.21570000052452087
+   },
+   {
+    "year": 2024,
+    "px": 84062,
+    "px_cos25perm": 36512,
+    "median_g2025": 0.15839999914169312
+   },
+   {
+    "year": 2025,
+    "px": 44863,
+    "px_cos25perm": 26549,
+    "median_g2025": 0.12600000202655792
+   }
+  ],
+  "P2": [
+   {
+    "year": 0,
+    "px": 405,
+    "px_cos25perm": 7,
+    "median_g2025": 0.07999999821186066
+   },
+   {
+    "year": 2019,
+    "px": 175813,
+    "px_cos25perm": 18468,
+    "median_g2025": 0.26339998841285706
+   },
+   {
+    "year": 2020,
+    "px": 528799,
+    "px_cos25perm": 64474,
+    "median_g2025": 0.19110000133514404
+   },
+   {
+    "year": 2021,
+    "px": 78404,
+    "px_cos25perm": 20598,
+    "median_g2025": 0.2214999943971634
+   },
+   {
+    "year": 2022,
+    "px": 97294,
+    "px_cos25perm": 32686,
+    "median_g2025": 0.1964000016450882
+   },
+   {
+    "year": 2023,
+    "px": 333945,
+    "px_cos25perm": 41436,
+    "median_g2025": 0.1550000011920929
+   },
+   {
+    "year": 2024,
+    "px": 570406,
+    "px_cos25perm": 46136,
+    "median_g2025": 0.1257999986410141
+   },
+   {
+    "year": 2025,
+    "px": 339,
+    "px_cos25perm": 30,
+    "median_g2025": 0.10899999737739563
+   }
+  ]
+ },
+ "subwindows": 16,
+ "runtime_s": 1994.0,
+ "env": {
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rasterio": "1.5.2",
+  "pystac-client": "0.9.1",
+  "pyproj": "3.8.0",
+  "matplotlib": "not-installed",
+  "gdal": "3.12.2"
+ }
+}

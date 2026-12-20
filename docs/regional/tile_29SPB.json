@@ -1,0 +1,196 @@
+{
+ "tile": "29SPB",
+ "relative_orbit": "137",
+ "model_sha256": "e0aec65f645b9006d046130bf136233acb37c52d0d5e603f7e3823d9ac2939ad",
+ "layers": {
+  "ann2018": {
+   "id": "S2A_29SPB_20180805_1_L2A",
+   "date": "2018-08-05",
+   "cloud": 0.011926,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2019": {
+   "id": "S2B_29SPB_20190815_1_L2A",
+   "date": "2019-08-15",
+   "cloud": 0.003665,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2020": {
+   "id": "S2A_29SPB_20200814_1_L2A",
+   "date": "2020-08-14",
+   "cloud": 0.004209,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2021": {
+   "id": "S2A_29SPB_20210730_1_L2A",
+   "date": "2021-07-30",
+   "cloud": 0.009079,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2022": {
+   "id": "S2A_29SPB_20220814_0_L2A",
+   "date": "2022-08-14",
+   "cloud": 0.007909,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2023": {
+   "id": "S2B_29SPB_20230814_0_L2A",
+   "date": "2023-08-14",
+   "cloud": 0.005999,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2024": {
+   "id": "S2A_29SPB_20240803_0_L2A",
+   "date": "2024-08-03",
+   "cloud": 0.00482,
+   "fallback_cloud_lt": 1.0
+  },
+  "ann2025": {
+   "id": "S2B_29SPB_20250813_0_L2A",
+   "date": "2025-08-13",
+   "cloud": 0.004863,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2018": {
+   "id": "S2A_29SPB_20180825_1_L2A",
+   "date": "2018-08-25",
+   "cloud": 0.124374,
+   "fallback_cloud_lt": 1.0
+  },
+  "pub2025": {
+   "id": "S2A_29SPB_20250820_0_L2A",
+   "date": "2025-08-20",
+   "cloud": 0.003236,
+   "fallback_cloud_lt": 1.0
+  },
+  "may2025": {
+   "id": "S2B_29SPB_20250525_0_L2A",
+   "date": "2025-05-25",
+   "cloud": 0.076824,
+   "fallback_cloud_lt": 1.0
+  }
+ },
+ "px": {
+  "region_core": 19926659,
+  "D": 13508204,
+  "heldout": 13508204,
+  "cos_new_perm_D": 130318,
+  "M1_D": 252056,
+  "P2_D": 1663704
+ },
+ "cohorts": {
+  "M1": [
+   {
+    "year": 0,
+    "px": 96264,
+    "px_cos25perm": 16063,
+    "median_g2025": 0.04129999876022339
+   },
+   {
+    "year": 2019,
+    "px": 2961,
+    "px_cos25perm": 734,
+    "median_g2025": 0.2434999942779541
+   },
+   {
+    "year": 2020,
+    "px": 30630,
+    "px_cos25perm": 20267,
+    "median_g2025": 0.3508000075817108
+   },
+   {
+    "year": 2021,
+    "px": 22598,
+    "px_cos25perm": 17909,
+    "median_g2025": 0.27205002307891846
+   },
+   {
+    "year": 2022,
+    "px": 10093,
+    "px_cos25perm": 2910,
+    "median_g2025": 0.18160000443458557
+   },
+   {
+    "year": 2023,
+    "px": 211,
+    "px_cos25perm": 132,
+    "median_g2025": 0.301800012588501
+   },
+   {
+    "year": 2024,
+    "px": 58426,
+    "px_cos25perm": 8430,
+    "median_g2025": 0.1356000006198883
+   },
+   {
+    "year": 2025,
+    "px": 30873,
+    "px_cos25perm": 2834,
+    "median_g2025": 0.10249999910593033
+   }
+  ],
+  "P2": [
+   {
+    "year": 0,
+    "px": 506,
+    "px_cos25perm": 4,
+    "median_g2025": 0.07999999821186066
+   },
+   {
+    "year": 2019,
+    "px": 378054,
+    "px_cos25perm": 973,
+    "median_g2025": 0.18799999356269836
+   },
+   {
+    "year": 2020,
+    "px": 174570,
+    "px_cos25perm": 20326,
+    "median_g2025": 0.17579999566078186
+   },
+   {
+    "year": 2021,
+    "px": 56662,
+    "px_cos25perm": 18003,
+    "median_g2025": 0.18240000307559967
+   },
+   {
+    "year": 2022,
+    "px": 56183,
+    "px_cos25perm": 3064,
+    "median_g2025": 0.15080000460147858
+   },
+   {
+    "year": 2023,
+    "px": 558,
+    "px_cos25perm": 135,
+    "median_g2025": 0.3089500069618225
+   },
+   {
+    "year": 2024,
+    "px": 996514,
+    "px_cos25perm": 9827,
+    "median_g2025": 0.12139999866485596
+   },
+   {
+    "year": 2025,
+    "px": 657,
+    "px_cos25perm": 4,
+    "median_g2025": 0.10679999738931656
+   }
+  ]
+ },
+ "subwindows": 16,
+ "runtime_s": 1367.4,
+ "env": {
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rasterio": "1.5.2",
+  "pystac-client": "0.9.1",
+  "pyproj": "3.8.0",
+  "matplotlib": "not-installed",
+  "gdal": "3.12.2"
+ }
+}
