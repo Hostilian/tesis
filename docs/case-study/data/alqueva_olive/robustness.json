@@ -2,7 +2,7 @@
   "schema": "tesis.case_study.robustness.v1",
   "data_status": "observation_derived_result",
   "case_id": "alqueva_olive",
-  "main_run_id": "alqueva_olive-20261219T232036Z",
+  "main_run_id": "alqueva_olive-20261220T172120Z",
   "reference": {
     "flag": "NDVI increase in patches >= min_patch_ha",
     "reference_positive": "COS new permanent crop: not 2.2.x in COS2018v4, 2.2.x in COS2025v1",
@@ -972,7 +972,7 @@
     "threshold_matches_results_json": true,
     "increase_area_ha_matches_results_json": true,
     "local_delta_geotiff": {
-      "path": "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261219T232036Z/delta_ndvi.tif",
+      "path": "pipeline/data/case_studies/alqueva_olive/alqueva_olive-20261220T172120Z/delta_ndvi.tif",
       "found": true,
       "same_valid_mask": true,
       "max_abs_difference": 0.0
@@ -982,14 +982,14 @@
   },
   "manifest": {
     "command": "python pipeline/run_robustness.py pipeline/case_studies/alqueva_olive.json --alt-before S2B_29SNC_20180823_1_L2A --alt-after S2A_29SNC_20250823_0_L2A --alt-control-before S2A_29SNC_20250803_0_L2A",
-    "started_at": "2026-12-19T23:21:31Z",
-    "completed_at": "2026-12-19T23:21:52Z",
-    "runtime_seconds": 20.6,
+    "started_at": "2026-12-20T17:22:32Z",
+    "completed_at": "2026-12-20T17:22:56Z",
+    "runtime_seconds": 23.9,
     "random_seed": 20261126,
     "iterations": 1000,
     "code": {
-      "commit": "27dc23364b0ac6d3658d031031bcf1bbb7da5381",
-      "branch": "combined/t15-t18-t19-t22",
+      "commit": "30188be664462674fa0728375651c2a0e3cdd452",
+      "branch": "claude/project-thread-el8qav",
       "code_dirty": false,
       "code_paths_checked": [
         "pipeline/src/robustness.py",
@@ -1001,7 +1001,7 @@
       ]
     },
     "environment": {
-      "python": "3.12.5",
+      "python": "3.13.18",
       "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
       "numpy": "2.2.2",
       "scipy": "1.15.3",
@@ -1017,7 +1017,7 @@
       "stac": {
         "url": "https://earth-search.aws.element84.com/v1",
         "collection": "sentinel-2-l2a",
-        "retrieved_at": "2026-12-19T23:21:33Z",
+        "retrieved_at": "2026-12-20T17:22:33Z",
         "items": [
           {
             "id": "S2A_29SNC_20180818_1_L2A",
@@ -1081,14 +1081,14 @@
           "cos2018v4",
           "cos2025v1"
         ],
-        "retrieved_at": "2026-12-19T23:21:40Z",
+        "retrieved_at": "2026-12-20T17:22:41Z",
         "polygons_2018": 183,
         "polygons_2025": 193
       },
       "published_files_read": {
-        "docs/case-study/data/alqueva_olive/results.json": "bac99215e8c0fa0567d0cd88d5c889099964433fa11b4c882252b9d5d58ef519",
-        "docs/case-study/data/alqueva_olive/manifest.json": "44d3a99f4582f81c5a7ac24cd8c933bab76f7321f3deef091ecd1dd4e587128d",
-        "docs/case-study/data/alqueva_olive/reference_cos.json": "b35a4f2bd5335c427e67ab21d927f5bbb0336e527691d7de8fa106ebd626c910"
+        "docs/case-study/data/alqueva_olive/results.json": "1b4fc4ec78dc9ed0079103c388dd0d5d21776f6aeeade284250dc44db1cae466",
+        "docs/case-study/data/alqueva_olive/manifest.json": "13502355aeb6d7ffe5880bbda240216d7cbf66d3020d52cda2d263888e16e5f9",
+        "docs/case-study/data/alqueva_olive/reference_cos.json": "8f957e5597ccff80c60482a24a46aba7a5be88d4e73f191b2d341b1deb02f5d8"
       }
     },
     "outputs": {
