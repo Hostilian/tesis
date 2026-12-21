@@ -1,34 +1,34 @@
 [
  {
-  "key": "R201",
+  "bib_key": "R201",
   "title": "Remote Sensing and Image Interpretation",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R202",
+  "bib_key": "R202",
   "title": "Copernicus Data Space Ecosystem Portal",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R204",
+  "bib_key": "R204",
   "title": "Prithvi-100M Geospatial Foundation Model",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R205",
+  "bib_key": "R205",
   "title": "NASA Earthdata Search Portal",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R206",
+  "bib_key": "R206",
   "doi": "10.1109/ICDM.2008.17",
   "bib_title": "Isolation Forest",
   "crossref_title": "Isolation Forest",
@@ -38,7 +38,7 @@
   "status": "OK"
  },
  {
-  "key": "R207",
+  "bib_key": "R207",
   "doi": "10.1016/j.rse.2017.06.031",
   "bib_title": "Google Earth Engine: Planetary-scale geospatial analysis for everyone",
   "crossref_title": "Google Earth Engine: Planetary-scale geospatial analysis for everyone",
@@ -48,7 +48,7 @@
   "status": "OK"
  },
  {
-  "key": "R208",
+  "bib_key": "R208",
   "doi": "10.1016/j.rse.2009.01.007",
   "bib_title": "Summary of current radiometric calibration coefficients for Landsat MSS, TM, ETM+, and EO-1 ALI sensors",
   "crossref_title": "Summary of current radiometric calibration coefficients for Landsat MSS, TM, ETM+, and EO-1 ALI sensors",
@@ -58,21 +58,21 @@
   "status": "OK"
  },
  {
-  "key": "R212",
+  "bib_key": "R212",
   "title": "Introductory Digital Image Processing: A Remote Sensing Perspective",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R214",
+  "bib_key": "R214",
   "title": "Introduction to Remote Sensing",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R215",
+  "bib_key": "R215",
   "doi": "10.1016/0034-4257(79)90013-0",
   "bib_title": "Red and photographic infrared linear combinations for monitoring vegetation",
   "crossref_title": "Red and photographic infrared linear combinations for monitoring vegetation",
@@ -82,7 +82,7 @@
   "status": "OK"
  },
  {
-  "key": "R216",
+  "bib_key": "R216",
   "doi": "10.1080/01431169608948714",
   "bib_title": "The use of the Normalized Difference Water Index (NDWI) in lake water mapping",
   "status": "OK",
@@ -92,7 +92,7 @@
   "retried": 1
  },
  {
-  "key": "R217",
+  "bib_key": "R217",
   "doi": "10.1016/0034-4257(88)90106-X",
   "bib_title": "A Soil-Adjusted Vegetation Index (SAVI)",
   "crossref_title": "A soil-adjusted vegetation index (SAVI)",
@@ -102,21 +102,21 @@
   "status": "OK"
  },
  {
-  "key": "R219",
+  "bib_key": "R219",
   "title": "Monitoring vegetation systems in the Great Plains with ERTS",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R220",
+  "bib_key": "R220",
   "title": "Introduction to Microwave Remote Sensing",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R221",
+  "bib_key": "R221",
   "doi": "10.1109/MGRS.2013.2248301",
   "bib_title": "A tutorial on synthetic aperture radar",
   "status": "OK",
@@ -126,7 +126,7 @@
   "retried": 1
  },
  {
-  "key": "R225",
+  "bib_key": "R225",
   "doi": "10.3390/rs10081250",
   "bib_title": "Use of the SAR Shadowing Effect for Deforestation Detection with Sentinel-1 Time Series",
   "crossref_title": "Use of the SAR Shadowing Effect for Deforestation Detection with Sentinel-1 Time Series",
@@ -136,7 +136,7 @@
   "status": "OK"
  },
  {
-  "key": "R226",
+  "bib_key": "R226",
   "doi": "10.1257/jep.30.4.171",
   "bib_title": "The View from Above: Applications of Satellite Data in Economics",
   "crossref_title": "The View from Above: Applications of Satellite Data in Economics",
@@ -146,7 +146,7 @@
   "status": "OK"
  },
  {
-  "key": "R227",
+  "bib_key": "R227",
   "doi": "10.1257/aer.102.2.994",
   "bib_title": "Measuring Economic Growth from Outer Space",
   "crossref_title": "Measuring Economic Growth from Outer Space",
@@ -156,7 +156,7 @@
   "status": "OK"
  },
  {
-  "key": "R228",
+  "bib_key": "R228",
   "doi": "10.1080/014311697218485",
   "bib_title": "Relation between satellite observed visible-near infrared emissions, population, economic activity and electric power consumption",
   "status": "OK",
@@ -166,7 +166,7 @@
   "retried": 1
  },
  {
-  "key": "R229",
+  "bib_key": "R229",
   "doi": "10.1073/pnas.1017031108",
   "bib_title": "Using luminosity data as a proxy for economic statistics",
   "crossref_title": "Using luminosity data as a proxy for economic statistics",
@@ -176,7 +176,7 @@
   "status": "OK"
  },
  {
-  "key": "R230",
+  "bib_key": "R230",
   "doi": "10.7125/APAN.35.7",
   "bib_title": "Why VIIRS data are superior to DMSP for mapping nighttime lights",
   "status": "OK",
@@ -187,7 +187,7 @@
   "retried": 4
  },
  {
-  "key": "R233",
+  "bib_key": "R233",
   "doi": "10.1016/j.rse.2017.12.033",
   "bib_title": "Vessel detection and classification from spaceborne optical images: A literature survey",
   "status": "OK",
@@ -197,7 +197,7 @@
   "retried": 1
  },
  {
-  "key": "R235",
+  "bib_key": "R235",
   "doi": "10.1038/s41597-020-00624-w",
   "bib_title": "A global-scale data set of mining areas",
   "crossref_title": "A global-scale data set of mining areas",
@@ -207,7 +207,7 @@
   "status": "OK"
  },
  {
-  "key": "R238",
+  "bib_key": "R238",
   "doi": "10.1016/j.rse.2014.02.001",
   "bib_title": "Landsat-8: Science and product vision for terrestrial global change research",
   "crossref_title": "Landsat-8: Science and product vision for terrestrial global change research",
@@ -217,7 +217,7 @@
   "status": "OK"
  },
  {
-  "key": "R239",
+  "bib_key": "R239",
   "doi": "10.1145/1541880.1541882",
   "bib_title": "Anomaly detection: A survey",
   "status": "CHECK",
@@ -228,7 +228,7 @@
   "review": "DOI correct. Crossref title is \"Anomaly detection\" (subtitle \"A survey\" missing). Authors, journal, year match."
  },
  {
-  "key": "R240",
+  "bib_key": "R240",
   "doi": "10.1016/j.isprsjprs.2017.06.013",
   "bib_title": "Change detection using Landsat time series: A review of frequencies, preprocessing, algorithms, and applications",
   "crossref_title": "Change detection using landsat time series: A review of frequencies, preprocessing, algorithms, and applications",
@@ -238,7 +238,7 @@
   "status": "OK"
  },
  {
-  "key": "R242",
+  "bib_key": "R242",
   "doi": "10.1016/j.rse.2010.07.008",
   "bib_title": "Detecting trends in forest disturbance and recovery using yearly Landsat time series: 1. LandTrendr -- Temporal segmentation algorithms",
   "crossref_title": "Detecting trends in forest disturbance and recovery using yearly Landsat time series: 1. LandTrendr — Temporal segmentation algorithms",
@@ -248,7 +248,7 @@
   "status": "OK"
  },
  {
-  "key": "R243",
+  "bib_key": "R243",
   "doi": "10.1016/j.rse.2009.08.014",
   "bib_title": "Detecting trend and seasonal changes in satellite image time series",
   "crossref_title": "Detecting trend and seasonal changes in satellite image time series",
@@ -258,7 +258,7 @@
   "status": "OK"
  },
  {
-  "key": "R244",
+  "bib_key": "R244",
   "doi": "10.1145/335191.335388",
   "bib_title": "LOF: identifying density-based local outliers",
   "status": "MISMATCH",
@@ -269,7 +269,7 @@
   "review": "DOI correct. Crossref title is \"LOF\" (long title in the proceedings record). Authors, venue, year match."
  },
  {
-  "key": "R245",
+  "bib_key": "R245",
   "doi": "10.1080/01431161.2018.1433343",
   "bib_title": "Implementation of machine-learning classification in remote sensing: an applied review",
   "crossref_title": "Implementation of machine-learning classification in remote sensing: an applied review",
@@ -279,7 +279,7 @@
   "status": "OK"
  },
  {
-  "key": "R246",
+  "bib_key": "R246",
   "doi": "10.1162/089976601750264965",
   "bib_title": "Estimating the support of a high-dimensional distribution",
   "crossref_title": "Estimating the Support of a High-Dimensional Distribution",
@@ -289,7 +289,7 @@
   "status": "OK"
  },
  {
-  "key": "R247",
+  "bib_key": "R247",
   "doi": "10.1145/2133360.2133363",
   "bib_title": "Isolation-based anomaly detection",
   "crossref_title": "Isolation-Based Anomaly Detection",
@@ -299,28 +299,28 @@
   "status": "OK"
  },
  {
-  "key": "R248",
+  "bib_key": "R248",
   "title": "Foundation Models for Generalist Geospatial Artificial Intelligence",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R249",
+  "bib_key": "R249",
   "title": "OpenGIS Web Map Server Implementation Specification, version 1.3.0",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R250",
+  "bib_key": "R250",
   "title": "SpatioTemporal Asset Catalog API specification version 1.0.0",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R251",
+  "bib_key": "R251",
   "doi": "10.17487/RFC7946",
   "bib_title": "The GeoJSON Format",
   "status": "OK",
@@ -331,7 +331,7 @@
   "retried": 2
  },
  {
-  "key": "R252",
+  "bib_key": "R252",
   "doi": "10.4018/jdwm.2009070101",
   "bib_title": "A Survey of Extract--Transform--Load Technology",
   "crossref_title": "A Survey of Extract–Transform–Load Technology",
@@ -341,7 +341,7 @@
   "status": "OK"
  },
  {
-  "key": "R253",
+  "bib_key": "R253",
   "doi": "10.1016/j.compag.2020.105256",
   "bib_title": "Decision support systems for agriculture 4.0: Survey and challenges",
   "status": "OK",
@@ -352,35 +352,35 @@
   "retried": 2
  },
  {
-  "key": "R254",
+  "bib_key": "R254",
   "title": "ISO 19115-1:2014 Geographic Information -- Metadata",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R256",
+  "bib_key": "R256",
   "title": "Regulation (EU) 2021/696 of the European Space Programme",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R257",
+  "bib_key": "R257",
   "title": "Regulation (EU) 2016/679 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (General Data Protection Regulation)",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R258",
+  "bib_key": "R258",
   "title": "Bachelor Thesis Format Guidelines",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R262",
+  "bib_key": "R262",
   "doi": "10.1016/j.rse.2011.11.026",
   "bib_title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services",
   "crossref_title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services",
@@ -390,7 +390,7 @@
   "status": "OK"
  },
  {
-  "key": "R263",
+  "bib_key": "R263",
   "doi": "10.1016/j.rse.2014.02.015",
   "bib_title": "Good practices for estimating area and assessing accuracy of land change",
   "status": "OK",
@@ -400,7 +400,7 @@
   "retried": 1
  },
  {
-  "key": "R264",
+  "bib_key": "R264",
   "doi": "10.1016/j.landurbplan.2022.104429",
   "bib_title": "Drivers of irrigated olive grove expansion in Mediterranean landscapes and associated biodiversity impacts",
   "crossref_title": "Drivers of irrigated olive grove expansion in Mediterranean landscapes and associated biodiversity impacts",
@@ -410,7 +410,7 @@
   "status": "OK"
  },
  {
-  "key": "R265",
+  "bib_key": "R265",
   "doi": "10.1007/978-3-031-57956-1_28",
   "bib_title": "Pedoclimatic and Landscape Conditions of Olive Groves in Portugal and Alentejo",
   "status": "OK",
@@ -421,7 +421,7 @@
   "retried": 2
  },
  {
-  "key": "R266",
+  "bib_key": "R266",
   "doi": "10.3390/rs17243979",
   "bib_title": "Refining European Crop Mapping Classification Through the Integration of Permanent Crops: A Case Study in Rapidly Transitioning Irrigated Landscapes Induced by Dam Construction",
   "crossref_title": "Refining European Crop Mapping Classification Through the Integration of Permanent Crops: A Case Study in Rapidly Transitioning Irrigated Landscapes Induced by Dam Construction",
@@ -431,7 +431,7 @@
   "status": "OK"
  },
  {
-  "key": "R267",
+  "bib_key": "R267",
   "doi": "10.1016/j.compag.2025.110311",
   "bib_title": "Assessment of CNN-based methods for discrimination of olive planting systems with Sentinel-2 images",
   "crossref_title": "Assessment of CNN-based methods for discrimination of olive planting systems with Sentinel-2 images",
@@ -441,14 +441,14 @@
   "status": "OK"
  },
  {
-  "key": "R268",
+  "bib_key": "R268",
   "title": "Especificações técnicas da Série 2 da Carta de Uso e Ocupação do Solo (COS) de Portugal Continental",
   "doi": null,
   "status": "no DOI",
   "review": "No DOI; not checkable by check_dois.py."
  },
  {
-  "key": "R269",
+  "bib_key": "R269",
   "doi": "10.5194/isprs-archives-XLIII-B3-2020-83-2020",
   "bib_title": "Exploring Sentinel-2 for Land Cover and Crop Mapping in Portugal",
   "crossref_title": "EXPLORING SENTINEL-2 FOR LAND COVER AND CROP MAPPING IN PORTUGAL",
