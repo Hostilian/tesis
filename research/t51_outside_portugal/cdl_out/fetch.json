@@ -1,0 +1,108 @@
+{
+ "years": {
+  "2017": {
+   "bounds_5070": [
+    -2266128.618215916,
+    1568037.7752554985,
+    -1958056.9297306126,
+    1935400.7952714772
+   ],
+   "source": "CropScape GetCDLFile",
+   "url": "https://nassgeodata.gmu.edu/webservice/nass_data_cache/CDL_2017_clip_20261220210456_1697885084.tif",
+   "region_sha256": "7c415c79cbc73fc6a577e6409cd79e794ff1205b305874daeb91c0b9ac2fde92",
+   "shape": [
+    12246,
+    10270
+   ],
+   "transform": [
+    30.0,
+    0.0,
+    -2266155.0,
+    0.0,
+    -30.0,
+    1935405.0
+   ],
+   "crs": "EPSG:5070"
+  },
+  "2018": {
+   "bounds_5070": [
+    -2266128.618215916,
+    1568037.7752554985,
+    -1958056.9297306126,
+    1935400.7952714772
+   ],
+   "source": "CropScape GetCDLFile",
+   "url": "https://nassgeodata.gmu.edu/webservice/nass_data_cache/CDL_2018_clip_20261220210540_887964834.tif",
+   "region_sha256": "5826427881592b941f8e8cb86070617d500d85eb2d4cd45ee82619bb46a44c16",
+   "shape": [
+    12246,
+    10270
+   ],
+   "transform": [
+    30.0,
+    0.0,
+    -2266155.0,
+    0.0,
+    -30.0,
+    1935405.0
+   ],
+   "crs": "EPSG:5070"
+  },
+  "2024": {
+   "bounds_5070": [
+    -2266128.618215916,
+    1568037.7752554985,
+    -1958056.9297306126,
+    1935400.7952714772
+   ],
+   "source": "CropScape GetCDLFile",
+   "url": "https://nassgeodata.gmu.edu/webservice/nass_data_cache/CDL_2024_clip_20261220210709_98413801.tif",
+   "region_sha256": "a7c572a1efceb79506fc48a0e47a938a20f4d22c0a71533b9864eb642c5d5d01",
+   "shape": [
+    12246,
+    10270
+   ],
+   "transform": [
+    30.0,
+    0.0,
+    -2266155.0,
+    0.0,
+    -30.0,
+    1935405.0
+   ],
+   "crs": "EPSG:5070"
+  },
+  "2025": {
+   "bounds_5070": [
+    -2266128.618215916,
+    1568037.7752554985,
+    -1958056.9297306126,
+    1935400.7952714772
+   ],
+   "source": "CropScape GetCDLFile",
+   "url": "https://nassgeodata.gmu.edu/webservice/nass_data_cache/CDL_2025_clip_20261220210727_1498105499.tif",
+   "region_sha256": "4b7452fcb241702c644f70e9f397e38cc764c8b5fec977eb398c70ae49e56056",
+   "shape": [
+    12246,
+    10270
+   ],
+   "transform": [
+    30.0,
+    0.0,
+    -2266155.0,
+    0.0,
+    -30.0,
+    1935405.0
+   ],
+   "crs": "EPSG:5070"
+  }
+ },
+ "rule": "T51_rule.md sha256 9ef79e60ad8c663b7862dc2b7bc463e7e0871eea875295baf4fa01ea74ca0257",
+ "target_year": 2025,
+ "n_eligible": 200,
+ "runtime_s": 272,
+ "versions": {
+  "numpy": "2.3.5",
+  "rasterio": "1.4.3"
+ }
+}
