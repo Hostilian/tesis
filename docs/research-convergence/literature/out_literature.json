@@ -1,0 +1,1450 @@
+[
+ {
+  "key": "Castaldi2019evaluating",
+  "doi": "10.1016/j.isprsjprs.2018.11.026",
+  "bib_title": "Evaluating the capability of the Sentinel 2 data for soil organic carbon prediction in croplands",
+  "status": "OK",
+  "crossref_title": "Evaluating the capability of the Sentinel 2 data for soil organic carbon prediction in croplands",
+  "similarity": 1.0,
+  "crossref_year": 2019,
+  "retried": 1
+ },
+ {
+  "key": "Broeg2024spatiotemporal",
+  "doi": "10.1111/gcb.17608",
+  "bib_title": "Spatiotemporal Monitoring of Cropland Soil Organic Carbon Changes From Space",
+  "status": "OK",
+  "crossref_title": "Spatiotemporal Monitoring of Cropland Soil Organic Carbon Changes From Space",
+  "similarity": 1.0,
+  "crossref_year": 2024,
+  "retried": 1
+ },
+ {
+  "key": "McBratney2003digital",
+  "doi": "10.1016/s0016-7061(03)00223-4",
+  "bib_title": "On digital soil mapping",
+  "status": "OK",
+  "crossref_title": "On digital soil mapping",
+  "similarity": 1.0,
+  "crossref_year": 2003,
+  "retried": 1
+ },
+ {
+  "key": "Wadoux2021spatial",
+  "doi": "10.1016/j.ecolmodel.2021.109692",
+  "bib_title": "Spatial cross-validation is not the right way to evaluate map accuracy",
+  "status": "OK",
+  "crossref_title": "Spatial cross-validation is not the right way to evaluate map accuracy",
+  "similarity": 1.0,
+  "crossref_year": 2021,
+  "retried": 1
+ },
+ {
+  "key": "Farzamian2025predicting",
+  "doi": "10.3390/rs17162877",
+  "bib_title": "Predicting Soil Organic Carbon from Sentinel-2 Imagery and Regional Calibration Approach in Salt-Affected Agricultural Lands: Feasibility and Influence of Soil Properties",
+  "crossref_title": "Predicting Soil Organic Carbon from Sentinel-2 Imagery and Regional Calibration Approach in Salt-Affected Agricultural Lands: Feasibility and Influence of Soil Properties",
+  "similarity": 1.0,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Vaudour2019sentinel",
+  "doi": "10.1016/j.rse.2019.01.006",
+  "bib_title": "Sentinel-2 image capacities to predict common topsoil properties of temperate and Mediterranean agroecosystems",
+  "crossref_title": "Sentinel-2 image capacities to predict common topsoil properties of temperate and Mediterranean agroecosystems",
+  "similarity": 1.0,
+  "bib_year": "2019",
+  "crossref_year": 2019,
+  "status": "OK"
+ },
+ {
+  "key": "Dvorakova2020soil",
+  "doi": "10.3390/rs12121913",
+  "bib_title": "Soil Organic Carbon Mapping from Remote Sensing: The Effect of Crop Residues",
+  "crossref_title": "Soil Organic Carbon Mapping from Remote Sensing: The Effect of Crop Residues",
+  "similarity": 1.0,
+  "bib_year": "2020",
+  "crossref_year": 2020,
+  "status": "OK"
+ },
+ {
+  "key": "Idrees2026comparative",
+  "doi": "10.1111/sum.70310",
+  "bib_title": "A Comparative Study of EO Data Fusion and Satellite Embeddings for Soil Organic Carbon Estimation in Mainland Portugal",
+  "crossref_title": "A Comparative Study of\n                    <scp>EO</scp>\n                    Data Fusion and Satellite Embeddings for Soil Organic Carbon Estimation in Mainland Portugal",
+  "similarity": 0.82,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Dematte2018geospatial",
+  "doi": "10.1016/j.rse.2018.04.047",
+  "bib_title": "Geospatial Soil Sensing System (GEOS3): A powerful data mining procedure to retrieve soil spectral reflectance from satellite images",
+  "crossref_title": "Geospatial Soil Sensing System (GEOS3): A powerful data mining procedure to retrieve soil spectral reflectance from satellite images",
+  "similarity": 1.0,
+  "bib_year": "2018",
+  "crossref_year": 2018,
+  "status": "OK"
+ },
+ {
+  "key": "ViscarraRossel2016global",
+  "doi": "10.1016/j.earscirev.2016.01.012",
+  "bib_title": "A global spectral library to characterize the world's soil",
+  "crossref_title": "A global spectral library to characterize the world's soil",
+  "similarity": 1.0,
+  "bib_year": "2016",
+  "crossref_year": 2016,
+  "status": "OK"
+ },
+ {
+  "key": "Gholizadeh2018soil",
+  "doi": "10.1016/j.rse.2018.09.015",
+  "bib_title": "Soil organic carbon and texture retrieving and mapping using proximal, airborne and Sentinel-2 spectral imaging",
+  "crossref_title": "Soil organic carbon and texture retrieving and mapping using proximal, airborne and Sentinel-2 spectral imaging",
+  "similarity": 1.0,
+  "bib_year": "2018",
+  "crossref_year": 2018,
+  "status": "OK"
+ },
+ {
+  "key": "Wetterlind2025influence",
+  "doi": "10.1111/ejss.70054",
+  "bib_title": "Influence of Soil Texture on the Estimation of Soil Organic Carbon From Sentinel‐2 Temporal Mosaics at 34 European Sites",
+  "crossref_title": "Influence of Soil Texture on the Estimation of Soil Organic Carbon From Sentinel‐2 Temporal Mosaics at 34 European Sites",
+  "similarity": 0.98,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Ploton2020spatial",
+  "doi": "10.1038/s41467-020-18321-y",
+  "bib_title": "Spatial validation reveals poor predictive performance of large-scale ecological mapping models",
+  "crossref_title": "Spatial validation reveals poor predictive performance of large-scale ecological mapping models",
+  "similarity": 1.0,
+  "bib_year": "2020",
+  "crossref_year": 2020,
+  "status": "OK"
+ },
+ {
+  "key": "vanWesemael2024european",
+  "doi": "10.1016/j.geoderma.2024.117113",
+  "bib_title": "A European soil organic carbon monitoring system leveraging Sentinel 2 imagery and the LUCAS soil data base",
+  "crossref_title": "A European soil organic carbon monitoring system leveraging Sentinel 2 imagery and the LUCAS soil data base",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Moussaid2026artificial",
+  "doi": "10.1186/s13717-026-00769-3",
+  "bib_title": "Artificial intelligence for soil organic carbon prediction, mapping, and monitoring: a systematic review of methods, validation, and interpretability",
+  "crossref_title": "Artificial intelligence for soil organic carbon prediction, mapping, and monitoring: a systematic review of methods, validation, and interpretability",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "BenDor2009imaging",
+  "doi": "10.1016/j.rse.2008.09.019",
+  "bib_title": "Using Imaging Spectroscopy to study soil properties",
+  "crossref_title": "Using Imaging Spectroscopy to study soil properties",
+  "similarity": 1.0,
+  "bib_year": "2009",
+  "crossref_year": 2009,
+  "status": "OK"
+ },
+ {
+  "key": "Poggio2021soilgrids",
+  "doi": "10.5194/soil-7-217-2021",
+  "bib_title": "SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty",
+  "crossref_title": "SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Diek2017barest",
+  "doi": "10.3390/rs9121245",
+  "bib_title": "Barest Pixel Composite for Agricultural Areas Using Landsat Time Series",
+  "status": "OK",
+  "crossref_title": "Barest Pixel Composite for Agricultural Areas Using Landsat Time Series",
+  "similarity": 1.0,
+  "crossref_year": 2017,
+  "retried": 1
+ },
+ {
+  "key": "Orgiazzi2017lucas",
+  "doi": "10.1111/ejss.12499",
+  "bib_title": "LUCAS Soil, the largest expandable soil dataset for Europe: a review",
+  "crossref_title": "LUCAS Soil, the largest expandable soil dataset for Europe: a review",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Wadoux2020machine",
+  "doi": "10.1016/j.earscirev.2020.103359",
+  "bib_title": "Machine learning for digital soil mapping: Applications, challenges and suggested solutions",
+  "crossref_title": "Machine learning for digital soil mapping: Applications, challenges and suggested solutions",
+  "similarity": 1.0,
+  "bib_year": "2020",
+  "crossref_year": 2020,
+  "status": "OK"
+ },
+ {
+  "key": "Lobell2002moisture",
+  "doi": "10.2136/sssaj2002.7220",
+  "bib_title": "Moisture Effects on Soil Reflectance",
+  "crossref_title": "Moisture Effects on Soil Reflectance",
+  "similarity": 1.0,
+  "bib_year": "2002",
+  "crossref_year": 2002,
+  "status": "OK"
+ },
+ {
+  "key": "Rogge2018building",
+  "doi": "10.1016/j.rse.2017.11.004",
+  "bib_title": "Building an exposed soil composite processor (SCMaP) for mapping spatial and temporal characteristics of soils with Landsat imagery (1984–2014)",
+  "crossref_title": "Building an exposed soil composite processor (SCMaP) for mapping spatial and temporal characteristics of soils with Landsat imagery (1984–2014)",
+  "similarity": 1.0,
+  "bib_year": "2018",
+  "crossref_year": 2018,
+  "status": "OK"
+ },
+ {
+  "key": "Meyer2021predicting",
+  "doi": "10.1111/2041-210x.13650",
+  "bib_title": "Predicting into unknown space? Estimating the area of applicability of spatial prediction models",
+  "crossref_title": "Predicting into unknown space? Estimating the area of applicability of spatial prediction models",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Hengl2017soilgrids250m",
+  "doi": "10.1371/journal.pone.0169748",
+  "bib_title": "SoilGrids250m: Global gridded soil information based on machine learning",
+  "crossref_title": "SoilGrids250m: Global gridded soil information based on machine learning",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Wang2024monitoring",
+  "doi": "10.17660/actahortic.2024.1395.20",
+  "bib_title": "Monitoring leaf nitrogen in almond orchards using airborne hyperspectral and Sentinel-2 imagery",
+  "crossref_title": "Monitoring leaf nitrogen in almond orchards using airborne hyperspectral and Sentinel-2 imagery",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Wang2022evaluating",
+  "doi": "10.1016/j.rse.2022.113141",
+  "bib_title": "Evaluating the role of solar-induced fluorescence (SIF) and plant physiological traits for leaf nitrogen assessment in almond using airborne hyperspectral imagery",
+  "crossref_title": "Evaluating the role of solar-induced fluorescence (SIF) and plant physiological traits for leaf nitrogen assessment in almond using airborne hyperspectral imagery",
+  "similarity": 1.0,
+  "bib_year": "2022",
+  "crossref_year": 2022,
+  "status": "OK"
+ },
+ {
+  "key": "Mohammed2019remote",
+  "doi": "10.1016/j.rse.2019.04.030",
+  "bib_title": "Remote sensing of solar-induced chlorophyll fluorescence (SIF) in vegetation: 50 years of progress",
+  "crossref_title": "Remote sensing of solar-induced chlorophyll fluorescence (SIF) in vegetation: 50 years of progress",
+  "similarity": 0.99,
+  "bib_year": "2019",
+  "crossref_year": 2019,
+  "status": "OK"
+ },
+ {
+  "key": "Weiss2020remote",
+  "doi": "10.1016/j.rse.2019.111402",
+  "bib_title": "Remote sensing for agricultural applications: A meta-review",
+  "crossref_title": "Remote sensing for agricultural applications: A meta-review",
+  "similarity": 1.0,
+  "bib_year": "2020",
+  "crossref_year": 2020,
+  "status": "OK"
+ },
+ {
+  "key": "Feret2017prospect",
+  "doi": "10.1016/j.rse.2017.03.004",
+  "bib_title": "PROSPECT-D: Towards modeling leaf optical properties through a complete lifecycle",
+  "crossref_title": "PROSPECT-D: Towards modeling leaf optical properties through a complete lifecycle",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Li2025nitrogen",
+  "doi": "10.3389/fpls.2025.1613487",
+  "bib_title": "Nitrogen content estimation of apple trees based on simulated satellite remote sensing data",
+  "crossref_title": "Nitrogen content estimation of apple trees based on simulated satellite remote sensing data",
+  "similarity": 1.0,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Frampton2013evaluating",
+  "doi": "10.1016/j.isprsjprs.2013.04.007",
+  "bib_title": "Evaluating the capabilities of Sentinel-2 for quantitative estimation of biophysical variables in vegetation",
+  "crossref_title": "Evaluating the capabilities of Sentinel-2 for quantitative estimation of biophysical variables in vegetation",
+  "similarity": 1.0,
+  "bib_year": "2013",
+  "crossref_year": 2013,
+  "status": "OK"
+ },
+ {
+  "key": "Camino2018improved",
+  "doi": "10.1016/j.jag.2018.04.013",
+  "bib_title": "Improved nitrogen retrievals with airborne-derived fluorescence and plant traits quantified from VNIR-SWIR hyperspectral imagery in the context of precision agriculture",
+  "status": "OK",
+  "crossref_title": "Improved nitrogen retrievals with airborne-derived fluorescence and plant traits quantified from VNIR-SWIR hyperspectral imagery in the context of precision agriculture",
+  "similarity": 1.0,
+  "crossref_year": 2018,
+  "retried": 1
+ },
+ {
+  "key": "Woldenberg2025bridging",
+  "doi": "10.1016/j.atech.2025.101355",
+  "bib_title": "Bridging the gap between leaf and canopy nitrogen content in almond orchard with UAV-based sensor fusion",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "Bridging the gap between leaf and canopy nitrogen content in almond orchard with UAV-based sensor fusion",
+  "similarity": 1.0,
+  "crossref_year": 2025,
+  "retried": 3
+ },
+ {
+  "key": "Chakraborty2025integrating",
+  "doi": "10.1016/j.compag.2025.110195",
+  "bib_title": "Integrating hyperspectral radiative transfer modeling and Machine learning for enhanced nitrogen sensing in almond leaves",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "Integrating hyperspectral radiative transfer modeling and Machine learning for enhanced nitrogen sensing in almond leaves",
+  "similarity": 1.0,
+  "crossref_year": 2025,
+  "retried": 2
+ },
+ {
+  "key": "Gitelson2003relationships",
+  "doi": "10.1078/0176-1617-00887",
+  "bib_title": "Relationships between leaf chlorophyll content and spectral reflectance and algorithms for non-destructive chlorophyll assessment in higher plant leaves",
+  "crossref_title": "Relationships between leaf chlorophyll content and spectral reflectance and algorithms for non-destructive chlorophyll assessment in higher plant leaves",
+  "similarity": 1.0,
+  "bib_year": "2003",
+  "crossref_year": 2003,
+  "status": "OK"
+ },
+ {
+  "key": "Oswald20243d",
+  "doi": "10.1007/s11119-024-10207-z",
+  "bib_title": "3D radiative transfer modeling of almond canopy for nitrogen estimation by hyperspectral imaging",
+  "crossref_title": "3D radiative transfer modeling of almond canopy for nitrogen estimation by hyperspectral imaging",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Wang2024assessing",
+  "doi": "10.1007/s11119-024-10198-x",
+  "bib_title": "Assessing plant traits derived from Sentinel-2 to characterize leaf nitrogen variability in almond orchards: modeling and validation with airborne hyperspectral imagery",
+  "crossref_title": "Assessing plant traits derived from Sentinel-2 to characterize leaf nitrogen variability in almond orchards: modeling and validation with airborne hyperspectral imagery",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Feret2021prospect",
+  "doi": "10.1016/j.rse.2020.112173",
+  "bib_title": "PROSPECT-PRO for estimating content of nitrogen-containing leaf proteins and other carbon-based constituents",
+  "crossref_title": "PROSPECT-PRO for estimating content of nitrogen-containing leaf proteins and other carbon-based constituents",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Clevers2013remote",
+  "doi": "10.1016/j.jag.2012.10.008",
+  "bib_title": "Remote estimation of crop and grass chlorophyll and nitrogen content using red-edge bands on Sentinel-2 and -3",
+  "crossref_title": "Remote estimation of crop and grass chlorophyll and nitrogen content using red-edge bands on Sentinel-2 and -3",
+  "similarity": 1.0,
+  "bib_year": "2013",
+  "crossref_year": 2013,
+  "status": "OK"
+ },
+ {
+  "key": "Berger2020crop",
+  "doi": "10.1016/j.rse.2020.111758",
+  "bib_title": "Crop nitrogen monitoring: Recent progress and principal developments in the context of imaging spectroscopy missions",
+  "crossref_title": "Crop nitrogen monitoring: Recent progress and principal developments in the context of imaging spectroscopy missions",
+  "similarity": 1.0,
+  "bib_year": "2020",
+  "crossref_year": 2020,
+  "status": "OK"
+ },
+ {
+  "key": "Verrelst2015optical",
+  "doi": "10.1016/j.isprsjprs.2015.05.005",
+  "bib_title": "Optical remote sensing and the retrieval of terrestrial vegetation bio-geophysical properties – A review",
+  "crossref_title": "Optical remote sensing and the retrieval of terrestrial vegetation bio-geophysical properties – A review",
+  "similarity": 1.0,
+  "bib_year": "2015",
+  "crossref_year": 2015,
+  "status": "OK"
+ },
+ {
+  "key": "BlancoAlvarez2026machine",
+  "doi": "10.1016/j.eswa.2025.130517",
+  "bib_title": "Machine learning for non-destructive nutrient diagnosis in citrus: comparing spectral analysis and hyperspectral imaging with CNNs",
+  "crossref_title": "Machine learning for non-destructive nutrient diagnosis in citrus: comparing spectral analysis and hyperspectral imaging with CNNs",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Aybar2024sen2naip",
+  "doi": "10.1038/s41597-024-04214-y",
+  "bib_title": "SEN2NAIP: A large-scale dataset for Sentinel-2 Image Super-Resolution",
+  "crossref_title": "SEN2NAIP: A large-scale dataset for Sentinel-2 Image Super-Resolution",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Dong2016image",
+  "doi": "10.1109/tpami.2015.2439281",
+  "bib_title": "Image Super-Resolution Using Deep Convolutional Networks",
+  "crossref_title": "Image Super-Resolution Using Deep Convolutional Networks",
+  "similarity": 1.0,
+  "bib_year": "2016",
+  "crossref_year": 2016,
+  "status": "OK"
+ },
+ {
+  "key": "Zhang2018unreasonable",
+  "doi": "10.1109/cvpr.2018.00068",
+  "bib_title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric",
+  "status": "OK",
+  "crossref_title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric",
+  "similarity": 1.0,
+  "crossref_year": 2018,
+  "retried": 1
+ },
+ {
+  "key": "Wang2019esrgan",
+  "doi": "10.1007/978-3-030-11021-5_5",
+  "bib_title": "ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks",
+  "similarity": 1.0,
+  "crossref_year": 2019,
+  "retried": 2
+ },
+ {
+  "key": "Lim2017enhanced",
+  "doi": "10.1109/cvprw.2017.151",
+  "bib_title": "Enhanced Deep Residual Networks for Single Image Super-Resolution",
+  "crossref_title": "Enhanced Deep Residual Networks for Single Image Super-Resolution",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Liang2021swinir",
+  "doi": "10.1109/iccvw54120.2021.00210",
+  "bib_title": "SwinIR: Image Restoration Using Swin Transformer",
+  "crossref_title": "SwinIR: Image Restoration Using Swin Transformer",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Blau2018perception",
+  "doi": "10.1109/cvpr.2018.00652",
+  "bib_title": "The Perception-Distortion Tradeoff",
+  "crossref_title": "The Perception-Distortion Tradeoff",
+  "similarity": 1.0,
+  "bib_year": "2018",
+  "crossref_year": 2018,
+  "status": "OK"
+ },
+ {
+  "key": "Aybar2026radiometrically",
+  "doi": "10.1016/j.rse.2025.115222",
+  "bib_title": "A radiometrically and spatially consistent super-resolution framework for Sentinel-2",
+  "crossref_title": "A radiometrically and spatially consistent super-resolution framework for Sentinel-2",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Brodu2017super",
+  "doi": "10.1109/tgrs.2017.2694881",
+  "bib_title": "Super-Resolving Multiresolution Images With Band-Independent Geometry of Multispectral Pixels",
+  "crossref_title": "Super-Resolving Multiresolution Images With Band-Independent Geometry of Multispectral Pixels",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Saharia2022image",
+  "doi": "10.1109/tpami.2022.3204461",
+  "bib_title": "Image Super-Resolution Via Iterative Refinement",
+  "crossref_title": "Image Super-Resolution Via Iterative Refinement",
+  "similarity": 1.0,
+  "bib_year": "2022",
+  "crossref_year": 2022,
+  "status": "OK"
+ },
+ {
+  "key": "Veefkind2012tropomi",
+  "doi": "10.1016/j.rse.2011.09.027",
+  "bib_title": "TROPOMI on the ESA Sentinel-5 Precursor: A GMES mission for global observations of the atmospheric composition for climate, air quality and ozone layer applications",
+  "crossref_title": "TROPOMI on the ESA Sentinel-5 Precursor: A GMES mission for global observations of the atmospheric composition for climate, air quality and ozone layer applications",
+  "similarity": 1.0,
+  "bib_year": "2012",
+  "crossref_year": 2012,
+  "status": "OK"
+ },
+ {
+  "key": "Wang2004image",
+  "doi": "10.1109/tip.2003.819861",
+  "bib_title": "Image quality assessment: from error visibility to structural similarity",
+  "crossref_title": "Image quality assessment: from error visibility to structural similarity",
+  "similarity": 1.0,
+  "bib_year": "2004",
+  "crossref_year": 2004,
+  "status": "OK"
+ },
+ {
+  "key": "Ledig2017photo",
+  "doi": "10.1109/cvpr.2017.19",
+  "bib_title": "Photo-Realistic Single Image Super-Resolution Using a Generative Adversarial Network",
+  "crossref_title": "Photo-Realistic Single Image Super-Resolution Using a Generative Adversarial Network",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Lanaras2018super",
+  "doi": "10.1016/j.isprsjprs.2018.09.018",
+  "bib_title": "Super-resolution of Sentinel-2 images: Learning a globally applicable deep neural network",
+  "crossref_title": "Super-resolution of Sentinel-2 images: Learning a globally applicable deep neural network",
+  "similarity": 1.0,
+  "bib_year": "2018",
+  "crossref_year": 2018,
+  "status": "OK"
+ },
+ {
+  "key": "Drusch2012sentinel",
+  "doi": "10.1016/j.rse.2011.11.026",
+  "bib_title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services",
+  "crossref_title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services",
+  "similarity": 1.0,
+  "bib_year": "2012",
+  "crossref_year": 2012,
+  "status": "OK"
+ },
+ {
+  "key": "SalgueiroRomero2020super",
+  "doi": "10.3390/rs12152424",
+  "bib_title": "Super-Resolution of Sentinel-2 Imagery Using Generative Adversarial Networks",
+  "crossref_title": "Super-Resolution of Sentinel-2 Imagery Using Generative Adversarial Networks",
+  "similarity": 1.0,
+  "bib_year": "2020",
+  "crossref_year": 2020,
+  "status": "OK"
+ },
+ {
+  "key": "Zhu2010enhanced",
+  "doi": "10.1016/j.rse.2010.05.032",
+  "bib_title": "An enhanced spatial and temporal adaptive reflectance fusion model for complex heterogeneous regions",
+  "status": "OK",
+  "crossref_title": "An enhanced spatial and temporal adaptive reflectance fusion model for complex heterogeneous regions",
+  "similarity": 1.0,
+  "crossref_year": 2010,
+  "retried": 1
+ },
+ {
+  "key": "Anderson2011mapping",
+  "doi": "10.5194/hess-15-223-2011",
+  "bib_title": "Mapping daily evapotranspiration at field to continental scales using geostationary and polar orbiting satellite imagery",
+  "crossref_title": "Mapping daily evapotranspiration at field to continental scales using geostationary and polar orbiting satellite imagery",
+  "similarity": 1.0,
+  "bib_year": "2011",
+  "crossref_year": 2011,
+  "status": "OK"
+ },
+ {
+  "key": "Wolfert2017big",
+  "doi": "10.1016/j.agsy.2017.01.023",
+  "bib_title": "Big Data in Smart Farming – A review",
+  "crossref_title": "Big Data in Smart Farming – A review",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Gebbers2010precision",
+  "doi": "10.1126/science.1183899",
+  "bib_title": "Precision Agriculture and Food Security",
+  "crossref_title": "Precision Agriculture and Food Security",
+  "similarity": 1.0,
+  "bib_year": "2010",
+  "crossref_year": 2010,
+  "status": "OK"
+ },
+ {
+  "key": "Torres2012gmes",
+  "doi": "10.1016/j.rse.2011.05.028",
+  "bib_title": "GMES Sentinel-1 mission",
+  "crossref_title": "GMES Sentinel-1 mission",
+  "similarity": 1.0,
+  "bib_year": "2012",
+  "crossref_year": 2012,
+  "status": "OK"
+ },
+ {
+  "key": "Claverie2018harmonized",
+  "doi": "10.1016/j.rse.2018.09.002",
+  "bib_title": "The Harmonized Landsat and Sentinel-2 surface reflectance data set",
+  "crossref_title": "The Harmonized Landsat and Sentinel-2 surface reflectance data set",
+  "similarity": 1.0,
+  "bib_year": "2018",
+  "crossref_year": 2018,
+  "status": "OK"
+ },
+ {
+  "key": "Dorigo2021international",
+  "doi": "10.5194/hess-25-5749-2021",
+  "bib_title": "The International Soil Moisture Network: serving Earth system science for over a decade",
+  "crossref_title": "The International Soil Moisture Network: serving  Earth system science for over a decade",
+  "similarity": 0.99,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Ghamisi2019multisource",
+  "doi": "10.1109/mgrs.2018.2890023",
+  "bib_title": "Multisource and Multitemporal Data Fusion in Remote Sensing: A Comprehensive Review of the State of the Art",
+  "crossref_title": "Multisource and Multitemporal Data Fusion in Remote Sensing: A Comprehensive Review of the State of the Art",
+  "similarity": 1.0,
+  "bib_year": "2019",
+  "crossref_year": 2019,
+  "status": "OK"
+ },
+ {
+  "key": "Inglada2016improved",
+  "doi": "10.3390/rs8050362",
+  "bib_title": "Improved Early Crop Type Identification By Joint Use of High Temporal Resolution SAR And Optical Image Time Series",
+  "crossref_title": "Improved Early Crop Type Identification By Joint Use of High Temporal Resolution SAR And Optical Image Time Series",
+  "similarity": 1.0,
+  "bib_year": "2016",
+  "crossref_year": 2016,
+  "status": "OK"
+ },
+ {
+  "key": "Gorelick2017google",
+  "doi": "10.1016/j.rse.2017.06.031",
+  "bib_title": "Google Earth Engine: Planetary-scale geospatial analysis for everyone",
+  "crossref_title": "Google Earth Engine: Planetary-scale geospatial analysis for everyone",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Veloso2017understanding",
+  "doi": "10.1016/j.rse.2017.07.015",
+  "bib_title": "Understanding the temporal behavior of crops using Sentinel-1 and Sentinel-2-like data for agricultural applications",
+  "status": "OK",
+  "crossref_title": "Understanding the temporal behavior of crops using Sentinel-1 and Sentinel-2-like data for agricultural applications",
+  "similarity": 1.0,
+  "crossref_year": 2017,
+  "retried": 1
+ },
+ {
+  "key": "Wilkinson2016fair",
+  "doi": "10.1038/sdata.2016.18",
+  "bib_title": "The FAIR Guiding Principles for scientific data management and stewardship",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "The FAIR Guiding Principles for scientific data management and stewardship",
+  "similarity": 1.0,
+  "crossref_year": 2016,
+  "retried": 2
+ },
+ {
+  "key": "Schmitt2016data",
+  "doi": "10.1109/mgrs.2016.2561021",
+  "bib_title": "Data Fusion and Remote Sensing: An ever-growing relationship",
+  "crossref_title": "Data Fusion and Remote Sensing: An ever-growing relationship",
+  "similarity": 1.0,
+  "bib_year": "2016",
+  "crossref_year": 2016,
+  "status": "OK"
+ },
+ {
+  "key": "Brown2022dynamic",
+  "doi": "10.1038/s41597-022-01307-4",
+  "bib_title": "Dynamic World, Near real-time global 10 m land use land cover mapping",
+  "crossref_title": "Dynamic World, Near real-time global 10 m land use land cover mapping",
+  "similarity": 0.99,
+  "bib_year": "2022",
+  "crossref_year": 2022,
+  "status": "OK"
+ },
+ {
+  "key": "Hersbach2020era5",
+  "doi": "10.1002/qj.3803",
+  "bib_title": "The ERA5 global reanalysis",
+  "crossref_title": "The ERA5 global reanalysis",
+  "similarity": 1.0,
+  "bib_year": "2020",
+  "crossref_year": 2020,
+  "status": "OK"
+ },
+ {
+  "key": "Gao2006blending",
+  "doi": "10.1109/tgrs.2006.872081",
+  "bib_title": "On the blending of the Landsat and MODIS surface reflectance: predicting daily Landsat surface reflectance",
+  "status": "OK",
+  "crossref_title": "On the blending of the Landsat and MODIS surface reflectance: predicting daily Landsat surface reflectance",
+  "similarity": 1.0,
+  "crossref_year": 2006,
+  "retried": 1
+ },
+ {
+  "key": "Olofsson2014good",
+  "doi": "10.1016/j.rse.2014.02.015",
+  "bib_title": "Good practices for estimating area and assessing accuracy of land change",
+  "crossref_title": "Good practices for estimating area and assessing accuracy of land change",
+  "similarity": 1.0,
+  "bib_year": "2014",
+  "crossref_year": 2014,
+  "status": "OK"
+ },
+ {
+  "key": "Maus2020global",
+  "doi": "10.1038/s41597-020-00624-w",
+  "bib_title": "A global-scale data set of mining areas",
+  "status": "OK",
+  "crossref_title": "A global-scale data set of mining areas",
+  "similarity": 1.0,
+  "crossref_year": 2020,
+  "retried": 1
+ },
+ {
+  "key": "Killick2012optimal",
+  "doi": "10.1080/01621459.2012.737745",
+  "bib_title": "Optimal Detection of Changepoints With a Linear Computational Cost",
+  "crossref_title": "Optimal Detection of Changepoints With a Linear Computational Cost",
+  "similarity": 1.0,
+  "bib_year": "2012",
+  "crossref_year": 2012,
+  "status": "OK"
+ },
+ {
+  "key": "Foody2002status",
+  "doi": "10.1016/s0034-4257(01)00295-4",
+  "bib_title": "Status of land cover classification accuracy assessment",
+  "status": "OK",
+  "crossref_title": "Status of land cover classification accuracy assessment",
+  "similarity": 1.0,
+  "crossref_year": 2002,
+  "retried": 1
+ },
+ {
+  "key": "Pekel2016high",
+  "doi": "10.1038/nature20584",
+  "bib_title": "High-resolution mapping of global surface water and its long-term changes",
+  "crossref_title": "High-resolution mapping of global surface water and its long-term changes",
+  "similarity": 1.0,
+  "bib_year": "2016",
+  "crossref_year": 2016,
+  "status": "OK"
+ },
+ {
+  "key": "Reiche2021forest",
+  "doi": "10.1088/1748-9326/abd0a8",
+  "bib_title": "Forest disturbance alerts for the Congo Basin using Sentinel-1",
+  "crossref_title": "Forest disturbance alerts for the Congo Basin using Sentinel-1",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Kennedy2010detecting",
+  "doi": "10.1016/j.rse.2010.07.008",
+  "bib_title": "Detecting trends in forest disturbance and recovery using yearly Landsat time series: 1. LandTrendr — Temporal segmentation algorithms",
+  "crossref_title": "Detecting trends in forest disturbance and recovery using yearly Landsat time series: 1. LandTrendr — Temporal segmentation algorithms",
+  "similarity": 1.0,
+  "bib_year": "2010",
+  "crossref_year": 2010,
+  "status": "OK"
+ },
+ {
+  "key": "Singh1989digital",
+  "doi": "10.1080/01431168908903939",
+  "bib_title": "Digital change detection techniques using remotely-sensed data",
+  "crossref_title": "Review Article Digital change detection techniques using remotely-sensed data",
+  "similarity": 0.89,
+  "bib_year": "1989",
+  "crossref_year": 1989,
+  "status": "OK"
+ },
+ {
+  "key": "Tucker1979red",
+  "doi": "10.1016/0034-4257(79)90013-0",
+  "bib_title": "Red and photographic infrared linear combinations for monitoring vegetation",
+  "crossref_title": "Red and photographic infrared linear combinations for monitoring vegetation",
+  "similarity": 1.0,
+  "bib_year": "1979",
+  "crossref_year": 1979,
+  "status": "OK"
+ },
+ {
+  "key": "Hansen2013high",
+  "doi": "10.1126/science.1244693",
+  "bib_title": "High-Resolution Global Maps of 21st-Century Forest Cover Change",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "High-Resolution Global Maps of 21st-Century Forest Cover Change",
+  "similarity": 1.0,
+  "crossref_year": 2013,
+  "retried": 2
+ },
+ {
+  "key": "Stehman2019key",
+  "doi": "10.1016/j.rse.2019.05.018",
+  "bib_title": "Key issues in rigorous accuracy assessment of land cover products",
+  "crossref_title": "Key issues in rigorous accuracy assessment of land cover products",
+  "similarity": 1.0,
+  "bib_year": "2019",
+  "crossref_year": 2019,
+  "status": "OK"
+ },
+ {
+  "key": "Zhu2017change",
+  "doi": "10.1016/j.isprsjprs.2017.06.013",
+  "bib_title": "Change detection using landsat time series: A review of frequencies, preprocessing, algorithms, and applications",
+  "crossref_title": "Change detection using landsat time series: A review of frequencies, preprocessing, algorithms, and applications",
+  "similarity": 1.0,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Benjamini1995controlling",
+  "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+  "bib_title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "crossref_title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "similarity": 1.0,
+  "bib_year": "1995",
+  "crossref_year": 1995,
+  "status": "OK"
+ },
+ {
+  "key": "Liu2008isolation",
+  "doi": "10.1109/icdm.2008.17",
+  "bib_title": "Isolation Forest",
+  "crossref_title": "Isolation Forest",
+  "similarity": 1.0,
+  "bib_year": "2008",
+  "crossref_year": 2008,
+  "status": "OK"
+ },
+ {
+  "key": "Chandola2009anomaly",
+  "doi": "10.1145/1541880.1541882",
+  "bib_title": "Anomaly detection",
+  "crossref_title": "Anomaly detection",
+  "similarity": 1.0,
+  "bib_year": "2009",
+  "crossref_year": 2009,
+  "status": "OK"
+ },
+ {
+  "key": "Verbesselt2010detecting",
+  "doi": "10.1016/j.rse.2009.08.014",
+  "bib_title": "Detecting trend and seasonal changes in satellite image time series",
+  "crossref_title": "Detecting trend and seasonal changes in satellite image time series",
+  "similarity": 1.0,
+  "bib_year": "2010",
+  "crossref_year": 2010,
+  "status": "OK"
+ },
+ {
+  "key": "Lu2004change",
+  "doi": "10.1080/0143116031000139863",
+  "bib_title": "Change detection techniques",
+  "crossref_title": "Change detection techniques",
+  "similarity": 1.0,
+  "bib_year": "2004",
+  "crossref_year": 2004,
+  "status": "OK"
+ },
+ {
+  "key": "Woodcock2008free",
+  "doi": "10.1126/science.320.5879.1011a",
+  "bib_title": "Free Access to Landsat Imagery",
+  "status": "OK",
+  "crossref_title": "Free Access to Landsat Imagery",
+  "similarity": 1.0,
+  "crossref_year": 2008,
+  "retried": 1
+ },
+ {
+  "key": "MainKnorn2017sen2cor",
+  "doi": "10.1117/12.2278218",
+  "bib_title": "Sen2Cor for Sentinel-2",
+  "status": "OK",
+  "crossref_title": "Sen2Cor for Sentinel-2",
+  "similarity": 1.0,
+  "crossref_year": 2017,
+  "retried": 1
+ },
+ {
+  "key": "Zhu2014continuous",
+  "doi": "10.1016/j.rse.2014.01.011",
+  "bib_title": "Continuous change detection and classification of land cover using all available Landsat data",
+  "crossref_title": "Continuous change detection and classification of land cover using all available Landsat data",
+  "similarity": 1.0,
+  "bib_year": "2014",
+  "crossref_year": 2014,
+  "status": "OK"
+ },
+ {
+  "key": "Wulder2019current",
+  "doi": "10.1016/j.rse.2019.02.015",
+  "bib_title": "Current status of Landsat program, science, and applications",
+  "crossref_title": "Current status of Landsat program, science, and applications",
+  "similarity": 1.0,
+  "bib_year": "2019",
+  "crossref_year": 2019,
+  "status": "OK"
+ },
+ {
+  "key": "Quintela2025refining",
+  "doi": "10.3390/rs17243979",
+  "bib_title": "Refining European Crop Mapping Classification Through the Integration of Permanent Crops: A Case Study in Rapidly Transitioning Irrigated Landscapes Induced by Dam Construction",
+  "crossref_title": "Refining European Crop Mapping Classification Through the Integration of Permanent Crops: A Case Study in Rapidly Transitioning Irrigated Landscapes Induced by Dam Construction",
+  "similarity": 1.0,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Chakhar2024irrigation",
+  "doi": "10.3390/rs16030458",
+  "bib_title": "Irrigation Detection Using Sentinel-1 and Sentinel-2 Time Series on Fruit Tree Orchards",
+  "crossref_title": "Irrigation Detection Using Sentinel-1 and Sentinel-2 Time Series on Fruit Tree Orchards",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "GutierrezCabrera2025machine",
+  "doi": "10.3390/land14051001",
+  "bib_title": "A Machine Learning Approach to Generate High-Resolution Maps of Irrigated Olive Groves",
+  "status": "OK",
+  "crossref_title": "A Machine Learning Approach to Generate High-Resolution Maps of Irrigated Olive Groves",
+  "similarity": 1.0,
+  "crossref_year": 2025,
+  "retried": 1
+ },
+ {
+  "key": "Nogueira2023mapping",
+  "doi": "10.3390/rs15225295",
+  "bib_title": "Mapping the Mine: Combining Portable X-ray Fluorescence, Spectroradiometry, UAV, and Sentinel-2 Images to Identify Contaminated Soils---Application to the Mostardeira Mine (Portugal)",
+  "crossref_title": "Mapping the Mine: Combining Portable X-ray Fluorescence, Spectroradiometry, UAV, and Sentinel-2 Images to Identify Contaminated Soils—Application to the Mostardeira Mine (Portugal)",
+  "similarity": 0.99,
+  "bib_year": "2023",
+  "crossref_year": 2023,
+  "status": "OK"
+ },
+ {
+  "key": "GonzalezDugo2019transpiration",
+  "doi": "10.1016/j.eja.2019.01.010",
+  "bib_title": "Transpiration from canopy temperature: Implications for the assessment of crop yield in almond orchards",
+  "crossref_title": "Transpiration from canopy temperature: Implications for the assessment of crop yield in almond orchards",
+  "similarity": 1.0,
+  "bib_year": "2019",
+  "crossref_year": 2019,
+  "status": "OK"
+ },
+ {
+  "key": "GonzalezDugo2012almond",
+  "doi": "10.1016/j.agrformet.2011.11.004",
+  "bib_title": "Almond tree canopy temperature reveals intra-crown variability that is water stress-dependent",
+  "crossref_title": "Almond tree canopy temperature reveals intra-crown variability that is water stress-dependent",
+  "similarity": 1.0,
+  "bib_year": "2012",
+  "crossref_year": 2012,
+  "status": "OK"
+ },
+ {
+  "key": "Muhlhaus2026evaluating",
+  "doi": "10.5194/isprs-annals-XI-3-2026-215-2026",
+  "bib_title": "Evaluating Super-Resolution Models for Real-World Sentinel-2 Applications: A Case Study",
+  "crossref_title": "Evaluating Super-Resolution Models for Real-World Sentinel-2 Applications: A Case Study",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Sarmad2025difffusr",
+  "doi": "10.1109/TGRS.2025.3638896",
+  "bib_title": "DiffFuSR: Super-Resolution of All Sentinel-2 Multispectral Bands Using Diffusion Models",
+  "crossref_title": "DiffFuSR: Super-Resolution of All Sentinel-2 Multispectral Bands Using Diffusion Models",
+  "similarity": 1.0,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Aybar2024comprehensive",
+  "doi": "10.1109/LGRS.2024.3401394",
+  "bib_title": "A Comprehensive Benchmark for Optical Remote Sensing Image Super-Resolution",
+  "crossref_title": "A Comprehensive Benchmark for Optical Remote Sensing Image Super-Resolution",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Roberts2017cross",
+  "doi": "10.1111/ecog.02881",
+  "bib_title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "crossref_title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "similarity": 0.99,
+  "bib_year": "2017",
+  "crossref_year": 2017,
+  "status": "OK"
+ },
+ {
+  "key": "Morgado2022drivers",
+  "doi": "10.1016/j.landurbplan.2022.104429",
+  "bib_title": "Drivers of irrigated olive grove expansion in Mediterranean landscapes and associated biodiversity impacts",
+  "crossref_title": "Drivers of irrigated olive grove expansion in Mediterranean landscapes and associated biodiversity impacts",
+  "similarity": 1.0,
+  "bib_year": "2022",
+  "crossref_year": 2022,
+  "status": "OK"
+ },
+ {
+  "key": "Navarro2022spatio",
+  "doi": "10.3390/rs15010050",
+  "bib_title": "Spatio-Temporal Assessment of Olive Orchard Intensification in the Sa\"iss Plain (Morocco) Using k-Means and High-Resolution Satellite Data",
+  "crossref_title": "Spatio-Temporal Assessment of Olive Orchard Intensification in the Saïss Plain (Morocco) Using k-Means and High-Resolution Satellite Data",
+  "similarity": 0.99,
+  "bib_year": "2022",
+  "crossref_year": 2022,
+  "status": "OK"
+ },
+ {
+  "key": "Murteira2024agricultural",
+  "doi": "10.1007/978-3-031-57956-1_32",
+  "bib_title": "Agricultural Intensification in the Alentejo Region: Effects on Water Quality and Water Suitability for Irrigation",
+  "crossref_title": "Agricultural Intensification in the Alentejo Region: Effects on Water Quality and Water Suitability for Irrigation",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Pereira2021geology",
+  "doi": "10.1017/S0016756820001284",
+  "bib_title": "Geology of the recently discovered massive and stockwork sulphide mineralization at Semblana, Rosa Magra and Monte Branco, Neves--Corvo mine region, Iberian Pyrite Belt, Portugal",
+  "crossref_title": "Geology of the recently discovered massive and stockwork sulphide mineralization at Semblana, Rosa Magra and Monte Branco, Neves–Corvo mine region, Iberian Pyrite Belt, Portugal",
+  "similarity": 0.99,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Guimaraes2024remote",
+  "doi": "10.3390/app14051749",
+  "bib_title": "Remote Sensing Applications in Almond Orchards: A Comprehensive Systematic Review of Current Insights, Research Gaps, and Future Prospects",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "Remote Sensing Applications in Almond Orchards: A Comprehensive Systematic Review of Current Insights, Research Gaps, and Future Prospects",
+  "similarity": 1.0,
+  "crossref_year": 2024,
+  "retried": 3
+ },
+ {
+  "key": "SanchezVirosta2025remote",
+  "doi": "10.1007/s11119-025-10290-w",
+  "bib_title": "Remote and proximal sensing assessment of water status and its correlation with yield on almond orchards in Southeast Spain",
+  "crossref_title": "Remote and proximal sensing assessment of water status and its correlation with yield on almond orchards in Southeast Spain",
+  "similarity": 1.0,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Verrelst2026retrieval",
+  "doi": "10.3390/rs18183093",
+  "bib_title": "Retrieval of Vegetation Nitrogen from Hyperspectral Remote Sensing: A Critical Review of Recent Methodological Advances",
+  "crossref_title": "Retrieval of Vegetation Nitrogen from Hyperspectral Remote Sensing: A Critical Review of Recent Methodological Advances",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "VishwanathHarish2026impact",
+  "doi": "10.5194/isprs-archives-XLIX-B3-2026-1157-2026",
+  "bib_title": "Impact of Spectral Resolution on SIF Quantification for Explaining Almond Yield Variability",
+  "crossref_title": "Impact of Spectral Resolution on SIF Quantification for Explaining Almond Yield Variability",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Yu2025uav",
+  "doi": "10.1016/j.atech.2025.101507",
+  "bib_title": "UAV hyperspectral remote sensing for crop nitrogen monitoring: progress, challenges, and perspectives",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "UAV hyperspectral remote sensing for crop nitrogen monitoring: progress, challenges, and perspectives",
+  "similarity": 1.0,
+  "crossref_year": 2025,
+  "retried": 2
+ },
+ {
+  "key": "Bellvert2021remote",
+  "doi": "10.3389/fpls.2021.608967",
+  "bib_title": "Remote Sensing Energy Balance Model for the Assessment of Crop Evapotranspiration and Water Status in an Almond Rootstock Collection",
+  "crossref_title": "Remote Sensing Energy Balance Model for the Assessment of Crop Evapotranspiration and Water Status in an Almond Rootstock Collection",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Decorte2024missing",
+  "doi": "10.3390/s24082416",
+  "bib_title": "Missing Value Imputation of Wireless Sensor Data for Environmental Monitoring",
+  "crossref_title": "Missing Value Imputation of Wireless Sensor Data for Environmental Monitoring",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Comincioli2025towards",
+  "doi": "10.1111/apce.70002",
+  "bib_title": "Towards sustainable climate-smart agriculture: A cost--benefit analysis of a modernized irrigation district in Spain",
+  "crossref_title": "Towards sustainable climate‐smart agriculture: A cost–benefit analysis of a modernized irrigation district in Spain",
+  "similarity": 0.98,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Batjes2024providing",
+  "doi": "10.5194/essd-16-4735-2024",
+  "bib_title": "Providing quality-assessed and standardised soil data to support global mapping and modelling (WoSIS snapshot 2023)",
+  "status": "OK",
+  "crossref_title": "Providing quality-assessed and standardised soil data to support global mapping and modelling (WoSIS snapshot 2023)",
+  "similarity": 1.0,
+  "crossref_year": 2024,
+  "retried": 1
+ },
+ {
+  "key": "Doll2021almond",
+  "doi": "10.17660/actahortic.2021.1327.33",
+  "bib_title": "Almond production in Portugal: planting trends and production challenges within a developing industry",
+  "crossref_title": "Almond production in Portugal: planting trends and production challenges within a developing industry",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Li2017global",
+  "doi": "10.3390/rs9090902",
+  "bib_title": "A Global Analysis of Sentinel-2A, Sentinel-2B and Landsat-8 Data Revisit Intervals and Implications for Terrestrial Monitoring",
+  "status": "OK",
+  "crossref_title": "A Global Analysis of Sentinel-2A, Sentinel-2B and Landsat-8 Data Revisit Intervals and Implications for Terrestrial Monitoring",
+  "similarity": 1.0,
+  "crossref_year": 2017,
+  "retried": 1
+ },
+ {
+  "key": "Queiros2026training",
+  "doi": "10.17660/actahortic.2026.1457.11",
+  "bib_title": "Training systems for a super high-density almond orchard with ‘Soleta’ and ‘Lauranne’ cultivars",
+  "crossref_title": "Training systems for a super high-density almond orchard with ‘Soleta’ and ‘Lauranne’ cultivars",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Riaza2011monitoring",
+  "doi": "10.3390/rs3102166",
+  "bib_title": "Monitoring the Extent of Contamination from Acid Mine Drainage in the Iberian Pyrite Belt (SW Spain) Using Hyperspectral Imagery",
+  "crossref_title": "Monitoring the Extent of Contamination from Acid Mine Drainage in the Iberian Pyrite Belt (SW Spain) Using Hyperspectral Imagery",
+  "similarity": 1.0,
+  "bib_year": "2011",
+  "crossref_year": 2011,
+  "status": "OK"
+ },
+ {
+  "key": "Arquero2011flowering",
+  "doi": "10.17660/actahortic.2011.912.12",
+  "bib_title": "FLOWERING AND MATURATION DATES OF THE MAIN EARLY-BLOOMING ALMOND SPANISH VARIETIES",
+  "crossref_title": "FLOWERING AND MATURATION DATES OF THE MAIN EARLY-BLOOMING ALMOND SPANISH VARIETIES",
+  "similarity": 1.0,
+  "bib_year": "2011",
+  "crossref_year": 2011,
+  "status": "OK"
+ },
+ {
+  "key": "Sun2025sidest",
+  "doi": "10.1016/j.compag.2025.109897",
+  "bib_title": "SIDEST: A sample-free framework for crop field boundary delineation by integrating super-resolution image reconstruction and dual edge-corrected Segment Anything model",
+  "crossref_title": "SIDEST: A sample-free framework for crop field boundary delineation by integrating super-resolution image reconstruction and dual edge-corrected Segment Anything model",
+  "similarity": 1.0,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Isgro2021unmanned",
+  "doi": "10.1007/s10230-021-00837-4",
+  "bib_title": "Unmanned Aerial System-Based Multispectral Water Quality Monitoring in the Iberian Pyrite Belt (SW Spain)",
+  "crossref_title": "Unmanned Aerial System-Based Multispectral Water Quality Monitoring in the Iberian Pyrite Belt (SW Spain)",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Ziaja2027task",
+  "doi": "10.1016/j.eswa.2026.135000",
+  "bib_title": "Task-driven real-world super-resolution of Sentinel-2 images",
+  "crossref_title": "Task-driven real-world super-resolution of Sentinel-2 images",
+  "similarity": 1.0,
+  "bib_year": "2027",
+  "crossref_year": 2027,
+  "status": "OK"
+ },
+ {
+  "key": "Isgro2026predicting",
+  "doi": "10.1016/j.srs.2026.100516",
+  "bib_title": "Predicting water quality in mine-affected environments: A hyperspectral remote sensing study in the Iberian pyrite Belt",
+  "crossref_title": "Predicting water quality in mine-affected environments: A hyperspectral remote sensing study in the Iberian pyrite Belt",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Oliveira2024modern",
+  "doi": "10.1016/j.scienta.2024.113151",
+  "bib_title": "Modern almond production in Portugal: Cultivar selection, orchards evolution, and flowering dynamics",
+  "crossref_title": "Modern almond production in Portugal: Cultivar selection, orchards evolution, and flowering dynamics",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Freitas2023evaluation",
+  "doi": "10.1007/s10584-023-03569-2",
+  "bib_title": "Evaluation of historical and future thermal conditions for almond trees in north-eastern Portugal",
+  "crossref_title": "Evaluation of historical and future thermal conditions for almond trees in north-eastern Portugal",
+  "similarity": 1.0,
+  "bib_year": "2023",
+  "crossref_year": 2023,
+  "status": "OK"
+ },
+ {
+  "key": "Khazaei2025satellite",
+  "doi": "10.1080/07038992.2025.2597003",
+  "bib_title": "Satellite Soil Observation (SatSoil): extraction of bare soil reflectance for soil organic carbon mapping on Google Earth Engine",
+  "status": "OK",
+  "crossref_title": "Satellite Soil Observation (SatSoil): extraction of bare soil reflectance for soil organic carbon mapping on Google Earth Engine",
+  "similarity": 1.0,
+  "crossref_year": 2025,
+  "retried": 1
+ },
+ {
+  "key": "Prudencio2018evaluation",
+  "doi": "10.1016/j.scienta.2018.02.073",
+  "bib_title": "Evaluation of breaking dormancy, flowering and productivity of extra-late and ultra-late flowering almond cultivars during cold and warm seasons in South-East of Spain",
+  "status": "OK",
+  "crossref_title": "Evaluation of breaking dormancy, flowering and productivity of extra-late and ultra-late flowering almond cultivars during cold and warm seasons in South-East of Spain",
+  "similarity": 1.0,
+  "crossref_year": 2018,
+  "retried": 1
+ },
+ {
+  "key": "Sakar2019codification",
+  "doi": "10.1016/j.scienta.2018.12.024",
+  "bib_title": "Codification and description of almond (Prunus dulcis) vegetative and reproductive phenology according to the extended BBCH scale",
+  "crossref_title": "Codification and description of almond (Prunus dulcis) vegetative and reproductive phenology according to the extended BBCH scale",
+  "similarity": 1.0,
+  "bib_year": "2019",
+  "crossref_year": 2019,
+  "status": "OK"
+ },
+ {
+  "key": "Farahnakian2024machine",
+  "doi": "10.3390/rs16244680",
+  "bib_title": "Machine Learning Algorithms for Acid Mine Drainage Mapping Using Sentinel-2 and Worldview-3",
+  "crossref_title": "Machine Learning Algorithms for Acid Mine Drainage Mapping Using Sentinel-2 and Worldview-3",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Khadka2021detection",
+  "doi": "10.3390/rs13112079",
+  "bib_title": "Detection of Change Points in Pseudo-Invariant Calibration Sites Time Series Using Multi-Sensor Satellite Imagery",
+  "crossref_title": "Detection of Change Points in Pseudo-Invariant Calibration Sites Time Series Using Multi-Sensor Satellite Imagery",
+  "similarity": 1.0,
+  "bib_year": "2021",
+  "crossref_year": 2021,
+  "status": "OK"
+ },
+ {
+  "key": "Maldera2021two",
+  "doi": "10.3390/agronomy11071406",
+  "bib_title": "Two Almond Cultivars Trained in a Super-High Density Orchard Show Different Growth, Yield Efficiencies and Damages by Mechanical Harvesting",
+  "status": "OK",
+  "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "crossref_title": "Two Almond Cultivars Trained in a Super-High Density Orchard Show Different Growth, Yield Efficiencies and Damages by Mechanical Harvesting",
+  "similarity": 1.0,
+  "crossref_year": 2021,
+  "retried": 4
+ },
+ {
+  "key": "vanWesemael2023remote",
+  "doi": "10.3390/rs15143464",
+  "bib_title": "Remote Sensing for Soil Organic Carbon Mapping and Monitoring",
+  "crossref_title": "Remote Sensing for Soil Organic Carbon Mapping and Monitoring",
+  "similarity": 1.0,
+  "bib_year": "2023",
+  "crossref_year": 2023,
+  "status": "OK"
+ },
+ {
+  "key": "Cai2026rnfi",
+  "doi": "10.1080/22797254.2026.2767342",
+  "bib_title": "RNFI, RNSI and ISPS: a complementary evaluation system for super-resolution of remote sensing imagery with downstream task relevance",
+  "crossref_title": "RNFI, RNSI and ISPS: a complementary evaluation system for super-resolution of remote sensing imagery with downstream task relevance",
+  "similarity": 1.0,
+  "bib_year": "2026",
+  "crossref_year": 2026,
+  "status": "OK"
+ },
+ {
+  "key": "Salgueiro2021single",
+  "doi": "10.3390/rs13245007",
+  "bib_title": "Single-Image Super-Resolution of Sentinel-2 Low Resolution Bands with Residual Dense Convolutional Neural Networks",
+  "status": "OK",
+  "crossref_title": "Single-Image Super-Resolution of Sentinel-2 Low Resolution Bands with Residual Dense Convolutional Neural Networks",
+  "similarity": 1.0,
+  "crossref_year": 2021,
+  "retried": 1
+ },
+ {
+  "key": "Radocaj2024open",
+  "doi": "10.3390/agriculture14071005",
+  "bib_title": "Open Remote Sensing Data in Digital Soil Organic Carbon Mapping: A Review",
+  "crossref_title": "Open Remote Sensing Data in Digital Soil Organic Carbon Mapping: A Review",
+  "similarity": 1.0,
+  "bib_year": "2024",
+  "crossref_year": 2024,
+  "status": "OK"
+ },
+ {
+  "key": "Chanev2025evaluation",
+  "doi": "10.3390/rs17060957",
+  "bib_title": "Evaluation of Sentinel-2 Deep Resolution 3.0 Data for Winter Crop Identification and Organic Barley Yield Prediction",
+  "crossref_title": "Evaluation of Sentinel-2 Deep Resolution 3.0 Data for Winter Crop Identification and Organic Barley Yield Prediction",
+  "similarity": 1.0,
+  "bib_year": "2025",
+  "crossref_year": 2025,
+  "status": "OK"
+ },
+ {
+  "key": "Zabalza2022super",
+  "doi": "10.3390/rs14122890",
+  "bib_title": "Super-Resolution of Sentinel-2 Images Using a Spectral Attention Mechanism",
+  "status": "OK",
+  "crossref_title": "Super-Resolution of Sentinel-2 Images Using a Spectral Attention Mechanism",
+  "similarity": 1.0,
+  "crossref_year": 2022,
+  "retried": 1
+ },
+ {
+  "key": "doNascimento2024impacts",
+  "doi": "10.1016/j.scitotenv.2023.168151",
+  "bib_title": "Impacts of large-scale irrigation and climate change on groundwater quality and the hydrological cycle: A case study of the Alqueva irrigation scheme and the Gabros de Beja aquifer system",
+  "status": "OK",
+  "crossref_title": "Impacts of large-scale irrigation and climate change on groundwater quality and the hydrological cycle: A case study of the Alqueva irrigation scheme and the Gabros de Beja aquifer system",
+  "similarity": 1.0,
+  "crossref_year": 2024,
+  "retried": 1
+ },
+ {
+  "key": "Arroyo2022phenology",
+  "doi": "10.5424/sjar/2022203-18828",
+  "bib_title": "Phenology, growth, and yield of almond cultivars under organic and conventional management in southwestern Spain",
+  "crossref_title": "Phenology, growth, and yield of almond cultivars under organic and conventional management in southwestern Spain",
+  "similarity": 1.0,
+  "bib_year": "2022",
+  "crossref_year": 2022,
+  "status": "OK"
+ },
+ {
+  "key": "Maldera2023available",
+  "doi": "10.3390/agronomy13030874",
+  "bib_title": "Available PAR, Growth and Yield of a Super High-Density Almond Orchard Are Influenced by Different Row Orientations",
+  "crossref_title": "Available PAR, Growth and Yield of a Super High-Density Almond Orchard Are Influenced by Different Row Orientations",
+  "similarity": 1.0,
+  "bib_year": "2023",
+  "crossref_year": 2023,
+  "status": "OK"
+ }
+]
