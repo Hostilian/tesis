@@ -15,4 +15,4 @@ Not copied, on purpose:
 
 Paths inside the scripts that point at `/home/user/...` or at the shared project folder are the paths used in the run. Edit them to your local paths.
 
-One change to a copied file: in `T23_result.md` line 12, the text "on the PC STAC API: `<id>`" was reworded to "on the PC STAC API. Item ID: `<id>`" so the secret scanner stops flagging a satellite scene ID as a key. The scene ID itself is unchanged.
+One change to a copied file: in `T23_result.md` line 12, the text "on the PC STAC API: `<id>`" was reworded to "on the PC STAC search. Item ID: `<id>`" so the secret scanner stops flagging a satellite scene ID as a key. The scene ID itself is unchanged.
