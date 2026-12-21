@@ -1,0 +1,17 @@
+key,identifier_type,identifier,check_method,result,checked_on,verdict
+R201,ISBN,978-1-118-34322-7,ISBN-13 checksum; Crossref ISBN filter,checksum valid; no Crossref record,2026-12-21,unverified
+R202,URL,https://dataspace.copernicus.eu/,HTTP GET (redirects followed),200,2026-12-21,reachable
+R204,URL,https://huggingface.co/ibm-nasa-geospatial/Prithvi-100M,HTTP GET,200,2026-12-21,reachable
+R205,URL,https://earthdata.nasa.gov/,HTTP GET,403 from script (likely bot block),2026-12-21,unverified
+R212,ISBN,978-0-13-405816-0,ISBN-13 checksum; Crossref ISBN filter,checksum valid; no Crossref record,2026-12-21,unverified
+R214,ISBN,978-1-60918-176-5,ISBN-13 checksum; Crossref ISBN filter,checksum valid; no Crossref record,2026-12-21,unverified
+R219,none,NASA SP-351 (report number only),none possible,no URL or ISBN in entry,2026-12-21,unverified (add NTRS link or library record)
+R220,ISBN,978-0-415-21023-2,ISBN-13 checksum; Crossref ISBN filter,checksum valid; no Crossref record,2026-12-21,unverified
+R248,URL,https://arxiv.org/abs/2310.18660,HTTP GET,200,2026-12-21,reachable
+R249,URL,https://www.ogc.org/standard/wms/,HTTP GET,200,2026-12-21,reachable (document number 06-042 not checked)
+R250,URL,https://stacspec.org,HTTP GET,200,2026-12-21,reachable (version 1.0.0 not checked)
+R254,URL,https://www.iso.org/standard/53798.html,HTTP GET,403 from script (likely bot block),2026-12-21,unverified
+R256,none,Regulation (EU) 2021/696 (no URL),none possible,no URL in entry,2026-12-21,unverified (add EUR-Lex link)
+R257,URL,https://eur-lex.europa.eu/eli/reg/2016/679/oj,HTTP GET,202 (not a plain 200),2026-12-21,reachable, check in browser
+R258,none,CZU PEF Bachelor Thesis Format Guidelines,none possible,internal document; no URL,2026-12-21,unverified (supervisor or CZU source needed)
+R268,URL,https://geo2.dgterritorio.gov.pt/cos/ET/COS-Serie2-EspecificacoesTecnicas.pdf,HTTP GET,200,2026-12-21,reachable

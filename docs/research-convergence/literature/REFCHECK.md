@@ -11,11 +11,22 @@ Method: `python -I thesis/tools/check_dois.py <bib> out.json` (Crossref title ma
 | thesis/latex/references.bib | 50 | 34 | 32 | 2 (title form) | 0 |
 | docs/research-convergence/literature/literature.bib | 144 | 144 | 144 | 0 | 0 |
 
-Non-DOI entries in the thesis bib (16): these are web portals, standards, regulations, books and reports. Crossref does not index them, so the DOI check does not apply. They are not verified by this run. Their URLs or ISBNs should be checked by hand before submission.
+Non-DOI entries in the thesis bib (16): web portals, standards, regulations, books and reports. Crossref does not index them, so the DOI check does not apply. Their URLs and ISBNs were checked separately (see below).
 
 - Web portals and datasets (R202, R204, R205, R248 arXiv link, R249, R250, R254): URL only.
 - Regulations and reports (R256, R257, R258, R268): official URL or no URL.
 - Books and older reports (R212, R214, R219, R220): ISBN or institution, no DOI.
+
+## The 16 entries without DOI (URL and ISBN check, 21 Dec 2026)
+
+Full rows in `nodoi_check.csv`.
+
+- **Reachable (URL returns 200 or 202):** R202, R204, R248, R249, R250, R268. R257 returns 202, so check it in a browser.
+- **Blocked from the script (403):** R205, R254. Check in a browser; not confirmed.
+- **ISBN only (checksum valid, no online record found):** R201, R212, R214, R220. Open Library was not reachable and Crossref's ISBN filter has no record for these, so they stay unverified.
+- **No URL and no ISBN:** R219 (NASA SP-351), R256 (EU regulation), R258 (CZU guidelines). These need a source added to the entry. Marked unverified, not dropped.
+
+Nothing was changed in the bib. Eren or the supervisor should add the missing links before submission.
 
 ## The two flagged DOIs (both correct)
 
@@ -32,5 +43,5 @@ Neither needs a bib change. Chapter text that cites them can keep the bib title.
 ## Not done
 
 - No reference was added, removed or edited in this pass.
-- Non-DOI entries were not checked against their sources.
+- Non-DOI entries were checked only for a reachable URL and a valid ISBN checksum, not for the content of each source.
 - Crossref checks title and year only; it does not confirm page numbers or volumes.
