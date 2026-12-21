@@ -22,7 +22,7 @@ Recommendation: drop it from the paper. If uE wants it as a later, separate stud
 | **Trimpancho dataset, Zenodo 23120884 (CC-BY 4.0)** | 163 soil and waste samples, pXRF Fe, As, Cu, Pb, Zn, Mn, plus ASD lab spectra, Huelva, Spain | One 3 km × 0.9 km mine site | **Used** |
 | Zenodo 18400658 | Lab spectra plus Zn, Pb, Cd | Not Iberian | Not used |
 
-**Rota Única R&D repository** (Hostilian/rota-unica-rd, commit 25770b2): the lab data covers almond orchards. It has 2 leaf analyses (Alvito 1 and 3, Aug 2025, 12 nutrients) and a register of 343 orchard soil reports. Those reports are tied to 57 sampling pins at Aljustrel, Alvito, Baronia and Fortes. The soil values are kept out of Git, so they aren't in the repo. These are fertility analyses of fertilised orchard soil at 57 locations. They can't show metals coming up from depth. The Aljustrel pins do sit near a large Pyrite Belt mine, so one thing could be done later: check whether micronutrient Cu, Fe and Zn there differ from the other farms. That would be a curiosity, not a study.
+**A commercial farm** (private data, not in this repository): its lab results are kept out of Git, so this repository holds no farm values or sampling locations. Those analyses are fertility data and cannot show metals from depth.
 
 **From uE's 40 GB of laptop files**, only one kind would help: tables of soil, stream-sediment or rock samples with coordinates and total metal values (Cu, Fe, Pb, Zn, As). Examples are exploration soil grids or LNEG survey tables. Orchard fertility reports, leaf analyses, photos and PDFs won't help.
 
