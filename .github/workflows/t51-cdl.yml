@@ -1,0 +1,25 @@
+name: T51 CDL fetch (research branch only)
+on:
+  push:
+    branches: [claude/project-thread-l9fj8j]
+    paths: ["research/t51_outside_portugal/t51_cdl.py", ".github/workflows/t51-cdl.yml"]
+permissions:
+  contents: write
+jobs:
+  cdl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.3.5 rasterio==1.4.3 pyproj==3.7.2 requests==2.32.5
+      - run: df -h / && python research/t51_outside_portugal/t51_cdl.py research/t51_outside_portugal/cdl_out
+      - name: Commit outputs to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/t51_outside_portugal/cdl_out
+          git commit -m "T51: CDL clips and candidate cells (Actions run ${{ github.run_id }})" || echo nothing
+          git push
