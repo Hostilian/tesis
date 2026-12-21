@@ -3,9 +3,12 @@ name: T53 foundation model weights
 # Step 1 of the T53 foundation-model test: fetch the open Prithvi-EO-2.0
 # weights on a GitHub runner (which has open internet), record their hashes,
 # and keep them as a workflow artifact. Embeddings and the linear probe come in
-# later steps. Runs only when started by hand; never on push.
+# later steps. Runs on push to the T53 dev branch only (for this file), or by hand.
 
 on:
+  push:
+    branches: [claude/project-thread-877ar1]
+    paths: [".github/workflows/t53-foundation-weights.yml"]
   workflow_dispatch:
 
 permissions:
