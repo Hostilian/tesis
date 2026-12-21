@@ -1,0 +1,52 @@
+name: T53 foundation model weights
+
+# Step 1 of the T53 foundation-model test: fetch the open Prithvi-EO-2.0
+# weights on a GitHub runner (which has open internet), record their hashes,
+# and keep them as a workflow artifact. Embeddings and the linear probe come in
+# later steps. Runs only when started by hand; never on push.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-weights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install download tools
+        run: python -m pip install --quiet huggingface_hub
+
+      - name: Download Prithvi-EO-2.0 300M config and weights
+        env:
+          HF_HUB_ENABLE_HF_TRANSFER: "0"
+        run: |
+          python -I - <<'PY'
+          from huggingface_hub import hf_hub_download
+          import os, shutil
+          out = "t53_weights"
+          os.makedirs(out, exist_ok=True)
+          for name in ["config.json", "Prithvi_EO_V2_300M.pt"]:
+              p = hf_hub_download("ibm-nasa-geospatial/Prithvi-EO-2.0-300M", name, local_dir=out)
+              print("downloaded", name, os.path.getsize(p), "bytes")
+          PY
+
+      - name: Record SHA-256 of the weights
+        run: |
+          cd t53_weights
+          sha256sum config.json Prithvi_EO_V2_300M.pt | tee SHA256SUMS.txt
+
+      - name: Upload weights and hashes
+        uses: actions/upload-artifact@v4
+        with:
+          name: t53-prithvi-eo-2-300m
+          path: t53_weights/
+          retention-days: 14
