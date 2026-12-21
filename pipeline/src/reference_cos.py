@@ -34,27 +34,148 @@ MINING_PREFIXES = (
 )  # 1.6.x mines and quarries (e.g. 1.6.1.1 "Minas a céu aberto") in COS Série 2
 
 
-def fetch_features(
-    collection: str, bbox: Sequence[float], page_size: int = 500, timeout: int = 120
-) -> list[dict[str, Any]]:
-    """Page through an OGC API - Features collection for a WGS84 bbox."""
+# The DGT server refuses any page that starts at offset >= 1000 (HTTP 429;
+# checked 19 Dec 2026: offset=1000&limit=10 -> 429, offset=0 -> 200), so plain
+# offset paging cannot return more than 1,000 features for one query.
+DGT_MAX_OFFSET = 1000
+# Integer primary key of the DGT COS collections, used for keyset paging.
+DGT_KEY_PROPERTY = "ogc_fid"
+
+
+class TruncatedFetchError(RuntimeError):
+    """Raised when a COS fetch cannot show that it returned every matching feature."""
+
+
+def _bbox_param(bbox: Sequence[float]) -> str:
+    return ",".join(f"{v:.6f}" for v in bbox)
+
+
+def _get_pages(
+    url: str,
+    params: dict[str, Any],
+    timeout: int,
+    max_offset: int,
+    stop_before_cap: bool,
+) -> tuple[int | None, list[dict[str, Any]], bool]:
+    """Follow ``next`` links from one query.
+
+    Returns ``(numberMatched of the first page, features, more_left)``.
+    ``more_left`` is true when the server still offers a page but the next
+    offset would reach ``max_offset``; with ``stop_before_cap`` false that
+    raises instead.
+    """
     import requests
 
-    url: str | None = f"{OGC_API}/collections/{collection}/items"
-    params: dict[str, Any] | None = {
-        "f": "json",
-        "limit": page_size,
-        "bbox": ",".join(f"{v:.6f}" for v in bbox),
-    }
     feats: list[dict[str, Any]] = []
-    while url:
-        r = requests.get(url, params=params, timeout=timeout)
+    matched: int | None = None
+    first = True
+    next_url: str | None = url
+    next_params: dict[str, Any] | None = params
+    while next_url:
+        if not first and len(feats) >= max_offset:
+            if stop_before_cap:
+                return matched, feats, True
+            raise TruncatedFetchError(
+                f"{len(feats)} features read and the server offers another page, but it "
+                f"refuses offsets >= {max_offset}; the result would be truncated ({url}, {params})"
+            )
+        r = requests.get(next_url, params=next_params, timeout=timeout)
         r.raise_for_status()
         d = r.json()
+        if first:
+            nm = d.get("numberMatched")
+            matched = int(nm) if nm is not None else None
+            first = False
         feats.extend(d.get("features", []))
         nxt = [link["href"] for link in d.get("links", []) if link.get("rel") == "next"]
-        url, params = (nxt[0], None) if nxt else (None, None)
-    return feats
+        next_url, next_params = (nxt[0], None) if nxt else (None, None)
+    return matched, feats, False
+
+
+def fetch_features(
+    collection: str,
+    bbox: Sequence[float],
+    page_size: int = 500,
+    timeout: int = 120,
+    max_offset: int = DGT_MAX_OFFSET,
+    key_property: str = DGT_KEY_PROPERTY,
+) -> list[dict[str, Any]]:
+    """All features of an OGC API - Features collection that intersect a WGS84 bbox.
+
+    A query whose ``numberMatched`` is at most ``max_offset`` is paged exactly
+    as before (same requests, same feature order). Larger queries cannot be
+    offset-paged on the DGT server, so they are read in keyset chunks: the same
+    bbox, sorted by ``key_property``, with a CQL2 filter
+    ``key_property > <last key read>`` for each new chunk. This keeps the
+    server's own bbox test (which is not exact near box edges, so splitting
+    the box into tiles would change the result) and only changes the paging.
+
+    The total is checked against the server's ``numberMatched``; whenever the
+    result could be incomplete, :class:`TruncatedFetchError` is raised.
+    """
+    url = f"{OGC_API}/collections/{collection}/items"
+    base: dict[str, Any] = {"f": "json", "limit": page_size, "bbox": _bbox_param(bbox)}
+    matched, feats, more_left = _get_pages(
+        url, dict(base), timeout, max_offset, stop_before_cap=True
+    )
+    if matched is None:
+        # No count to check against: accept plain paging only if it ended
+        # before the cap.
+        if more_left:
+            raise TruncatedFetchError(
+                f"{collection} bbox {base['bbox']}: no numberMatched and {len(feats)} features "
+                f"read before the offset cap ({max_offset}); the result would be truncated"
+            )
+        return feats
+    if matched <= max_offset:
+        if len(feats) != matched:
+            raise TruncatedFetchError(
+                f"{collection} bbox {base['bbox']}: server matched {matched} features "
+                f"but {len(feats)} were returned"
+            )
+        return feats
+
+    # Keyset paging for queries over the offset cap.
+    out: list[dict[str, Any]] = []
+    last: int | None = None
+    while True:
+        params = dict(base, sortby=key_property)
+        if last is not None:
+            params["filter"] = f"{key_property} > {last}"
+            params["filter-lang"] = "cql2-text"
+        chunk_matched, chunk, _ = _get_pages(
+            url, params, timeout, max_offset, stop_before_cap=True
+        )
+        expected = matched - len(out)
+        if chunk_matched != expected:
+            raise TruncatedFetchError(
+                f"{collection} bbox {base['bbox']}: keyset chunk after {key_property} {last} "
+                f"matched {chunk_matched}, expected {expected} (filter or sort not applied, "
+                "or the collection changed while reading)"
+            )
+        keys = [int(f["properties"][key_property]) for f in chunk]
+        if (
+            not keys
+            or any(b <= a for a, b in zip(keys, keys[1:]))
+            or (last is not None and keys[0] <= last)
+        ):
+            raise TruncatedFetchError(
+                f"{collection} bbox {base['bbox']}: keyset chunk after {key_property} {last} "
+                "is empty or not strictly increasing; cannot page safely"
+            )
+        out.extend(chunk)
+        last = keys[-1]
+        if len(out) >= matched:
+            break
+    if (
+        len(out) != matched
+        or len({int(f["properties"][key_property]) for f in out}) != matched
+    ):
+        raise TruncatedFetchError(
+            f"{collection} bbox {base['bbox']}: server matched {matched} features "
+            f"but {len(out)} were returned by keyset paging"
+        )
+    return out
 
 
 def grid_footprint_wgs84(grid: Any, step_m: float = 100.0) -> Any:

@@ -6,5 +6,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY="${PYTHON:-python3}"
-"$PY" -m pip download -d linux/wheels --only-binary=:all:   -r linux/requirements-linux.txt -c linux/requirements-linux.lock
+"$PY" -m pip download -d linux/wheels --only-binary=:all: \
+  --require-hashes --no-deps -r linux/requirements-linux.hashes.txt
 du -sh linux/wheels

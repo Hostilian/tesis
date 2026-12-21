@@ -437,12 +437,9 @@ def run(args: argparse.Namespace) -> int:
         )
 
     print(f"[{cfg.case_id}] bootstrap ({args.iterations} iterations, seed {args.seed})")
-    boots: dict[str, dict[str, Any]] = {}
-    for bm in args.block_m:
-        bpx = int(round(bm / grid.pixel_size))
-        b = rb.block_bootstrap(inc_main, ref, domain, bpx, args.iterations, args.seed)
-        b["block_m"] = float(bm)
-        boots[f"pixel, {bm:g} m blocks"] = b
+    boots: dict[str, dict[str, Any]] = rb.block_size_bootstraps(
+        inc_main, ref, domain, grid.pixel_size, args.block_m, args.iterations, args.seed
+    )
     if cfg.index == "ndvi":
         up, ur = rb.polygon_unit_labels(
             cos.units25,
@@ -500,6 +497,8 @@ def run(args: argparse.Namespace) -> int:
             "threshold": main.threshold,
             "date_pair": "main_pair",
             "method": "Percentile bootstrap. Pixel level: square blocks of the 10 m grid (only blocks with at least one domain pixel) are drawn with replacement, as many as there are, and their tp/fp/fn counts summed. Polygon level: COS2025v1 polygons drawn with replacement.",
+            "point_estimate_note": "The estimate uses every pixel (or polygon) once, so it is the same for every block size by construction. Only units, ci_low/ci_high, ci_width and bootstrap_sd depend on the block size.",
+            "block_size_curve": rb.block_size_curve(boots),
             "caveat": "Blocks and polygons are still spatially correlated with their neighbours, so the intervals are likely too narrow rather than too wide. They describe sampling variation over this AOI, not error in COS itself.",
             "results": rb.strip_draws(boots),
         },

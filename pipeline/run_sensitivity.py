@@ -211,6 +211,10 @@ def run_variant(
     cb, ca = obs[cfg.control_before_item], obs[cfg.control_after_item]
     delta, joint = cs.difference(before.index, after.index, before.valid, after.valid)
     control, control_joint = cs.difference(cb.index, ca.index, cb.valid, ca.valid)
+    exclude_water = bool(cfg.extra.get("exclude_water_from_change", False))
+    control, control_water_px = cs.mask_control_water(
+        control, cb.scl, ca.scl, exclude_water
+    )
     raw_median = float(np.nanmedian(delta))
     centering = cfg.extra.get("center_delta")
     if centering == "median":
@@ -221,15 +225,26 @@ def run_variant(
 
     grid_used = list(threshold_grid or cfg.thresholds)
     try:
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
     except ValueError as exc:
         if not fallback_grid:
             raise
         grid_used = list(fallback_grid)
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
         rule += f" (config grid failed: {exc}; used fallback grid)"
-    water = (before.scl == 6) | (after.scl == 6)
-    exclude_water = bool(cfg.extra.get("exclude_water_from_change", False))
+    water = cs.water_either(before.scl, after.scl)
     pix_area = grid.pixel_size**2
     change, inc, dec = sv.change_summary(
         delta, control, joint, water, t, cfg.min_patch_ha, pix_area, exclude_water
@@ -259,6 +274,7 @@ def run_variant(
         "area_km2": total * pix_area / 1e6,
         "joint_valid_fraction": float(joint.sum() / total),
         "control_joint_valid_pixels": int(control_joint.sum()),
+        "control_water_pixels_excluded": control_water_px,
         "status": (
             "ok"
             if joint.sum() / total >= cfg.min_joint_valid_fraction

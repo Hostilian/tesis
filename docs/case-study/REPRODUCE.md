@@ -50,12 +50,22 @@ python -m pytest pipeline/tests/test_case_study.py -q
 | Sentinel-2 L2A scenes, pinned by STAC item ID in `pipeline/case_studies/*.json` | Earth Search v1 (Element 84), collection `sentinel-2-l2a`, public COGs on AWS | Live HTTPS range reads of the study-area window only | Copernicus Sentinel data legal notice (free, full and open; attribution required) |
 | Land-use reference COS2018v4-S2 and COS2025v1-S2 | Direção-Geral do Território OGC API – Features, `ogcapi.dgterritorio.gov.pt` | Live, bounding-box query | CC-BY (dados.gov.pt) |
 
-Date rule, applied the same way to both cases:
-- peak-summer window, the same relative orbit (R037), scene cloud under 1 %;
-- processing baseline 05.xx on both dates, so the reflectance offset is handled identically;
-- the scene closest to mid-August.
+Date rule, applied the same way to both cases. Every candidate scene must have:
+- the same MGRS tile and relative orbit (R037), and scene cloud (`eo:cloud_cover`) under 1 %;
+- processing baseline 05.xx, so the reflectance offset is handled identically on all dates.
 
-The control pair is two scenes from the same sensor (S2C), 20 days apart in August 2025.
+Before date (2018): the candidate closest to 15 August. The 13 August 2018 scene exists only at baseline 02.08, so the rule picks 18 August.
+
+After date (2025) and control pair: the after scene is also the end of the control pair. The control pair is two scenes from the same satellite, 20 days apart (two revisits), with both dates in August 2025. Among the scenes that end such a pair, the after date is the one closest to 15 August. This gives Sentinel-2C on 1 and 21 August 2025 on both tiles. The only other qualifying pair is Sentinel-2A on 3 and 23 August (29SNC only), which is further from mid-August.
+
+The control-pair condition is what decides 2025. Without it, the closest scene to 15 August is `S2A_29SNC_20250813_0_L2A` / `S2A_29SNB_20250813_1_L2A` (13 August). Its 20-day same-satellite partner is 24 July, which is outside August. The candidates can be listed with:
+
+```bash
+python pipeline/run_case_study.py discover --bbox -8.042 37.907 -7.928 37.997 --start 2025-07-15 --end 2025-09-10 --max-cloud 1
+python pipeline/run_case_study.py discover --bbox -8.01 37.545 -7.925 37.6 --start 2025-07-15 --end 2025-09-10 --max-cloud 1
+```
+
+The `selection_rationale` text in the case configs and `index.json` still gives the shorter rule ("date closest to mid-August"). That text is copied into each run manifest, so changing it means re-running both cases.
 
 ## 4. Outputs
 

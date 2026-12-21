@@ -7,8 +7,11 @@
 # --full, exactly as on Windows (they are hashed in their manifests).
 set -uo pipefail
 cd "$(dirname "$0")/.."
-# shellcheck disable=SC1091
-. .venv-linux/bin/activate
+# setup.sh creates .venv-linux; the Docker image puts its environment on PATH instead.
+if [ -f .venv-linux/bin/activate ]; then
+  # shellcheck disable=SC1091
+  . .venv-linux/bin/activate
+fi
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 OUT="out/linux-$STAMP"
 mkdir -p "$OUT"
@@ -36,6 +39,8 @@ step() {
   echo "|---|---|---|---|"
 } > "$SUMMARY"
 
+step lock python linux/check_lock.py
+step manifests python linux/check_manifests.py
 step tests python -m pytest -q -p no:cacheprovider \
   pipeline/tests/test_case_study.py pipeline/tests/test_case_study_properties.py \
   pipeline/tests/test_robustness.py pipeline/tests/test_provider_pc.py \

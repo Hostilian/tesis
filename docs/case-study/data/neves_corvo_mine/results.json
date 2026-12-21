@@ -1,6 +1,6 @@
 {
   "schema": "tesis.case_study.results.v1",
-  "run_id": "neves_corvo_mine-20261130T194647Z",
+  "run_id": "neves_corvo_mine-20261220T172200Z",
   "case_id": "neves_corvo_mine",
   "title": "Neves-Corvo mine area, Castro Verde / Almodovar (Portugal): summer bare-soil index change 2018-2025",
   "status": "ok",
@@ -74,6 +74,7 @@
     "joint_valid_pixels_main": 469408,
     "joint_valid_fraction_main": 0.9961969439728353,
     "joint_valid_pixels_control": 469572,
+    "control_water_pixels_excluded": 0,
     "excluded_pixels_main": 1792
   },
   "index_summary": {
@@ -127,7 +128,9 @@
       "p99": 0.04018678523600092
     },
     "abs_delta_control_p95": 0.02372962236404419,
-    "abs_delta_control_p99": 0.04917562007904053
+    "abs_delta_control_p99": 0.04917562007904053,
+    "abs_delta_control_p99_including_water": 0.04917562007904053,
+    "control_water_excluded": false
   },
   "threshold": {
     "value": 0.05,
@@ -236,6 +239,7 @@
     "water_pixels_either_date": 16404,
     "water_pixels_flagged_before_exclusion": 11926,
     "water_excluded_from_change": false,
+    "water_excluded_from_control_threshold": false,
     "control_flagged_share_at_threshold": 0.009659860468682118
   },
   "resolution": {
@@ -276,25 +280,25 @@
         37.54408095707688,
         -8.010847915699442,
         37.60075454237964,
-        -7.924011040981401
+        -7.924011040981397
       ],
       "after": [
         37.54408095707688,
         -8.010847915699442,
         37.60075454237964,
-        -7.924011040981401
+        -7.924011040981397
       ],
       "delta": [
         37.54408095707688,
         -8.010847915699442,
         37.60075454237964,
-        -7.924011040981401
+        -7.924011040981397
       ],
       "change": [
         37.54408095707688,
         -8.010847915699442,
         37.60075454237964,
-        -7.924011040981401
+        -7.924011040981397
       ]
     },
     "legend": {

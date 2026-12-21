@@ -136,6 +136,76 @@ def test_block_bootstrap_is_reproducible_and_brackets_estimate():
     )
 
 
+def _clustered_scene(size: int = 200, seed: int = 3):
+    """Synthetic 200 x 200 grid with clustered disagreement (synthetic_demonstration).
+
+    Agreement varies between 20 x 20 patches, so larger blocks see fewer,
+    more different units and must give a different (wider) interval.
+    """
+    rng = np.random.default_rng(seed)
+    ref = np.zeros((size, size), dtype=bool)
+    pred = np.zeros((size, size), dtype=bool)
+    for r0 in range(0, size, 20):
+        for c0 in range(0, size, 20):
+            p_ref, p_hit, p_fa = rng.random(3)
+            patch_ref = rng.random((20, 20)) < p_ref * 0.6
+            ref[r0 : r0 + 20, c0 : c0 + 20] = patch_ref
+            hit = patch_ref & (rng.random((20, 20)) < p_hit)
+            fa = ~patch_ref & (rng.random((20, 20)) < p_fa * 0.3)
+            pred[r0 : r0 + 20, c0 : c0 + 20] = hit | fa
+    domain = np.ones((size, size), dtype=bool)
+    return pred, ref, domain
+
+
+def test_block_size_reaches_the_bootstrap_and_changes_the_ci():
+    """Regression: 500 m and 1000 m blocks must not give identical results."""
+    pred, ref, domain = _clustered_scene()
+    boots = rb.block_size_bootstraps(
+        pred,
+        ref,
+        domain,
+        pixel_size_m=10.0,
+        block_m=[500, 1000],
+        iterations=400,
+        seed=20261126,
+    )
+    a, b = boots["pixel, 500 m blocks"], boots["pixel, 1000 m blocks"]
+    assert (a["block_m"], a["block_px"], a["block_m_used"]) == (500.0, 50, 500.0)
+    assert (b["block_m"], b["block_px"], b["block_m_used"]) == (1000.0, 100, 1000.0)
+    assert a["units"] == 16 and b["units"] == 4  # 200 px = 2 km side
+    # Same totals and point estimate by construction ...
+    assert a["totals"] == b["totals"]
+    for k in ("precision", "recall", "f1"):
+        assert a[k]["estimate"] == b[k]["estimate"]
+        # ... but the intervals must differ.
+        assert (a[k]["ci_low"], a[k]["ci_high"]) != (b[k]["ci_low"], b[k]["ci_high"])
+        assert a[k]["ci_width"] == pytest.approx(a[k]["ci_high"] - a[k]["ci_low"])
+
+
+def test_block_size_bootstraps_rejects_sizes_that_round_to_the_same_block():
+    pred, ref, domain = _clustered_scene()
+    with pytest.raises(ValueError, match="identical"):
+        rb.block_size_bootstraps(pred, ref, domain, 10.0, [500, 503], iterations=10)
+    with pytest.raises(ValueError, match="smaller than one"):
+        rb.block_size_bootstraps(pred, ref, domain, 10.0, [4], iterations=10)
+    with pytest.raises(ValueError):
+        rb.block_size_bootstraps(pred, ref, domain, 10.0, [], iterations=10)
+
+
+def test_block_size_curve_rows_sorted_and_skip_polygon_units():
+    pred, ref, domain = _clustered_scene()
+    boots = rb.block_size_bootstraps(
+        pred, ref, domain, 10.0, [1000, 250, 500], iterations=200, seed=1
+    )
+    boots["polygon, COS units"] = rb.unit_bootstrap(
+        np.array([1, 0, 1], bool), np.array([1, 1, 0], bool), 50, 1
+    )
+    curve = rb.block_size_curve(boots)
+    assert [r["block_m"] for r in curve] == [250.0, 500.0, 1000.0]
+    assert [r["units"] for r in curve] == [64, 16, 4]
+    assert all(r["f1_ci_width"] is not None for r in curve)
+
+
 def test_bootstrap_counts_reports_undefined_iterations():
     # Only one of 20 units has any flag, so many resamples have tp + fp = 0.
     counts = np.zeros((20, 3), dtype="int64")

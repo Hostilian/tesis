@@ -1,0 +1,66 @@
+name: Reproducibility
+
+# Builds the pinned container (linux/Dockerfile: base image by digest, every
+# Python package by version and SHA-256) and runs the offline checks inside it
+# with networking switched off:
+#   - linux/check_lock.py       hash list agrees with linux/requirements-linux.lock
+#   - linux/check_manifests.py  public case-study files match their run manifests
+#   - the case-study, robustness and soil tests, and the synthetic soil check
+# "full" (manual only) also re-runs both case studies from live Sentinel-2
+# data inside the same image and fails if any published number changed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Also re-run both case studies from live satellite data"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reproducibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  manifests:
+    name: Lock and manifest check (no dependencies)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # verified SHA
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.5"
+      - name: Hash list agrees with the lock
+        run: python linux/check_lock.py
+      - name: Public artifacts match their manifests
+        run: python linux/check_manifests.py
+
+  container:
+    name: Offline run in the pinned container
+    needs: manifests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # verified SHA
+      - name: Build image
+        run: docker build -f linux/Dockerfile -t tesis-linux .
+      - name: Offline checks (no network)
+        run: docker run --rm --network none tesis-linux
+      - name: Full rerun from live satellite data
+        if: ${{ inputs.full }}
+        run: |
+          mkdir -p out
+          docker run --rm -v "$PWD:/app" tesis-linux bash linux/run_all.sh --full
+      - name: Upload run summary
+        if: ${{ always() && inputs.full }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reproducibility-full-run
+          path: out/

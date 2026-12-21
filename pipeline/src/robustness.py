@@ -32,7 +32,10 @@ from pipeline.src import reference_cos as rc
 
 DEFAULT_SEED = 20261126
 DEFAULT_ITERATIONS = 1000
-DEFAULT_BLOCK_M = (500.0, 1000.0)
+# Block sides for the pixel bootstrap. Several sizes so that the CI width can be
+# read against block size (the width should level off once blocks are larger
+# than the range of spatial correlation in the disagreement).
+DEFAULT_BLOCK_M = (250.0, 500.0, 1000.0, 2000.0)
 
 
 # ---------------------------------------------------------------------------
@@ -220,6 +223,7 @@ def bootstrap_counts(
             "estimate": _num(point[k]),
             "ci_low": _num(lo),
             "ci_high": _num(hi),
+            "ci_width": _num(hi - lo),
             "bootstrap_sd": _num(np.nanstd(boot[k], ddof=1)),
             "undefined_iterations": int((~np.isfinite(boot[k])).sum()),
         }
@@ -242,6 +246,74 @@ def block_bootstrap(
     out = bootstrap_counts(counts, iterations, seed, level)
     out["block_px"] = int(block_px)
     return out
+
+
+def block_px_for(block_m: float, pixel_size_m: float) -> int:
+    """Block side in pixels for a side in metres (nearest whole pixel)."""
+    if not (block_m > 0 and pixel_size_m > 0):
+        raise ValueError("block_m and pixel_size_m must be > 0")
+    px = int(round(block_m / pixel_size_m))
+    if px < 1:
+        raise ValueError(
+            f"block of {block_m:g} m is smaller than one {pixel_size_m:g} m pixel"
+        )
+    return px
+
+
+def block_size_bootstraps(
+    pred: NDArray[Any],
+    ref: NDArray[Any],
+    domain: NDArray[Any],
+    pixel_size_m: float,
+    block_m: Sequence[float],
+    iterations: int = DEFAULT_ITERATIONS,
+    seed: int = DEFAULT_SEED,
+    level: float = 0.95,
+) -> dict[str, dict[str, Any]]:
+    """Pixel block bootstrap for each block side in ``block_m`` (metres).
+
+    Raises if two requested sides round to the same number of pixels, because
+    they would silently produce identical results under two labels. Each entry
+    records the requested side, the side in pixels and the side actually used.
+
+    The point estimate uses every pixel once, so it is the same for every
+    block size by construction; only the units, the CI and the SD change.
+    """
+    if not block_m:
+        raise ValueError("need at least one block size")
+    seen: dict[int, float] = {}
+    out: dict[str, dict[str, Any]] = {}
+    for bm in block_m:
+        bpx = block_px_for(float(bm), pixel_size_m)
+        if bpx in seen:
+            raise ValueError(
+                f"block sizes {seen[bpx]:g} m and {float(bm):g} m both round to "
+                f"{bpx} px; they would give identical bootstraps"
+            )
+        seen[bpx] = float(bm)
+        b = block_bootstrap(pred, ref, domain, bpx, iterations, seed, level)
+        b["block_m"] = float(bm)
+        b["block_m_used"] = float(bpx * pixel_size_m)
+        out[f"pixel, {float(bm):g} m blocks"] = b
+    return out
+
+
+def block_size_curve(boots: Mapping[str, Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """One row per pixel bootstrap: block side, units and CI width per score."""
+    rows = []
+    for b in boots.values():
+        if "block_px" not in b:
+            continue
+        row: dict[str, Any] = {
+            "block_m": b["block_m"],
+            "block_px": b["block_px"],
+            "units": b["units"],
+        }
+        for k in ("precision", "recall", "f1"):
+            row[f"{k}_ci_width"] = b[k]["ci_width"]
+            row[f"{k}_bootstrap_sd"] = b[k]["bootstrap_sd"]
+        rows.append(row)
+    return sorted(rows, key=lambda r: r["block_m"])
 
 
 def polygon_unit_labels(
@@ -381,6 +453,12 @@ def compute_pair(
     cb, ca = cache.get(control_before_id), cache.get(control_after_id)
     delta, joint = cs.difference(before.index, after.index, before.valid, after.valid)
     control, _ = cs.difference(cb.index, ca.index, cb.valid, ca.valid)
+    control, _ = cs.mask_control_water(
+        control,
+        cb.scl,
+        ca.scl,
+        bool(cfg.extra.get("exclude_water_from_change", False)),
+    )
     raw_median = float(np.nanmedian(delta))
     centering = cfg.extra.get("center_delta")
     if centering == "median":
@@ -390,14 +468,26 @@ def compute_pair(
         raise ValueError(f"unknown center_delta {centering!r}")
     grid_used = list(threshold_grid)
     try:
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
     except ValueError as exc:
         if not fallback_grid:
             raise
         grid_used = list(fallback_grid)
-        t, rule = cs.resolve_threshold(cfg.primary_threshold, grid_used, control)
+        t, rule = cs.resolve_threshold(
+            cfg.primary_threshold,
+            grid_used,
+            control,
+            snap=cfg.threshold_snap,
+            fine_step=cfg.threshold_fine_step,
+        )
         rule += f" (config grid failed: {exc}; used the robustness grid)"
-    water = (before.scl == 6) | (after.scl == 6)
+    water = cs.water_either(before.scl, after.scl)
     return PairResult(
         before_id=before_id,
         after_id=after_id,

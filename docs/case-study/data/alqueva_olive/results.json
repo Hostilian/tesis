@@ -1,6 +1,6 @@
 {
   "schema": "tesis.case_study.results.v1",
-  "run_id": "alqueva_olive-20261130T193431Z",
+  "run_id": "alqueva_olive-20261220T172120Z",
   "case_id": "alqueva_olive",
   "title": "Alqueva irrigation area, Beja - Ferreira do Alentejo (Portugal): summer NDVI change 2018-2025",
   "status": "ok",
@@ -82,6 +82,7 @@
     "joint_valid_pixels_main": 1024579,
     "joint_valid_fraction_main": 0.9984515206087112,
     "joint_valid_pixels_control": 1023948,
+    "control_water_pixels_excluded": 11480,
     "excluded_pixels_main": 1589
   },
   "index_summary": {
@@ -123,23 +124,25 @@
       "p99": 0.6132636523246763
     },
     "delta_control": {
-      "n": 1023948,
-      "mean": -0.006480531767010689,
-      "std": 0.06286381185054779,
-      "p01": -0.21656701773405077,
-      "p05": -0.07788310050964356,
-      "p25": -0.02397976815700531,
-      "median": -0.000856250524520874,
-      "p75": 0.015582475811243057,
-      "p95": 0.041936047375202165,
-      "p99": 0.1293678808212282
+      "n": 1012468,
+      "mean": -0.0074470811523497105,
+      "std": 0.06196950748562813,
+      "p01": -0.2180110201239586,
+      "p05": -0.07835267335176467,
+      "p25": -0.024271145462989807,
+      "median": -0.0011725760996341705,
+      "p75": 0.015134144574403763,
+      "p95": 0.03937057778239245,
+      "p99": 0.10174453139305088
     },
-    "abs_delta_control_p95": 0.0976673886179924,
-    "abs_delta_control_p99": 0.28028517961502075
+    "abs_delta_control_p95": 0.09302857518196106,
+    "abs_delta_control_p99": 0.27762559056282043,
+    "abs_delta_control_p99_including_water": 0.28028517961502075,
+    "control_water_excluded": true
   },
   "threshold": {
     "value": 0.3,
-    "rule": "control_p99: smallest grid value >= p99(|control delta|) = 0.2803"
+    "rule": "control_p99: smallest grid value >= p99(|control delta|) = 0.2776; control pixels that are SCL water on either control date excluded (11480 px), as in the change flags"
   },
   "delta_centering": {
     "method": "none",
@@ -152,9 +155,9 @@
       "main_increase_pixels": 574447,
       "main_decrease_pixels": 139395,
       "main_flagged_share": 0.6967173834326099,
-      "control_valid_pixels": 1023948,
-      "control_flagged_pixels": 147890,
-      "control_flagged_share": 0.1444311625199717
+      "control_valid_pixels": 1012468,
+      "control_flagged_pixels": 140590,
+      "control_flagged_share": 0.13885870960859997
     },
     {
       "threshold": 0.1,
@@ -162,9 +165,9 @@
       "main_increase_pixels": 442565,
       "main_decrease_pixels": 87094,
       "main_flagged_share": 0.516952816717891,
-      "control_valid_pixels": 1023948,
-      "control_flagged_pixels": 49600,
-      "control_flagged_share": 0.04843995984171071
+      "control_valid_pixels": 1012468,
+      "control_flagged_pixels": 46023,
+      "control_flagged_share": 0.04545625145683617
     },
     {
       "threshold": 0.15,
@@ -172,9 +175,9 @@
       "main_increase_pixels": 374438,
       "main_decrease_pixels": 64211,
       "main_flagged_share": 0.42812608886186426,
-      "control_valid_pixels": 1023948,
-      "control_flagged_pixels": 27116,
-      "control_flagged_share": 0.0264818135295933
+      "control_valid_pixels": 1012468,
+      "control_flagged_pixels": 25579,
+      "control_flagged_share": 0.025264008343967415
     },
     {
       "threshold": 0.2,
@@ -182,9 +185,9 @@
       "main_increase_pixels": 329499,
       "main_decrease_pixels": 53135,
       "main_flagged_share": 0.37345485316408006,
-      "control_valid_pixels": 1023948,
-      "control_flagged_pixels": 18293,
-      "control_flagged_share": 0.017865165027911575
+      "control_valid_pixels": 1012468,
+      "control_flagged_pixels": 17550,
+      "control_flagged_share": 0.017333881169577705
     },
     {
       "threshold": 0.25,
@@ -192,9 +195,9 @@
       "main_increase_pixels": 289577,
       "main_decrease_pixels": 45689,
       "main_flagged_share": 0.3272231814237848,
-      "control_valid_pixels": 1023948,
-      "control_flagged_pixels": 13338,
-      "control_flagged_share": 0.013026052104208416
+      "control_valid_pixels": 1012468,
+      "control_flagged_pixels": 12910,
+      "control_flagged_share": 0.01275102027915944
     },
     {
       "threshold": 0.3,
@@ -202,9 +205,9 @@
       "main_increase_pixels": 243423,
       "main_decrease_pixels": 39757,
       "main_flagged_share": 0.2763866915093907,
-      "control_valid_pixels": 1023948,
-      "control_flagged_pixels": 8787,
-      "control_flagged_share": 0.008581490466312743
+      "control_valid_pixels": 1012468,
+      "control_flagged_pixels": 8516,
+      "control_flagged_share": 0.008411130030776282
     },
     {
       "threshold": 0.4,
@@ -212,9 +215,9 @@
       "main_increase_pixels": 130043,
       "main_decrease_pixels": 32591,
       "main_flagged_share": 0.15873251354946763,
-      "control_valid_pixels": 1023948,
-      "control_flagged_pixels": 5449,
-      "control_flagged_share": 0.005321559297933098
+      "control_valid_pixels": 1012468,
+      "control_flagged_pixels": 5359,
+      "control_flagged_share": 0.005293006791325751
     }
   ],
   "change": {
@@ -254,7 +257,8 @@
     "water_pixels_either_date": 11235,
     "water_pixels_flagged_before_exclusion": 8793,
     "water_excluded_from_change": true,
-    "control_flagged_share_at_threshold": 0.008581490466312743
+    "water_excluded_from_control_threshold": true,
+    "control_flagged_share_at_threshold": 0.008411130030776282
   },
   "seasonal_split": {
     "data_status": "unverified_interpretation",

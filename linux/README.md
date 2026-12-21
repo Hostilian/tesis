@@ -59,8 +59,13 @@ With Docker instead:
 
 ```bash
 docker build -f linux/Dockerfile -t tesis-linux .
-docker run --rm tesis-linux
+docker run --rm --network none tesis-linux       # offline: lock check, manifest check, tests, soil check
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/app" tesis-linux bash linux/run_all.sh --full
 ```
+
+**What is pinned.** The image starts from `python:3.12.5-slim-bookworm`, fixed by its digest, so the Python build is the one behind the published runs (3.12.5). Every Python package, direct and transitive, is installed from `linux/requirements-linux.hashes.txt` with `--require-hashes --no-deps`: pip refuses any file whose SHA-256 differs from the one recorded there. The versions are those of `linux/requirements-linux.lock`; `python linux/check_lock.py` checks that the two agree. Only `git`, `curl` and `ca-certificates` come from the Debian archive unpinned; they record the commit and test connectivity and do not touch any computed number.
+
+**Checks without the network.** `python linux/check_manifests.py` uses only the standard library: it recomputes the SHA-256 of every file listed in `docs/case-study/data/*/manifest.json` and fails if any file was changed after its run. The GitHub workflow `.github/workflows/reproducibility.yml` builds the image and runs these checks and the tests inside it with networking off on every push and pull request; its manual "full" option also re-runs both case studies from live data.
 
 ## What `--full` proves
 
