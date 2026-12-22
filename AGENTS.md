@@ -28,7 +28,9 @@ Read this before you change anything. It applies to every AI agent working in th
   - Any other use must be allowed in the supervisor's assignment.
   - AI use is cited and declared.
 
-  Agents therefore supply evidence (tables, figures, numbers, fact lists) for those chapters, not finished prose. Never use tools meant to hide AI use.
+  **Supervisor approval (recorded 22 Dec 2026 on the owner's word):** the owner reports that his supervisor approved AI drafting of all chapters, including results, discussion and conclusions, in person in Prague on 17 Dec 2026. It is verbal and not yet in writing. Ask the supervisor for a one-line email and keep it with the thesis records.
+
+  On that basis, agents may draft any chapter. Each number must still trace to a file, a command and a timestamp under the rules above. Put no inline AI markers or watermarks in the thesis prose. The thesis keeps one short AI-use declaration that says what AI did. Never use tools meant to hide AI use or to evade AI detectors.
 - No confidential farm boundaries, private imagery, personal data, tokens, keys or restricted documents in this public repository or on GitHub Pages. Personal notes, email drafts and course details stay in `docs/thesis_audit/`, which is local and never committed.
 
 ## 3. How to work here
