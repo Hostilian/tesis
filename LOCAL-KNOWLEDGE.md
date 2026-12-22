@@ -31,3 +31,15 @@ python -B scripts/audit_local_knowledge.py PATH_OUTSIDE_GIT
 Install the pinned npm library in a separate local scratch directory with `npm install --ignore-scripts --no-audit --no-fund --save-exact cytoscape@3.35.1`. No global installation or production dependency is needed. The viewer path must be new; open its index.html in Chrome. Source allowlist: `scripts/local_knowledge_sources.json`.
 
 Actual local receipt: 16 selected documents, 25 explicit links. Synthetic self-test passed (allowlist, link graph, FTS); desktop 1440x1000 and mobile 390x844 graph rendering, keyboard selection, title/path filtering, viewport width, zero remote requests and zero page errors passed. This is a bounded proof of concept, not a full personal app or independent security certification.
+
+## Obsidian-compatible navigation vault
+
+The next local pilot creates metadata-only Markdown notes and wiki backlinks, a Home note, and a SHA-256 manifest. The note filenames include the source stem and a stable hash; the manifest records the source revision and hashes. The original source documents are still authoritative. No raw document bodies are copied, no new server or sync is enabled, and output remains outside any Git repository. The local browser graph and FTS search remain available.
+
+```sh
+python -B scripts/knowledge_vault.py --self-test
+python -B scripts/knowledge_vault.py --out PATH_TO_NEW_LOCAL_VAULT
+python -B scripts/knowledge_vault.py --verify PATH_TO_LOCAL_VAULT
+```
+
+Open the output directory as a vault in Obsidian if installed, or read Home.md in a local Markdown editor. The generated wiki links support navigation in compatible editors. The current laptop did not have Obsidian in the two standard checked paths; native Obsidian rendering is not verified. The synthetic self-test checks directed backlinks, omission of raw text, escaped titles, source changes, modified notes, and refusal to overwrite or write inside the project. Verify against the same source revision; refresh into a new directory after changes. This is snapshot integrity checking, not encrypted backup, authenticated sync, or digital signing. Do not treat generated notes as an editing workflow; no automatic changes to source records.
