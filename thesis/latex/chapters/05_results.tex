@@ -3,7 +3,7 @@ All numbers in this chapter are observation-derived results unless I say otherwi
 
 \section{Alqueva: change in vegetation 2018 to 2025}
 
-Of 1,024,579 pixels valid on both dates, 22.1 \% rose by more than the 0.30 NDVI threshold and 3.6 \% fell by more than it. After the 1 ha patch filter:
+Of 1,024,579 pixels valid on both dates, 22.9 \% rose by more than the 0.30 NDVI threshold and 3.9 \% fell by more than it, with water excluded. After the 1 ha patch filter, 22.1 \% and 3.6 \% remain:
 
 \begin{table}[h]
 \centering
@@ -64,7 +64,7 @@ I split the increase pixels by whether they were also green in late May 2025. Of
 
 \section{Threshold and date sensitivity}
 
-The share of pixels flagged depends strongly on the threshold.
+The share of pixels flagged depends strongly on the threshold. The table counts increase and decrease together, before the patch filter. The main-pair column still includes water pixels, so its 27.6 \% at 0.30 is higher than the 26.8 \% (22.9 \% plus 3.9 \%) left once water is excluded. The control column leaves out water, as in the threshold rule.
 
 \begin{table}[h]
 \centering
@@ -131,7 +131,7 @@ ESA WorldCover under increase pixels & 60.7 \% tree cover & 29.7 \% grassland \\
 \bottomrule
 \end{tabularx}
 \end{table}
-The provider check shows that the choice of catalogue does not change the result. The Landsat check agrees in direction at Alqueva and disagrees at Neves-Corvo, which fits the centring problem above.
+The provider check shows that the choice of catalogue does not change the result. The Landsat check agrees with Sentinel-2 in direction at Alqueva. At Neves-Corvo it shows the same scene-wide drop as Sentinel-2 before centring, so it does not support the increase that appears only after centring.
 
 \section{Checks of the main result}
 
@@ -141,9 +141,9 @@ The provider check shows that the choice of catalogue does not change the result
 
 \textbf{What the decrease patches are.} At Alqueva, about 90 \% of the decrease area (335.9 ha) was annual cropland in 2018. Only 80 ha of it became orchard by 2025. The decrease patches are mostly fields that were green with a summer crop in 2018, not orchards that were removed.
 
-\textbf{Missed orchards.} About 40 \% of the new orchards mapped in OpenStreetMap were missed at the 0.30 threshold. In box 2, 250.9 ha of OpenStreetMap orchards were even flagged as decrease. Of these, 206.2 ha (22 fields, 82 \%) fit one pattern: a green summer crop in 2018, then young trees with less green cover in 2025.
+\textbf{Missed orchards.} At Alqueva, about 40 \% of the new orchards mapped in OpenStreetMap (71 of 176) were missed or only partly flagged at the 0.30 threshold. In box 2, 250.9 ha of OpenStreetMap orchards were even flagged as decrease. Of these, 206.2 ha (22 fields, 82 \%) fit one pattern: a green summer crop in 2018, then young trees with less green cover in 2025.
 
-\textbf{Radar.} Sentinel-1 radar separates new orchards from annual crops (area under the curve 0.80 on held-out data) and from vineyards (0.77). But it does not recover the young orchards that NDVI misses, and adding it to NDVI gave no gain that held across the test sets.
+\textbf{Radar.} Sentinel-1 radar separates new orchards from annual crops (area under the curve 0.80 on held-out data) and, with a different radar measure, from vineyards (0.77). But it does not recover the young orchards that NDVI misses, and adding it to NDVI gave no gain that held across the test sets.
 
 \section{A trained model compared with the threshold rule}
 
@@ -173,4 +173,4 @@ These figures rest on assumptions and are labelled that way.
 
 Take the new orchard on the M1 map that was dry in August 2018. Using EDIA's irrigation allocations, and assuming the trees are at full size, it would need \textbf{9.7 hm³ of water per year at Alqueva (7.3 to 12.4)} and \textbf{6.1 hm³ in box 2 (4.3 to 8.2)}.
 
-The satellite evapotranspiration check gives a lower number. On M1's new-orchard land, evapotranspiration rose about 115 to 120 mm per year more than on unchanged land at Alqueva, and 75 to 80 mm more in box 2. Over the net-new area this is \textbf{2.3 to 3.0 hm³ per year at Alqueva} and 0.9 to 1.3 hm³ in box 2. That is three to four times lower than the allocation figure. The two numbers are not reconciled. Chapter 6 discusses why.
+The satellite evapotranspiration check gives a lower number. On M1's new-orchard land, evapotranspiration rose about 115 to 120 mm per year more than on unchanged land at Alqueva, and 75 to 80 mm more in box 2. Over the net-new area this is \textbf{2.3 to 3.0 hm³ per year at Alqueva} and 0.9 to 1.3 hm³ in box 2. That is three to four times lower than the allocation figure at Alqueva, and about five to seven times lower in box 2. The two numbers are not reconciled. Chapter 6 discusses why.
