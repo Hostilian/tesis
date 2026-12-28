@@ -21,7 +21,7 @@ scipy==1.15.3
 scikit-learn==1.9.0
 
 # ── Deep Learning (Prithvi foundation model support) ─────────────────────────
-torch==2.13.0
+torch==2.16.0
 torchvision==0.28.0
 
 # ── Visualization ─────────────────────────────────────────────────────────────
