@@ -5,7 +5,7 @@
   "description": "Satellite economic intelligence dashboard frontend",
   "dependencies": {
     "leaflet": "^1.9.4",
-    "chart.js": "^4.4.1",
+    "chart.js": "^4.6.4",
     "tailwindcss": "^3.4.1"
   }
 }
